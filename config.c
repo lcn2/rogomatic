@@ -40,11 +40,11 @@
 /*
  * global declarations
  */
-char rgmdir[MU_BUF + 1] = {'\0'};	    /* rogomatic directory - may include UTC date and time sub-dir, +1 for paranoia */
-char lock_path[TY_BUF + 1] = {'\0'};	    /* rogomatic lock path, +1 for paranoia */
-char level_path[TY_BUF + 1] = {'\0'};	    /* rogomatic level path, +1 for paranoia */
-char total_level_path[TY_BUF + 1] = {'\0'}; /* rogomatic total level path, +1 for paranoia */
-char gamelog_path[TY_BUF + 1] = {'\0'};	    /* rogomatic game log path, +1 for paranoia */
+char rgmdir[MU_BUF + PAD] = {'\0'};	    /* rogomatic directory - may include UTC date and time sub-dir, +1 for paranoia */
+char lock_path[TY_BUF + PAD] = {'\0'};	    /* rogomatic lock path, +1 for paranoia */
+char level_path[TY_BUF + PAD] = {'\0'};	    /* rogomatic level path, +1 for paranoia */
+char total_level_path[TY_BUF + PAD] = {'\0'}; /* rogomatic total level path, +1 for paranoia */
+char gamelog_path[TY_BUF + PAD] = {'\0'};	    /* rogomatic game log path, +1 for paranoia */
 unsigned int dnum = 0;			    /* rogue dungeon number */
 long goodgame = GOODGAME;		    /* level at which we always save the rogomatic game log file */
 long usleep_usec = USLEEP;		    /* sleep time between actions in microseconds */

@@ -129,21 +129,21 @@ FILE *trogue = NULL;	 /* Pipe to Rogue process */
 
 /* Characters */
 char afterid = '\0';		    /* Letter of obj after identify */
-char genepool[TY_BUF + 1];	    /* Gene pool, +1 for paranoia */
+char genepool[TY_BUF + PAD];	    /* Gene pool, +1 for paranoia */
 char *genocide;			    /* List of monsters to be genocided */
-char genocided[MU_BUF + 1];	    /* List of monsters genocided, +1 for paranoia */
-char lastcmd[MU_BUF + 1];	    /* Copy of last command sent to Rogue, +1 for paranoia */
-char lastname[NAMSIZ + 1];	    /* Name of last potion/scroll/wand, +1 for paranoia */
+char genocided[MU_BUF + PAD];	    /* List of monsters genocided, +1 for paranoia */
+char lastcmd[MU_BUF + PAD];	    /* Copy of last command sent to Rogue, +1 for paranoia */
+char lastname[NAMSIZ + PAD];	    /* Name of last potion/scroll/wand, +1 for paranoia */
 char nextid = '\0';		    /* Next object to identify */
-char screen[R][C + 1];		    /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
-char sumline[BIGBUF + 1];	    /* Termination message for Rogomatic, +1 for paranoia */
-char sumline2[BIGBUF + 1];	    /* alternate sumline buffer, +1 for paranoia */
-char ourkiller[MU_BUF + 1];	    /* What was listed on the tombstone - How we died, +1 for paranoia */
+char screen[R][C + PAD];		    /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
+char sumline[BIGBUF + PAD];	    /* Termination message for Rogomatic, +1 for paranoia */
+char sumline2[BIGBUF + PAD];	    /* alternate sumline buffer, +1 for paranoia */
+char ourkiller[MU_BUF + PAD];	    /* What was listed on the tombstone - How we died, +1 for paranoia */
 char pending_call_letter = ' ';	    /* If non-blank we have a call it to do - Pack object we know a name for */
-char pending_call_name[NAMSIZ + 1]; /* Pack object name for letter, +1 for paranoia */
-char versionstr[MU_BUF + 1];	    /* Version of Rogue being used, +1 for paranoia */
-char roguename[MU_BUF + 1];	    /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
-char playername[MU_BUF + 1];	    /* Name we are playing under, +1 for paranoia */
+char pending_call_name[NAMSIZ + PAD]; /* Pack object name for letter, +1 for paranoia */
+char versionstr[MU_BUF + PAD];	    /* Version of Rogue being used, +1 for paranoia */
+char roguename[MU_BUF + PAD];	    /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
+char playername[MU_BUF + PAD];	    /* Name we are playing under, +1 for paranoia */
 char *termination = "perditus";	    /* Latin verb for how we died */
 
 /* Integers and Booleans */
@@ -232,10 +232,10 @@ bool replaying = false;	       /* True if replaying old game */
 bool revvideo = false;	       /* True if in rev. video mode */
 int rightring = NONE;	       /* Index of our right ring */
 int rogpid = -1;	       /* Pid of rogue process */
-int room[RGRID + 1];	       /* Flags for each room, +! for paranoia */
+int room[RGRID + PAD];	       /* Flags for each room, +! for paranoia */
 int row = 0;		       /* Current cursor position (row) */
 int col = 0;		       /* Current cursor position (col) */
-int scrmap[R][C + 1];	       /* Flags bits for level map, +1 for paranoia */
+int scrmap[R][C + PAD];	       /* Flags bits for level map, +1 for paranoia */
 int slowed = 0;		       /* turns since we slowed a monster */
 int stairrow = 0;	       /* Position of stairs on this level (row) */
 int staircol = 0;	       /* Position of stairs on this level (col) */
@@ -251,27 +251,27 @@ int version = 0;	       /* rogue version is an integer as set by getrougeversion
 int wplusdam = 2;	       /* Our plus damage from weapon bonus */
 int wplushit = 1;	       /* Our plus hit from weapon bonus */
 int zone = NONE;	       /* Current screen zone, 0..8 */
-int zonemap[RGRID][RGRID + 1]; /* Connectivity map - Map of zones connections, +1 for paranoia */
+int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
 /* Functions */
 void (*istat)(int);
 
 /* Stuff list, list of objects on this level */
-stuffrec slist[MAXSTUFF + 1]; /* +1 for paranoia */
+stuffrec slist[MAXSTUFF + PAD]; /* +1 for paranoia */
 int slistlen = 0;	      /* count of objects in slist[] */
 
 /* Monster list, list of monsters on this level */
-monrec mlist[MAXMONST + 1]; /* +1 for paranoia */
+monrec mlist[MAXMONST + PAD]; /* +1 for paranoia */
 int mlistlen = 0;	    /* count of monsters in mlist[] */
 
 char targetmonster = '@'; /* Monster we are arching at */
 
 /* Monster attribute and Long term memory arrays */
-attrec monatt[Z + 1];	    /* Monster attributes, +1 for paranoia */
+attrec monatt[Z + PAD];	    /* Monster attributes, +1 for paranoia */
 lrnrec ltm;		    /* Long term memory -- general */
-ltmrec monhist[MAXMON + 1]; /* Long term memory -- creatures, +1 for paranoia */
+ltmrec monhist[MAXMON + PAD]; /* Long term memory -- creatures, +1 for paranoia */
 int nextmon = 0;	    /* Length of LTM */
-int monindex[MAXMONST + 1]; /* Index into monhist array, +1 for paranoia */
+int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
 int geneid = 0;						     /* Id of genotype */
@@ -289,7 +289,7 @@ static int knob[MAXKNOB] = {50, 50, 50, 50, 50, 50, 50, 50}; /* Knobs */
 char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting:          ", "using arrows:     ",
 			    "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 /* Door search map */
-char timessearched[R][C + 1]; /* +1 for paranoia */
+char timessearched[R][C + PAD]; /* +1 for paranoia */
 char timestosearch = '\0';
 int searchstartr = NONE;
 int searchstartc = NONE;
@@ -345,8 +345,8 @@ stuff translate[128] = {/* \00x */ none,   none,   none, none,	none,	none,  none
 			/* \17x */ none,   none,   none, none,	none,	none,  none, none};
 
 /* Inventory, contents of our pack */
-char space[MAXINV][NAMSIZ + 1]; /* inventory string space, +1 for paranoia */
-invrec inven[MAXINV + 1];	/* +1 for paranoia */
+char space[MAXINV][NAMSIZ + PAD]; /* inventory string space, +1 for paranoia */
+invrec inven[MAXINV + PAD];	/* +1 for paranoia */
 int invcount = 0;
 
 /* Time history */
@@ -362,8 +362,8 @@ jmp_buf commandtop;
 bool quiet = false; /* True ==> quiet mode */
 
 /* static storage */
-static char genelock[TY_BUF + 1]; /* Gene pool lock file, +1 for paranoia */
-static char genelog[TY_BUF + 1];  /* Genetic learning log file, +1 for paranoia */
+static char genelock[TY_BUF + PAD]; /* Gene pool lock file, +1 for paranoia */
+static char genelog[TY_BUF + PAD];  /* Genetic learning log file, +1 for paranoia */
 
 /* static function declarations */
 static void onintr(int sig);
@@ -382,13 +382,13 @@ extern sigjmp_buf jmp_point;   /* non-local jump point for SIGARLM signals if jm
 int
 main(int argc, char *argv[])
 {
-    char msg[SM_BUF + 1];	  /* message buffer, +1 for paranoia */
+    char msg[SM_BUF + PAD];	  /* message buffer, +1 for paranoia */
     bool singlestep = false;	  /* True ==> go one turn */
     bool startecho = true;	  /* True ==> start writing to the rogomatic game log on startup */
     bool startingup = true;	  /* True ==> startup started but not complete */
     char logfilename[100];	  /* Name of log file */
     pid_t pid = -1;		  /* process id */
-    char pidfilename[TY_BUF + 1]; /* +1 for paranoia */
+    char pidfilename[TY_BUF + PAD]; /* +1 for paranoia */
     FILE *pidfp = NULL;		  /* open pidfilename stream */
     int player_lock_fd = -1;	  /* player lock file descriptor */
     char *ROGOTIMER = NULL;	  /* ROGOTIMER environment variable or NULL */
@@ -520,7 +520,9 @@ main(int argc, char *argv[])
     } else {
 	snprintf(roguename, MU_BUF, "Rog-O-Matic %s", RGMVER);
     }
-    roguename[MU_BUF] = '\0'; /* paranoia */
+#if PAD > 0
+    roguename[MU_BUF] = '\0'; /* paranoia, assumes PAD > 0 */
+#endif
 
     /*
      * use the final word of the roguename as the player name
@@ -1192,7 +1194,7 @@ main(int argc, char *argv[])
 	struct timeval tp;	  /* now in UTC */
 	struct tm *now;		  /* UTC now broken out into segments */
 	char timebuf[MU_BUF + 1]; /* goodgame + . + YYYYMMDD.HHMMSS */
-	char suffix[MU_BUF + 1];  /* end of the renamed log filename, +1 for paranoia */
+	char suffix[MU_BUF + PAD];  /* end of the renamed log filename, +1 for paranoia */
 	char *lognam = NULL;	  /* name of log that will be saved under rgmdir */
 
 	/* zeroize arrays */

@@ -99,6 +99,13 @@ typedef enum { false = 0, true = 1 } bool;
 #    define not_reached() abort()
 #  endif
 
+/* Paranoia padding for buffers can be turned off by NDEBUG. */
+#if defined(NDEBUG)
+#  define PAD		(0)
+#else
+#  define PAD		(1)
+#endif
+
 /* Critical buffer sizes */
 
 /* BIGBUF - 2K (2048) is a good size */
@@ -744,7 +751,7 @@ typedef struct {
 } lrnrec;
 
 typedef struct {
-    char m_name[NAMSIZ + 1]; /* +1 for paranoia */
+    char m_name[NAMSIZ + PAD]; /* +1 for paranoia */
     probability wehit, theyhit, arrowhit;
     statistic htokill, damage, atokill;
 } ltmrec;
@@ -756,7 +763,7 @@ typedef struct {
 } invrec;
 
 typedef struct {
-    int activity[T_LISTLEN + 1]; /* +1 for paranoia */
+    int activity[T_LISTLEN + PAD]; /* +1 for paranoia */
     int timestamp;
 } timerec;
 

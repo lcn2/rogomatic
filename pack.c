@@ -64,9 +64,9 @@ static void countpack(void);
 char *
 itemstr(int i)
 {
-    static char ispace[BIGBUF + 1]; /* +1 for paranoia */
+    static char ispace[BIGBUF + PAD]; /* +1 for paranoia */
     char *item = ispace;
-    static char ispace2[BIGBUF + 1]; /* +1 for paranoia */
+    static char ispace2[BIGBUF + PAD]; /* +1 for paranoia */
 
     memset(ispace, 0, sizeof(ispace)); /* paranoia */
     if (i < 0 || i >= MAXINV) {
@@ -346,9 +346,9 @@ int
 inventory(char *msgstart, char *msgend)
 {
     char *p, *q, *mess = msgstart, *mend = msgend;
-    char objname[NAMSIZ + 1];  /* +1 for paranoia */
-    char dbname[NAMSIZ + 1];   /* +1 for paranoia */
-    char codename[NAMSIZ + 1]; /* +1 for paranoia */
+    char objname[NAMSIZ + PAD];  /* +1 for paranoia */
+    char dbname[NAMSIZ + PAD];   /* +1 for paranoia */
+    char codename[NAMSIZ + PAD]; /* +1 for paranoia */
     int n, ipos, xknow = 0, newitem = 0, inuse = 0, printed = 0;
     int plushit = UNKNOWN, plusdam = UNKNOWN, charges = UNKNOWN;
     stuff what;

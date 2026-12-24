@@ -44,7 +44,7 @@
 /* static declarations */
 
 static int expDor, expavoidval;
-static int avdmonsters[R][C + 1]; /* +1 for paranoia */
+static int avdmonsters[R][C + PAD]; /* +1 for paranoia */
 
 static int rogo_connect[RGRID][4] = {/* Room  top    bot   left  right*/
 				     /* 0 */ {-1, 3, -1, 1},
@@ -1399,7 +1399,7 @@ avoid(void)
  */
 
 static int archrow = NONE, archcol = NONE, archturns = NONE;
-static int archval[R][C + 1]; /* +1 for paranoia */
+static int archval[R][C + PAD]; /* +1 for paranoia */
 
 /* m - Monster to attack */
 /* trns - Minimum number of arrows to make it worthwhile */

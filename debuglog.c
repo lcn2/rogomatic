@@ -46,7 +46,7 @@ static void
 err_doit(int errnoflag, int error, const char *fmt, va_list ap)
 {
     FILE *stream = stderr;    /* stream to write and flush */
-    char buf[2 * BIGBUF + 1]; /* +1 for paranoia */
+    char buf[2 * BIGBUF + PAD]; /* +1 for paranoia */
     char *p;		      /* bug char to write write as "^" + un-controlled character */
 
     /* zeroize arrays */

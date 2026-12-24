@@ -72,8 +72,8 @@ main(int argc, char *argv[])
     int bucket[NUMBUK], killed[NUMBUK][NOMON], level = 0, dolev = 0;
     int total[NOMON];
     int i, j, h, f;
-    char killer[MU_BUF + 1]; /* name of killer, +1 for paranoia */
-    char plot[MU_BUF + 1];   /* plot line, +1 for paranoia */
+    char killer[MU_BUF + PAD]; /* name of killer, +1 for paranoia */
+    char plot[MU_BUF + PAD];   /* plot line, +1 for paranoia */
 
     /* zeroize arrays */
     memset(bucket, 0, sizeof(bucket)); /* paranoia */

@@ -329,7 +329,7 @@ matchnum(char ch)
 static int
 fetchnum(char ch)
 {
-    char num[MU_BUF + 1]; /* +1 for paranoia */
+    char num[MU_BUF + PAD]; /* +1 for paranoia */
     int ind = 1;
     bool done = false;
 
