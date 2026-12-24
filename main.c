@@ -520,7 +520,9 @@ main(int argc, char *argv[])
     } else {
 	snprintf(roguename, MU_BUF, "Rog-O-Matic %s", RGMVER);
     }
-    roguename[MU_BUF] = '\0'; /* paranoia */
+#if PAD > 0
+    roguename[MU_BUF] = '\0'; /* paranoia, assumes PAD > 0 */
+#endif
 
     /*
      * use the final word of the roguename as the player name

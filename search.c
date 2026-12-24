@@ -57,9 +57,9 @@ static int mvtype = 0;
 static int didinit = 0;
 
 static int validatemap(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int *, int *, int *));
-static int searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + 1], int *trow,
+static int searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow,
 		      int *tcol);
-static int searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + 1], int *trow,
+static int searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow,
 		    int *tcol);
 
 /*
@@ -331,7 +331,7 @@ setnewgoal(void)
  */
 
 static int
-searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + 1], int *trow, int *tcol)
+searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow, int *tcol)
 {
     int r, c, sdir, tempdir;
 
@@ -388,7 +388,7 @@ searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *)
  */
 
 static int
-searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + 1], int *trow, int *tcol)
+searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow, int *tcol)
 {
     int searchcontinue = 10000000, type, havetarget = 0, depth = 0;
     int r, c, nr, nc;

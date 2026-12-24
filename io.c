@@ -1147,8 +1147,9 @@ terpbot(void)
 	    if (i < C - 1) {
 		screen[R - 1][i + 1] = '\0';
 	    }
-	    screen[R - 1][C] = '\0'; /* paranoia */
-
+#if PAD > 0
+	    screen[R - 1][C] = '\0'; /* paranoia, assumes PAD > 0*/
+#endif
 	    if (emacs) {
 		snprintf(modeline, SM_BUF, " %s (%%b)", screen[R - 1]);
 
