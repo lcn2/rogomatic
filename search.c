@@ -48,11 +48,11 @@
 
 /* static declarations */
 
-static int moveavd[R][C + 1];	/* +1 for paranoia */
-static int moveval[R][C + 1];	/* +1 for paranoia */
-static int movecont[R][C + 1];	/* +1 for paranoia */
-static int movedepth[R][C + 1]; /* +1 for paranoia */
-static char mvdir[R][C + 1];	/* +1 for paranoia */
+static int moveavd[R][C + PAD];	/* +1 for paranoia */
+static int moveval[R][C + PAD];	/* +1 for paranoia */
+static int movecont[R][C + PAD];	/* +1 for paranoia */
+static int movedepth[R][C + PAD]; /* +1 for paranoia */
+static char mvdir[R][C + PAD];	/* +1 for paranoia */
 static int mvtype = 0;
 static int didinit = 0;
 
@@ -394,7 +394,7 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
     int r, c, nr, nc;
     int k;
     char begin[QSIZE], *end, *head, *tail;
-    int saveavd[R][C + 1]; /* +1 for paranoia */
+    int saveavd[R][C + PAD]; /* +1 for paranoia */
     int val, avd, cont;
     int any;
     static int sdirect[8] = {4, 6, 0, 2, 5, 7, 1, 3}, sdeltr[8] = {0, -1, 0, 1, -1, -1, 1, 1},

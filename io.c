@@ -1060,8 +1060,8 @@ getrogue(char *waitstr, int onat)
 void
 terpbot(void)
 {
-    char sstr[MU_BUF + 1];     /* scanned string, +1 for paranoia */
-    char modeline[SM_BUF + 1]; /* mode line, +1 for paranoia */
+    char sstr[MU_BUF + PAD];     /* scanned string, +1 for paranoia */
+    char modeline[SM_BUF + PAD]; /* mode line, +1 for paranoia */
     int oldlev = Level, oldgold = Gold, oldhp = Hp, Str18 = 0;
     extern int geneid;
     int i, oldstr = Str, oldAc = Ac, oldExp = Explev;
@@ -1227,7 +1227,7 @@ dumpwalls(void)
 void
 sendnow(char *f, ...)
 {
-    char cmd[MU_BUF + 1]; /* command string, +1 for paranoia */
+    char cmd[MU_BUF + PAD]; /* command string, +1 for paranoia */
     char *s = cmd;
     va_list ap;
 
@@ -1285,7 +1285,7 @@ sendcnow(char c)
 void
 rogo_send(char *f, ...)
 {
-    char cmd[MU_BUF + 1]; /* command string, +1 for paranoia */
+    char cmd[MU_BUF + PAD]; /* command string, +1 for paranoia */
     char *s = cmd;
     va_list ap;
 
@@ -1627,7 +1627,7 @@ waitfor(char *mess)
 void
 say(char *f, ...)
 {
-    char buf[BUFSIZ + 1]; /* message buffer, +1 for paranoia */
+    char buf[BUFSIZ + PAD]; /* message buffer, +1 for paranoia */
     char *b;
     va_list ap;
 
@@ -1658,7 +1658,7 @@ say(char *f, ...)
 void
 saynow(char *f, ...)
 {
-    char buf[BUFSIZ + 1]; /* message buffer, +1 for paranoia */
+    char buf[BUFSIZ + PAD]; /* message buffer, +1 for paranoia */
     char *b;
     va_list ap;
 
@@ -2064,8 +2064,8 @@ clearscreen(void)
 char *
 statusline(void)
 {
-    static char staticarea[BIGBUF + 1];	 /* +1 for paranoia */
-    static char staticarea2[BIGBUF + 1]; /* +1 for paranoia */
+    static char staticarea[BIGBUF + PAD];	 /* +1 for paranoia */
+    static char staticarea2[BIGBUF + PAD]; /* +1 for paranoia */
     char *ret;				 /* static buffer to return as a NUL terminated string */
 
     memset(staticarea, 0, sizeof(staticarea)); /* paranoia */

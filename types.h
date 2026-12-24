@@ -99,6 +99,13 @@ typedef enum { false = 0, true = 1 } bool;
 #    define not_reached() abort()
 #  endif
 
+/* Paranoia padding for buffers can be turned off by NDEBUG. */
+#if defined(NDEBUG)
+#  define PAD
+#else
+#  define PAD	(1)
+#endif
+
 /* Critical buffer sizes */
 
 /* BIGBUF - 2K (2048) is a good size */

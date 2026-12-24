@@ -43,8 +43,8 @@ int
 findscore (char *rogue, char *roguename)
 {
   int score, best = -1;
-  char cmd[TY_BUF + 1]; /* rogue -s command, +1 for paranoia */
-  char buffer[BUFSIZ + 1]; /* read buffer, +1 for paranoia */
+  char cmd[TY_BUF + PAD]; /* rogue -s command, +1 for paranoia */
+  char buffer[BUFSIZ + PAD]; /* read buffer, +1 for paranoia */
   char *s;
   char tmpfname[MU_BUF + 1];
   FILE *tmpfil;

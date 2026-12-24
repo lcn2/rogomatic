@@ -43,7 +43,7 @@
 
 /* static declarations */
 
-static int levelmap[RGRID + 1] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; /* +1 for paranoia */
+static int levelmap[RGRID + PAD] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; /* +1 for paranoia */
 
 static void clearcurrect(void);
 static void teleport(void);
@@ -135,7 +135,7 @@ static struct {
     int bot;
     int left;
     int right;
-} bounds[RGRID + 1] = {/* +1 for paranoia */
+} bounds[RGRID + PAD] = {/* +1 for paranoia */
 
 		       /* top bot left right */
 		       /*0*/ {1, 6, 0, 25},

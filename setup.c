@@ -133,9 +133,9 @@ main(int argc, char *argv[])
     int child;			 /* fork return: child process id (parent), or 0 (child) */
     char *rfile = NULL;		 /* rogue executable path, or NULL */
     char *rfilearg = NULL;	 /* rogue executable path as specified by -f rogue, or NULL*/
-    char options[MU_BUF + 1];	 /* rogomatic options, +1 for paranoia */
-    char ropts[SM_BUF + 1];	 /* rogue options, +1 for paranoia */
-    char roguename[MU_BUF + 1];	 /* rogue player name, +1 for paranoia */
+    char options[MU_BUF + PAD];	 /* rogomatic options, +1 for paranoia */
+    char ropts[SM_BUF + PAD];	 /* rogue options, +1 for paranoia */
+    char roguename[MU_BUF + PAD];	 /* rogue player name, +1 for paranoia */
     char *pfile = NULL;		 /* player path, or NULL */
     char *pfilearg = NULL;	 /* player executable path as specified by -P player, or NULL*/
     char *program = "";		 /* our name */
@@ -646,7 +646,7 @@ main(int argc, char *argv[])
     } else {
 	/* Encode the open files into a two character string */
 	char ft[3];
-	char rp[MU_BUF + 1]; /* rogue pid, +1 for paranoia */
+	char rp[MU_BUF + PAD]; /* rogue pid, +1 for paranoia */
 
 	/*
 	 * parent process that will become player
