@@ -600,16 +600,7 @@ getrogue(char *waitstr, int onat)
 			dwait(D_WARNING, __func__, "Started logging --More-- loop");
 		    }
 
-		    /* Send a space (and possibly a semicolon) to clear the message */
-		    if (onat == 2) {
-			if (version >= RV54B && potion_state == p_more) {
-			    sendnow(" ");
-			} else {
-			    sendnow(" ;");
-			}
-		    } else {
-			sendnow(" ");
-		    }
+		    sendnow(" ;");
 
 		    /* Clear the "--More--" of the end of the message */
 		    for (i = col - 7; i < col; ++i) {
