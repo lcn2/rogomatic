@@ -49,7 +49,7 @@
 /* Single shot timeout timer and timer jump point */
 struct itimerval timer = {/* single shot timeout timer in seconds if > 0.0 seconds */
 			  .it_interval = {0, 0},
-			  .it_value = {0, 0}};
+			  .it_value = {ROGOTIMER_SEC, 0}};
 bool jmp_point_ready = false; /* True if non-local jump point for SIGARLM signals has been setup */
 sigjmp_buf jmp_point;	      /* non-local jump point for SIGARLM signals if jmp_point_ready is true */
 
