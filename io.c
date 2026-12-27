@@ -347,7 +347,7 @@ getrogue(char *waitstr, int onat)
 		if (version < RV53A) {
 		    sendnow("%c;%c//;", ESC, ctrl('l'));
 		} else {
-		    sendnow("%c;%c;", ESC, ctrl('r'));
+		    sendnow("%c; ;%c;", ESC, ctrl('r'));
 		}
 
 		/* try to restore the screen to some sane state */
