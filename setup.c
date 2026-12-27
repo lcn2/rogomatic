@@ -51,7 +51,7 @@
 #define READ 0
 #define WRITE 1
 
-#define VERSION "14.3.0 2026-09-18"
+#define VERSION "14.3.1 2026-12-27"
 
 /*
  * global declarations
