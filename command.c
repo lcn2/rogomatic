@@ -96,7 +96,7 @@ void
 command(int tmode, char *f, ...)
 {
     int times;
-    char cmd[MU_BUF + 1]; /* rogue command, +1 for paranoia */
+    char cmd[MU_BUF + PAD]; /* rogue command, +1 for paranoia */
     va_list ap;
 
     /* zeroize arrays */

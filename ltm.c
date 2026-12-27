@@ -45,7 +45,7 @@
 
 /* static declarations */
 static bool nosave = false;	/* True ==> dont write ltm back out */
-static char ltmnam[TY_BUF + 1]; /* Long term memory file name, +1 for paranoia */
+static char ltmnam[TY_BUF + PAD]; /* Long term memory file name, +1 for paranoia */
 
 static void readltm(void);
 static void parsemonster(char *monster);

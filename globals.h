@@ -39,19 +39,19 @@ extern FILE *trogue;	 /* Pipe to Rogue process */
 /* global characters and strings */
 extern char afterid;			   /* Letter of obj after identify */
 extern char *genocide;			   /* List of monsters to genocide */
-extern char genocided[MU_BUF + 1];	   /* List of monsters genocided, +1 for paranoia */
-extern char lastcmd[MU_BUF + 1];	   /* Copy of last command sent to Rogue, +1 for paranoia */
-extern char lastname[NAMSIZ + 1];	   /* Name of last potion/scroll/wand, +1 for paranoia */
+extern char genocided[MU_BUF + PAD];	   /* List of monsters genocided, +1 for paranoia */
+extern char lastcmd[MU_BUF + PAD];	   /* Copy of last command sent to Rogue, +1 for paranoia */
+extern char lastname[NAMSIZ + PAD];	   /* Name of last potion/scroll/wand, +1 for paranoia */
 extern char nextid;			   /* Next object to identify */
-extern char screen[R][C + 1];		   /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
-extern char sumline[BIGBUF + 1];	   /* Termination message for Rogomatic, +1 for paranoia */
-extern char sumline2[BIGBUF + 1];	   /* alternate sumline buffer, +1 for paranoia */
-extern char ourkiller[MU_BUF + 1];	   /* What was listed on the tombstone - How we died, +1 for paranoia */
+extern char screen[R][C + PAD];		   /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
+extern char sumline[BIGBUF + PAD];	   /* Termination message for Rogomatic, +1 for paranoia */
+extern char sumline2[BIGBUF + PAD];	   /* alternate sumline buffer, +1 for paranoia */
+extern char ourkiller[MU_BUF + PAD];	   /* What was listed on the tombstone - How we died, +1 for paranoia */
 extern char pending_call_letter;	   /* If non-blank we have a call it to do - Pack object we know a name for */
-extern char pending_call_name[NAMSIZ + 1]; /* Pack object name for letter, +1 for paranoia */
-extern char versionstr[MU_BUF + 1];	   /* Version of Rogue being used, +1 for paranoia */
-extern char roguename[MU_BUF + 1];	   /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
-extern char playername[MU_BUF + 1];	   /* Name we are playing under, +1 for paranoia */
+extern char pending_call_name[NAMSIZ + PAD]; /* Pack object name for letter, +1 for paranoia */
+extern char versionstr[MU_BUF + PAD];	   /* Version of Rogue being used, +1 for paranoia */
+extern char roguename[MU_BUF + PAD];	   /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
+extern char playername[MU_BUF + PAD];	   /* Name we are playing under, +1 for paranoia */
 extern char *termination;		   /* Latin verb for how we died */
 
 /* global integers */
@@ -141,10 +141,10 @@ extern bool replaying;		      /* True if replaying old game */
 extern bool revvideo;		      /* True if in rev. video mode */
 extern int rightring;		      /* Index of our right ring */
 extern int rogpid;		      /* Process id of rogue process */
-extern int room[RGRID + 1];	      /* Flags for each room, +1 for paranoia */
+extern int room[RGRID + PAD];	      /* Flags for each room, +1 for paranoia */
 extern int row;			      /* Current cursor position (row) */
 extern int col;			      /* Current cursor position (col) */
-extern int scrmap[R][C + 1];	      /* attribute flags for squares, +1 for paranoia */
+extern int scrmap[R][C + PAD];	      /* attribute flags for squares, +1 for paranoia */
 extern int slowed;		      /* turns since we slowed a monster */
 extern int stairrow;		      /* Position of stairs on this level (row) */
 extern int staircol;		      /* Position of stairs on this level (col) */
@@ -160,7 +160,7 @@ extern int version;		      /* rogue version is an integer as set by getrougevers
 extern int wplusdam;		      /* Our plus damage from weapon bonus */
 extern int wplushit;		      /* Our plus hit from weapon bonus */
 extern int zone;		      /* Current zone (0 to 8) */
-extern int zonemap[RGRID][RGRID + 1]; /* Connectivity map - Map of zones connections, +1 for paranoia */
+extern int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
 /* Status line variables */
 extern int Level, MaxLevel, Gold, Hp, Hpmax, Str, Strmax, Ac, Exp, Explev;
@@ -168,10 +168,10 @@ extern char Ms[]; /* Msg 'X', 'Hungry', 'Weak', 'Fainting' */
 extern int turns; /* Est time in Rogue turns since start */
 
 /* Geometry data */
-extern int deltc[DNUM + 1];   /* Displacements for directions, +1 for paranoia */
-extern int deltr[DNUM + 1];   /* Displacements for directions, +1 for paranoia */
-extern int deltrc[DNUM + 1];  /* ditto, +1 for paranoia */
-extern char keydir[DNUM + 1]; /* Directions for motion keys, +1 for paranoia */
+extern int deltc[DNUM + PAD];   /* Displacements for directions, +1 for paranoia */
+extern int deltr[DNUM + PAD];   /* Displacements for directions, +1 for paranoia */
+extern int deltrc[DNUM + PAD];  /* ditto, +1 for paranoia */
+extern char keydir[DNUM + PAD]; /* Directions for motion keys, +1 for paranoia */
 extern int movedir;	      /* Which direction did we last move */
 extern stuff translate[128];  /* what Rogue characters represent */
 
@@ -184,8 +184,8 @@ extern bool jmp_point_ready;   /* True if non-local jump point for SIGARLM signa
 extern sigjmp_buf jmp_point;   /* non-local jump point for SIGARLM signals if jmp_point_ready is true */
 
 /* Objects in pack */
-extern char space[MAXINV][NAMSIZ + 1]; /* inventory string space, +1 for paranoia */
-extern invrec inven[MAXINV + 1];       /* +1 for paranoia */
+extern char space[MAXINV][NAMSIZ + PAD]; /* inventory string space, +1 for paranoia */
+extern invrec inven[MAXINV + PAD];       /* +1 for paranoia */
 extern int invcount;
 
 /* Stuff on this level */
@@ -204,7 +204,7 @@ extern bool new_findroom;
 extern bool new_search;
 extern bool new_stairs;
 extern bool new_arch;
-extern char timessearched[R][C + 1]; /* +1 for paranoia */
+extern char timessearched[R][C + PAD]; /* +1 for paranoia */
 extern char timestosearch;
 extern int searchstartr, searchstartc;
 extern int reusepsd;

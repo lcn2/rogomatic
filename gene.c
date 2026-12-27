@@ -49,8 +49,8 @@ extern void set_rgmdir(bool time_subpath);
  * global declarations
  */
 
-char genelock[TY_BUF + 1] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
-char genepool[TY_BUF + 1] = {'\0'}; /* Gene pool, +1 for paranoia */
+char genelock[TY_BUF + PAD] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
+char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
 char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting:          ", "using arrows:     ",
 			    "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 bool quiet = false; /* true ==> quiet mode */
@@ -58,7 +58,7 @@ bool quiet = false; /* true ==> quiet mode */
 int
 main(int argc, char *argv[])
 {
-    char genelog[TY_BUF + 1]; /* Genetic learning log file, +1 for paranoia */
+    char genelog[TY_BUF + PAD]; /* Genetic learning log file, +1 for paranoia */
     int m = 10, init = 0, version = RV53A, full = 0;
     unsigned int seed = 0;
     int lock_fd;
