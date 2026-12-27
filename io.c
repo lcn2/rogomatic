@@ -266,7 +266,7 @@ getrogue(char *waitstr, int onat)
     char *call_it = "Call it: ";       /* FSM to check for "Call it: " */
     char *more = "--More--";	       /* FSM to check for "--More--' */
     char *for_list = "(* for list): "; /* FSM to check for "(* for list): " prompt */
-    char *tombstone_grass = ")______"; /* FSM to check for ")______" (tombstone grass) */
+    char *tombstone_grass = "_)______"; /* FSM to check for "_)______" (tombstone grass) */
     char *wait_msg = waitstr;	       /* FSM to check for the wait msg */
 
     bool botprinted = false;
@@ -515,6 +515,8 @@ getrogue(char *waitstr, int onat)
 		     * parse top line message from rogue
 		     */
 		    terpmes();
+// 		    /* Reset */
+// 		    for_list = "(* for list): ";
 		}
 	    } else {
 		for_list = "(* for list): ";
@@ -619,6 +621,8 @@ getrogue(char *waitstr, int onat)
 		    }
 
 		    terpmes(); /* Interpret the message */
+// 		    /* Reset */
+// 		    more = "--More--";
 		}
 	    } else {
 		more = "--More--";
@@ -1239,6 +1243,7 @@ sendnow(char *f, ...)
     vsnprintf(cmd, MU_BUF, f, ap);
     va_end(ap);
 
+    debuglog("SEND    [%s]\n", cmd);
     while (*s) {
 	sendcnow(*s++);
     }

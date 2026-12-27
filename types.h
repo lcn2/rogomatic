@@ -136,7 +136,7 @@ typedef enum { false = 0, true = 1 } bool;
 
 /* Global Preprocessor constants */
 
-#  define ILL ";'"
+#  define ILL "';'"		/* Wait for `Illegal command ';'` reply after `sendnow(";")` */
 #  define MAXATTEMPTS (10)
 #  define ROGQUIT (-2)
 #  define DIED (1)
@@ -152,6 +152,9 @@ typedef enum { false = 0, true = 1 } bool;
 #  define MAXMON (128)
 #  define SUCCESS (1)
 #  define FAILURE (0)
+
+/* GH-10 Always set an input timeout. */
+#  define ROGOTIMER_SEC (1)
 
 /*
  * Magic numbers for Invisible stalker strategies
