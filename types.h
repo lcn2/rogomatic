@@ -99,11 +99,25 @@ typedef enum { false = 0, true = 1 } bool;
 #    define not_reached() abort()
 #  endif
 
-/* Paranoia padding for buffers can be turned off by NDEBUG. */
-#if defined(NDEBUG)
-#  define PAD		(0)
-#else
-#  define PAD		(1)
+/*
+ * Paranoia padding for buffers can be turned off (set to 0) by NDEBUG,
+ * and expanded to 1024 by KILOPAD when NDEBUG isn't defined.
+ *
+ * Defining PAD explicitly on the compile line will override
+ * both use of NDEBUG, and KILOPAD.
+ *
+ * By default, paranoia padding is just 1.
+ */
+#if !defined(PAD)
+#  if defined(NDEBUG)
+#    define PAD		(0)
+#  else
+#    if defined(KILOPAD)
+#      define PAD		(1024)
+#    else
+#      define PAD		(1)
+#    endif
+#  endif
 #endif
 
 /* Critical buffer sizes */
