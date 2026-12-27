@@ -78,10 +78,10 @@ static void markchokepts(void);
 int
 markcycles(int print)
 {
-    short mark[R_C + 1]; /* +1 for paranoia */
+    short mark[R_C + PAD]; /* +1 for paranoia */
     struct {
 	short where, door, dirs;
-    } st[SM_BUF + 1 + 1]; /* +1 for fencepost, +1 for paranoia */
+    } st[SM_BUF + 1 + PAD]; /* +1 for fencepost, +1 for paranoia */
     int sp, newsquare;
     int *Scr;
     int whichdir;
