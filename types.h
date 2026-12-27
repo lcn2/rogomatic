@@ -174,6 +174,9 @@ typedef enum { false = 0, true = 1 } bool;
 #  define SUCCESS (1)
 #  define FAILURE (0)
 
+/* GH-10 Always set an input timeout. */
+#  define ROGOTIMER_SEC (1)
+
 /*
  * Magic numbers for Invisible stalker strategies
  */
