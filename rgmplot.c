@@ -71,13 +71,13 @@ main(int argc, char *argv[])
 {
     int mm, dd, yy, score = 0, lastday = -1, lastmon = -1, lastyy = -1, h;
     int sumscores = 0, numscores = 0, i;
-    int sum[AVLEN + 1]; /* daily score accumulated sum, +1 for paranoia */
-    int num[AVLEN + 1]; /* daily score, +1 for paranoia */
+    int sum[AVLEN + PAD]; /* daily score accumulated sum, +1 for paranoia */
+    int num[AVLEN + PAD]; /* daily score, +1 for paranoia */
     int rsum, rnum, davg, ravg;
-    char player[MU_BUF + 1]; /* rogue player, +1 for paranoia */
-    char plot[MU_BUF + 1];   /* plot string, +1 for paranoia */
+    char player[MU_BUF + PAD]; /* rogue player, +1 for paranoia */
+    char plot[MU_BUF + PAD];   /* plot string, +1 for paranoia */
     char creative;
-    char buf[MU_BUF + 1]; /* message buffer, +1 for paranoia */
+    char buf[MU_BUF + PAD]; /* message buffer, +1 for paranoia */
 
     /* zeroize arrays */
     memset(player, 0, sizeof(player)); /* paranoia */
