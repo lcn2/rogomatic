@@ -1067,7 +1067,7 @@ readident(char *name)
     int obj;
     char id = '*'; /* Default is "* for list" */
     stuff item_type = none;
-    char lookup_name[NAMSIZ + 1]; /* +1 for paranoia */
+    char lookup_name[NAMSIZ + PAD]; /* +1 for paranoia */
 
     if (!replaying && version < RV53A && (nextid < LETTER(0) || nextid > LETTER(invcount))) {
 	dwait(D_FATAL, __func__, "nextid: %d afterid: %d invcount: %d", nextid, afterid, invcount);
@@ -1193,7 +1193,7 @@ rampage(void)
 	len = strlen(genocided);
 	if (len + 1 < sizeof(genocided)) { /* paranoia */
 	    genocided[len] = monc;
-	    genocided[len + 1] = '\0'; /* paranoia */
+	    genocided[len + PAD] = '\0'; /* paranoia */
 	    genocide++;
 	} else {
 	    dwait(D_ERROR, __func__, "genocide table is full");

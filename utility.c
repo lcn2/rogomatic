@@ -77,7 +77,7 @@ rogo_baudrate(void)
 char *
 getname(void)
 {
-    static char name[MU_BUF + 1] = {'\0'}; /* +1 for paranoia */
+    static char name[MU_BUF + PAD] = {'\0'}; /* +1 for paranoia */
     struct passwd *pw;
 
     /*
@@ -374,7 +374,7 @@ form_path(const char *dir, const char *file)
 
 	/* form full path */
 	len = strlen(dir) + 1 + strlen(file);
-	path = calloc(len + 1 + 1, 1); /* +1 for NUL, +1 for paranoia */
+	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
 	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc full path for %s/%s\n", __func__, __FILE__,
 		 __LINE__, dnum, dir, file);
@@ -387,7 +387,7 @@ form_path(const char *dir, const char *file)
 
 	/* form path */
 	len = strlen(file);
-	path = calloc(len + 1 + 1, 1); /* +1 for NUL, +1 for paranoia */
+	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
 	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc path for %s\n", __func__, __FILE__, __LINE__, dnum,
 		 file);
@@ -432,7 +432,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
 	/* form full path */
 	len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
-	path = calloc(len + 1 + 1, 1); /* +1 for NUL, +1 for paranoia */
+	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
 	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc full path for %s/%s\n", __func__, __FILE__,
 		 __LINE__, dnum, dir, file);
@@ -445,7 +445,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
 	/* form path */
 	len = strlen(prefix) + strlen(file);
-	path = calloc(len + 1 + 1, 1); /* +1 for NUL, +1 for paranoia */
+	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
 	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc path for %s\n", __func__, __FILE__, __LINE__, dnum,
 		 file);

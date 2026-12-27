@@ -114,7 +114,7 @@ dumpscore(char *vers)
     char *delfil = NULL;  /* rogomatic delta file path */
     char *newfil = NULL;  /* rogomatic new file path */
     char *allfil = NULL;  /* rogomatic all scores file path */
-    char cmd[BIGBUF + 1]; /* shell command buffer, +1 for paranoia */
+    char cmd[BIGBUF + PAD]; /* shell command buffer, +1 for paranoia */
     FILE *scoref;	  /* score file stream */
     FILE *deltaf;	  /* delta file stream */
     int oldmask;	  /* original umask */
