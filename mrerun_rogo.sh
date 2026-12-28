@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.0.1 2026-08-10"
+export VERSION="1.1.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -497,6 +497,7 @@ if [[ ! -w $RGMDIR ]]; then
     echo "$0: ERROR: not a writable directory: $RGMDIR" 1>&2
     exit 4
 fi
+export PLAYER_LOCK="$RGMDIR/player.lck"
 
 
 # set the .stopfile if -s was not used
@@ -522,12 +523,9 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
     echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
     echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
-    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
     echo "$0: debug[3]: UNSTUCK_PLAYER_TOOL=$UNSTUCK_PLAYER_TOOL" 1>&2
-    echo "$0: debug[3]: BASE_RGMDIR=$BASE_RGMDIR" 1>&2
-    echo "$0: debug[3]: S_FLAG=$S_FLAG" 1>&2
-    echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
+    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: USLEEP=$USLEEP" 1>&2
     echo "$0: debug[3]: CAP_H_FLAG=$CAP_H_FLAG" 1>&2
     echo "$0: debug[3]: CAP_G_FLAG=$CAP_G_FLAG" 1>&2
@@ -537,14 +535,36 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
+    echo "$0: debug[3]: BASE_RGMDIR=$BASE_RGMDIR" 1>&2
+    echo "$0: debug[3]: S_FLAG=$S_FLAG" 1>&2
+    echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
     echo "$0: debug[3]: ID=$ID" 1>&2
     echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
+    echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
     for index in "${!RERUN_OPTION[@]}"; do
 	echo "$0: debug[$V_FLAG]: RERUN_OPTION[$index]=${RERUN_OPTION[$index]}" 1>&2
     done
     for index in "${!UNSTUCK_PLAYER_OPTION[@]}"; do
 	echo "$0: debug[$V_FLAG]: UNSTUCK_PLAYER_OPTION[$index]=${UNSTUCK_PLAYER_OPTION[$index]}" 1>&2
     done
+fi
+
+
+# verify that player isn't already running
+#
+# NOTE: While there is a race condition between the player tool locking the
+#       player lock file, and the use of `flock(1)` below, this race condition
+#       is OK: We do NOT need perfection in the test below, just a chance
+#       for an early exit if it is obvious that player lock file is locked.
+#
+flock -n -E 1 -o "$PLAYER_LOCK" true
+status="$?"
+if [[ $status -eq 1 ]]; then
+    echo "$0: ERROR: player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
+    exit 1
+elif [[ $status -ne 0 ]]; then
+    echo "$0: ERROR: flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+    exit 10
 fi
 
 
@@ -568,7 +588,7 @@ if [[ -z $NOOP ]]; then
 	exit 1
     elif [[ $status -ne 0 ]]; then
 	echo "$0: ERROR: flock -n -E 1 -o $RGMDIR/player.lck failed, error: $status" 1>&2
-	exit 10
+	exit 11
     fi
 elif [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: because of -n, if not test lock: $RGMDIR/player.lck" 1>&2
