@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.5.0 2026-08-10"
+export VERSION="1.5.1 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -41,26 +41,6 @@ export SECS=
 #
 export NOOP=
 export DO_NOT_PROCESS=
-#
-ROGOMATIC_TOOL=$(type -P rogomatic)
-if [[ -x ./rogomatic ]]; then
-    ROGOMATIC_TOOL="./rogomatic"
-fi
-export ROGOMATIC_TOOL
-#
-PLAYER_TOOL=$(type -P player)
-if [[ -x ./player ]]; then
-    PLAYER_TOOL="./player"
-fi
-export PLAYER_TOOL
-#
-ROGUE_TOOL=$(type -P rogue)
-if [[ -x ../rogue5.4/rogue ]]; then
-    ROGUE_TOOL="../rogue5.4/rogue"
-elif [[ -x ./rogue ]]; then
-    ROGUE_TOOL="./rogue"
-fi
-export ROGUE_TOOL
 #
 export SEED=
 export GOODGAME=20
@@ -347,9 +327,8 @@ Exit codes:
      1         player already running
      2         -h and help string printed or -V and version string printed
      3         command line error
-     4         -C dir used and core dump collected
      6         problems found with or in the rogomatic directory, or with core dump collection directory
-     7         rogomatic returned an error
+     7         rogomatic returned an unexpected fatal error
  >= 10         internal error
 
 $NAME version: $VERSION"
@@ -472,6 +451,7 @@ if [[ ! -w $RGMDIR ]]; then
     echo "$0: ERROR: not a writable directory: $RGMDIR" 1>&2
     exit 6
 fi
+export PLAYER_LOCK="$RGMDIR/player.lck"
 
 
 # print running info if verbose
@@ -485,25 +465,45 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: SECS=$SECS" 1>&2
     echo "$0: debug[3]: NOOP=$NOOP" 1>&2
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
-    echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
-    echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
-    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
-    echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
-    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
     echo "$0: debug[3]: SEED=$SEED" 1>&2
+    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: USLEEP=$USLEEP" 1>&2
     echo "$0: debug[3]: CAP_H_FLAG=$CAP_H_FLAG" 1>&2
     echo "$0: debug[3]: CAP_G_FLAG=$CAP_G_FLAG" 1>&2
     echo "$0: debug[3]: CAP_U_FLAG=$CAP_U_FLAG" 1>&2
     echo "$0: debug[3]: D_FLAG=$D_FLAG" 1>&2
     echo "$0: debug[3]: E_FLAG=$E_FLAG" 1>&2
+    echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
     echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
     echo "$0: debug[3]: SCRIPT_PID=$SCRIPT_PID" 1>&2
+    echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
+    echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
+    echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
+    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
+    echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
     for index in "${!OPTION[@]}"; do
         echo "$0: debug[$V_FLAG]: OPTION[$index]=${OPTION[$index]}" 1>&2
     done
+fi
+
+
+# verify that player isn't already running
+#
+# NOTE: While there is a race condition between the player tool locking the
+#       player lock file, and the use of `flock(1)` below, this race condition
+#       is OK: We do NOT need perfection in the test below, just a chance
+#       for an early exit if it is obvious that player lock file is locked.
+#
+flock -n -E 1 -o "$PLAYER_LOCK" true
+status="$?"
+if [[ $status -eq 1 ]]; then
+    echo "$0: ERROR: player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
+    exit 1
+elif [[ $status -ne 0 ]]; then
+    echo "$0: ERROR: flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+    exit 1
 fi
 
 
@@ -514,19 +514,6 @@ if [[ -n $DO_NOT_PROCESS ]]; then
 	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
-fi
-
-
-# verify that player isn't already running
-#
-flock -n -E 1 -o "$RGMDIR/player.lck" true
-status="$?"
-if [[ $status -eq 1 ]]; then
-    echo "$0: ERROR: player appears to be running, file is locked: $RGMDIR/player.lck" 1>&2
-    exit 1
-elif [[ $status -ne 0 ]]; then
-    echo "$0: ERROR: flock -n -E 1 -o $RGMDIR/player.lck failed, error: $status" 1>&2
-    exit 1
 fi
 
 

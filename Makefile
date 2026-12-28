@@ -213,7 +213,8 @@ OTHER_TARGES= titlepage
 #
 OBSOLETE_TARGETS= kill_player kill_player.sh run-rogo run-rogo.sh rerun-rogo rerun-rogo.sh
 
-TARGETS= rogomatic player rgmplot histplot gene run_rogo rerun_rogo unstuck_player end_player mrerun_rogo mstop_rogo
+TARGETS= rogomatic player rgmplot histplot gene run_rogo rerun_rogo unstuck_player end_player \
+	 mrerun_rogo mstop_rogo info_rogo
 
 
 ################################
@@ -242,7 +243,7 @@ C_SRC= ${CFILES} ${MISC_C}
 
 SRC= ${C_SRC} ${H_SRC} ${BUILD_H_SRC}
 
-SH_SRC= run_rogo.sh rerun_rogo.sh unstuck_player.sh end_player.sh mrerun_rogo.sh
+SH_SRC= run_rogo.sh rerun_rogo.sh unstuck_player.sh end_player.sh mrerun_rogo.sh info_rogo.sh
 
 SH_TOOL= run_rogo
 
@@ -478,6 +479,10 @@ end_player: end_player.sh
 
 mstop_rogo: mstop_rogo.sh
 	${CP} -f mstop_rogo.sh $@
+	${CHMOD} +x $@
+
+info_rogo: info_rogo.sh
+	${CP} -f info_rogo.sh $@
 	${CHMOD} +x $@
 
 

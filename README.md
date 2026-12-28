@@ -120,10 +120,24 @@ tor score file.  In some cases, the rogue save file may be used to
 manually restart the rogue game.
 
 
-## run_rogo
+## mrerun_rogo
 
-The `./rerun_rogo` uses the script `./run_rogo` to launch a new Rogomatic
-controlled `rogue(6)` game.
+The `./mrerun_rogo` uses the script `./run_rogo` to launch a new Rogomatic
+controlled `rogue(6)` game using a sub-directory under `/var/tmp/mrogo/rogo.ID`
+where `ID` is the ID arg given to `./mrerun_rogo`.
+
+For example:
+
+```bash
+./mrerun_rogo 0
+```
+
+The `./mrerun_rogo` runs ``./run_rogo` with args so that the given `ID`
+run doesn't interfere with the default `rogomatic(6)` - `rogue(6)` runs,
+nor does it interfere with the default ``./run_rogo` run.
+
+The ID mechanism allows one to launch, in separare windows,
+separarte `rogomatic(6)` - `rogue(6)` runs in parallel.
 
 
 ## Special files and directories
@@ -176,7 +190,32 @@ rogue -s /var/tmp/rogo/rogue.scr
 ```
 
 
-### rogue
+### /var/tmp/mrogo
+
+Under this directory may be found multiple `RGMDIR` directories of the form:
+
+```
+/var/tmp/mrogo/rogo.ID
+```
+
+where `ID` is a ID number.  For example, for the multiple run with ID of `0`:
+
+```
+/var/tmp/mrogo/rogo.0
+```
+
+The contents of each `rogo.X` sub-directory of `/var/tmp/mrogo` is a separate
+`RGMDIR` is used by a separate  `./rogomatic`, `./player`, as well as the
+`rogue(6)` game.
+
+The contents of each `rogo.X` sub-directory has the same structure as
+`/var/tmp/rogo`.
+
+This directory tree is used by the `mrerun_rogo`, `mstop_rogo`, and `minfo_rogo` tools.
+The required `ID` argument refers to a given `/var/tmp/mrogo/rogo.ID` directory.
+
+
+## rogue
 
 The `rogue(6)` game used by `./rerun_rogo` and friends is searched for as follows:
 
@@ -245,7 +284,7 @@ The [rogomatic repo](https://github.com/lcn2/rogomatic) started out as a clone o
 [rogueforge rogomatic14 repo](https://github.com/rogueforge/rogomatic14).
 
 **IMPORTANT NOTE**: This rogomatic code is designed to be used with **rogue version
-5.4.5 release 2026-08-03**, or any later release
+5.4.5 release 2026-10-04**, or any later release
 from [rogue version 5.4.5](https://github.com/lcn2/rogue5.4).
 
 See [rogue version 5.4.5](https://github.com/lcn2/rogue5.4) for the

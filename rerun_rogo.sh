@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.3.9 2026-08-10"
+export VERSION="1.4.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -85,6 +85,7 @@ export E_FLAG=
 export CAP_Z_FLAG=
 export QUIET_MODE=
 export CRASH_BASE_DIR=
+export TERM_TYPE=
 
 
 # NOTE: The following RGMDIR is NOT the default for rogomatic (/var/tmp/rogomatic)
@@ -92,7 +93,14 @@ export CRASH_BASE_DIR=
 #       while a rogomatic rerun loop is running without interference.
 #
 export RGMDIR="/var/tmp/rogo"
+export PLAYER_LOCK="$RGMDIR/player.lck"
 export STOP_FILE="$RGMDIR/.stopfile"
+
+
+# determine OS type via uname -s
+#
+OS_TYPE=$(uname -s)
+export OS_TYPE
 
 
 # find_progs - find executables, and set run_rogo command line options
@@ -261,7 +269,7 @@ export USAGE="usage: $0
         [-h] [-v level] [-V] [-n] [-N]
         [-i idlesec] [-R run_rogo] [-s stopfile]
         [-a secs] [-C coredir] [-d] [-D rgmdir] [-e] [-f rogue] [-G goodlvl] [-H]
-        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-Z]
+        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-W term_type] [-Z]
 
     -h          print help message and exit
     -v level    set verbosity level (def level: $V_FLAG)
@@ -293,6 +301,10 @@ export USAGE="usage: $0
     -S seed             set rogomatic seed (def: use a random seed)
     -U usec             set the sleep time between actions to usec microseconds (def: $USLEEP)
                             NOTE: 0 ==> no delay, and implies -H
+    -W term_type        launch within a separate terminal window (def: do not)
+                            NOTE: Supported term_type: xterm, iterm2
+                            NOTE: aliases for the iterm2 term_type: iTerm2, iterm2, iTerm, iterm
+                            NOTE: iterm2 term_type is supported under macOS only
     -Z                  search for run_rogo, rogomatic, player, rogue only along \$PATH (def: try in . first)
 
 Exit codes:
@@ -308,7 +320,7 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
+while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:W:Z flag; do
   case "$flag" in
     h) echo "$USAGE"
 	exit 2
@@ -359,6 +371,8 @@ while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
     U) USLEEP="$OPTARG"
 	CAP_U_FLAG="-U"
 	;;
+    W) TERM_TYPE="$OPTARG"
+	;;
     Z) CAP_Z_FLAG="-Z"
 	;;
 
@@ -406,6 +420,25 @@ if [[ $# -ne 0 ]]; then
 fi
 
 
+# validate -W term_type if given
+#
+if [[ -n $TERM_TYPE ]]; then
+    case "$TERM_TYPE" in
+    xterm) ;;
+    iTerm2|iterm2|iTerm|iterm) TERM_TYPE=iterm2 ;;
+    *) echo "$0: ERROR: unsupported -W term_type: $TERM_TYPE" 1>&2
+       echo "$USAGE" 1>&2
+       exit 3
+       ;;
+    esac
+fi
+if [[ $TERM_TYPE == "iterm2" && $OS_TYPE != "Darwin" ]]; then
+    echo "$0: ERROR: -T iterm2 only supported under macOS" 1>&2
+   echo "$USAGE" 1>&2
+   exit 3
+fi
+
+
 # find the programs
 #
 # NOTE: This will reset the locations that were established before
@@ -447,11 +480,9 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
     echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
     echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
-    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
-    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
     echo "$0: debug[3]: IDLE_SEC=$IDLE_SEC" 1>&2
-    echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
+    echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: USLEEP=$USLEEP" 1>&2
     echo "$0: debug[3]: CAP_H_FLAG=$CAP_H_FLAG" 1>&2
     echo "$0: debug[3]: CAP_G_FLAG=$CAP_G_FLAG" 1>&2
@@ -461,9 +492,32 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
+    echo "$0: debug[3]: TERM_TYPE=$TERM_TYPE" 1>&2
+    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
+    echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
+    echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
+    echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
     for index in "${!OPTION[@]}"; do
 	echo "$0: debug[$V_FLAG]: OPTION[$index]=${OPTION[$index]}" 1>&2
     done
+fi
+
+
+# verify that player isn't already running
+#
+# NOTE: While there is a race condition between the player tool locking the
+#	player lock file, and the use of `flock(1)` below, this race condition
+#	is OK: We do NOT need perfection in the test below, just a chance
+#	for an early exit if it is obvious that player lock file is locked.
+#
+flock -n -E 1 -o "$PLAYER_LOCK" true
+status="$?"
+if [[ $status -eq 1 ]]; then
+    echo "$0: ERROR: player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
+    exit 1
+elif [[ $status -ne 0 ]]; then
+    echo "$0: ERROR: flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+    exit 10
 fi
 
 
@@ -474,19 +528,6 @@ if [[ -n $DO_NOT_PROCESS ]]; then
 	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
-fi
-
-
-# verify that player isn't already running
-#
-flock -n -E 1 -o "$RGMDIR/player.lck" true
-status="$?"
-if [[ $status -eq 1 ]]; then
-    echo "$0: ERROR: player appears to be running, file is locked: $RGMDIR/player.lck" 1>&2
-    exit 1
-elif [[ $status -ne 0 ]]; then
-    echo "$0: ERROR: flock -n -E 1 -o $RGMDIR/player.lck failed, error: $status" 1>&2
-    exit 10
 fi
 
 
@@ -554,7 +595,7 @@ while :; do
 		if [[ $status -eq 129 ]]; then
 		    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
 		elif [[ $status -eq 7 ]]; then
-		    echo "$0: notice: exit 7: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
+		    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
 		else
 		    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1 failed," \
 			 "error code: $status" 1>&2
@@ -573,7 +614,7 @@ while :; do
 		if [[ $status -eq 129 ]]; then
 		    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
 		elif [[ $status -eq 7 ]]; then
-		    echo "$0: notice: exit 7: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
+		    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
 		else
 		    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} failed," \
 			 "error code: $status" 1>&2

@@ -13,6 +13,7 @@ have_strlcpy
 have_strlcpy.h
 histplot
 index
+info_rogo
 lex.yy.c
 .lldbinit
 Makefile.bak
