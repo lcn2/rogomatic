@@ -657,8 +657,15 @@ main(int argc, char *argv[])
 
     /* If we are in one-line mode, then squirrel away stdout */
     if (emacs || terse) {
+	FILE *ret; /* freopen(3) return */
+
 	realstdout = fdopen(dup(STDOUT_FILENO), "w");
-	freopen("/dev/null", "w", stdout);
+	ret = freopen("/dev/null", "w", stdout);
+	if (ret == NULL) {
+	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u freopen(/dev/null, w, stdout) failed: %s\n\n", __func__,
+		    __FILE__, __LINE__, dnum, strerror(errno));
+	    exit(1);
+	}
     }
 
     /*
