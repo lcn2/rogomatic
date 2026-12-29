@@ -306,13 +306,21 @@ function build_forward_opts
 function setup_iterm2_profile
 {
     local dynamic_dir="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
-    local profile_json="$dynamic_dir/rogomatic.json"
+    local profile_json="$dynamic_dir/rogomatic-7pt.json"
 
     if [[ ! -d $dynamic_dir ]]; then
         mkdir -p "$dynamic_dir" || return 1
     fi
-    if [[ ! -s $profile_json ]] || ! grep -q '"Name"[[:space:]]*:[[:space:]]*"Rogomatic-7pt"' "$profile_json" 2>/dev/null; then
-        if ! cat <<'EOF' > "$profile_json"; then
+    # If any existing Dynamic Profile file already defines Rogomatic-7pt, leave it alone
+    if grep -q '"Name"[[:space:]]*:[[:space:]]*"Rogomatic-7pt"' "$dynamic_dir"/*.json 2>/dev/null; then
+        return 0
+    fi
+    # Write to a dedicated file only if it does not already exist (never overwrite user profiles)
+    if [[ -e $profile_json ]]; then
+        echo "$0: Warning: $profile_json already exists but does not define Rogomatic-7pt; not overwriting" 1>&2
+        return 1
+    fi
+    if ! cat <<'EOF' > "$profile_json"; then
 {
   "Profiles": [
     {
@@ -326,11 +334,10 @@ function setup_iterm2_profile
   ]
 }
 EOF
-            return 1
-        fi
-        # Give iTerm2 a moment to detect the new Dynamic Profile
-        sleep 1
+        return 1
     fi
+    # Give iTerm2 a moment to detect the new Dynamic Profile
+    sleep 1
     return 0
 }
 
