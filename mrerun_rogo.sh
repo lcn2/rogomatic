@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="2.0.1 2026-12-28"
+export VERSION="2.0.2 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -404,9 +404,10 @@ export USAGE="usage: $0
     -U usec             set the sleep time between actions to usec microseconds (def: $USLEEP)
                             NOTE: 0 ==> no delay, and implies -H
     -W term_type        launch within a separate terminal window (def: do not)
-                            NOTE: Supported term_type: xterm, iterm2, bg
+                            NOTE: Supported term_type are: xterm, iterm2, terminal, bg
                             NOTE: aliases for the iterm2 term_type: iTerm2, iterm2, iTerm, iterm
-                            NOTE: iterm2 term_type is supported under macOS only
+                            NOTE: aliases for the terminal term_type: Terminal
+			    NOTE: iterm2, and terminal term_type are supported under macOS (Darwin) only
                             NOTE: bg (just run in the background) implies -q
                             NOTE: While -W bg implies -q, stdout or stderr output from multiple IDs may still overlap
     -Z                  search for run_rogo, rogomatic, player, rogue only along \$PATH (def: try in . first)
@@ -533,7 +534,8 @@ fi
 if [[ -n $TERM_TYPE ]]; then
     case "$TERM_TYPE" in
     xterm) ;;
-    iTerm2|iterm2|iTerm|iterm) TERM_TYPE=iterm2 ;;
+    iTerm2|iterm2|iTerm|iterm) TERM_TYPE="iterm2" ;;
+    terminal|Terminal) TERM_TYPE="terminal" ;;
     bg) QUIET_MODE="-q" ;;
     *) echo "$0: ERROR: unsupported -W term_type: $TERM_TYPE" 1>&2
        echo "$USAGE" 1>&2
@@ -543,6 +545,11 @@ if [[ -n $TERM_TYPE ]]; then
 fi
 if [[ $TERM_TYPE == "iterm2" && $OS_TYPE != "Darwin" ]]; then
    echo "$0: ERROR: -T iterm2 only supported under macOS" 1>&2
+   echo "$USAGE" 1>&2
+   exit 3
+fi
+if [[ $TERM_TYPE == "terminal" && $OS_TYPE != "Darwin" ]]; then
+   echo "$0: ERROR: -T terminal only supported under macOS" 1>&2
    echo "$USAGE" 1>&2
    exit 3
 fi
