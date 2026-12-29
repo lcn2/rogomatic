@@ -273,6 +273,7 @@ main(int argc, char *argv[])
 
 	case 'S': /* -S SEED ==> set the rogomatic seed */
 	    strlcpy(rogoseed, optarg, sizeof(rogoseed));
+	    dnum = strtoul(optarg, NULL, 0);
 	    break;
 
 	case 't': /* -t ==> Give status lines only */
