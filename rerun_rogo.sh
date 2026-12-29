@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.4.0 2026-12-28"
+export VERSION="1.4.1 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -41,38 +41,6 @@ export SECS=""
 #
 export NOOP=
 export DO_NOT_PROCESS=
-#
-# This next setting is just for the usage message
-RUN_ROGO_TOOL=$(type -P run_rogo)
-if [[ -x ./run_rogo ]]; then
-    RUN_ROGO_TOOL="./run_rogo"
-elif [[ -x ./run_rogo.sh ]]; then
-    RUN_ROGO_TOOL="./run_rogo.sh"
-fi
-export RUN_ROGO_TOOL
-#
-# This next setting is just for the usage message
-ROGOMATIC_TOOL=$(type -P rogomatic)
-if [[ -x ./rogomatic ]]; then
-    ROGOMATIC_TOOL="./rogomatic"
-fi
-export ROGOMATIC_TOOL
-#
-# This next setting is just for the usage message
-PLAYER_TOOL=$(type -P player)
-if [[ -x ./player ]]; then
-    PLAYER_TOOL="./player"
-fi
-export PLAYER_TOOL
-#
-# This next setting is just for the usage message
-ROGUE_TOOL=$(type -P rogue)
-if [[ -x ../rogue5.4/rogue ]]; then
-    ROGUE_TOOL="../rogue5.4/rogue"
-elif [[ -x ./rogue ]]; then
-    ROGUE_TOOL="./rogue"
-fi
-export ROGUE_TOOL
 #
 export IDLE_SEC="20"
 export GOODGAME=20
@@ -85,7 +53,6 @@ export E_FLAG=
 export CAP_Z_FLAG=
 export QUIET_MODE=
 export CRASH_BASE_DIR=
-export TERM_TYPE=
 
 
 # NOTE: The following RGMDIR is NOT the default for rogomatic (/var/tmp/rogomatic)
@@ -103,111 +70,126 @@ OS_TYPE=$(uname -s)
 export OS_TYPE
 
 
-# find_progs - find executables, and set run_rogo command line options
+# setup_run - find executables, and set run_rogo command line options
 #
 # We search the local directory, nearby directory in case of rogue,
 # and along the $PATH.  We do this in case we are building in the source
 # code directory and don't want to crash a long running rerun_rogo run.
 #
-function find_progs
+# usage:
+#	setup_run
+#
+# returns:
+#	0 ==> all is OK
+#	1 ==> some tool was not found
+#
+function setup_run
 {
     # find run_rogo
     #
-    RUN_ROGO_TOOL=$(type -P run_rogo)
-    if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./run_rogo ]]; then
-	    RUN_ROGO_TOOL="./run_rogo"
-	elif [[ -x ./run_rogo.sh ]]; then
-	    RUN_ROGO_TOOL="./run_rogo.sh"
+    if [[ -z $RUN_ROGO_TOOL ]]; then
+	RUN_ROGO_TOOL=$(type -P run_rogo)
+	if [[ -z $CAP_Z_FLAG ]]; then
+	    if [[ -x ./run_rogo ]]; then
+		RUN_ROGO_TOOL="./run_rogo"
+	    elif [[ -x ./run_rogo.sh ]]; then
+		RUN_ROGO_TOOL="./run_rogo.sh"
+	    fi
 	fi
     fi
 
     # verify that the run_rogo tool is executable
     #
     if [[ ! -e $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
+	echo  "$0: Warning: (-R) run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -f $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
+	echo  "$0: Warning: (-R) run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -x $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
+	echo  "$0: Warning: (-R) run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
 	return 1
     fi
 
     # find rogomatic
     #
-    ROGOMATIC_TOOL=$(type -P rogomatic)
-    if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./rogomatic ]]; then
-	    ROGOMATIC_TOOL="./rogomatic"
+    if [[ -z $ROGOMATIC_TOOL ]]; then
+	ROGOMATIC_TOOL=$(type -P rogomatic)
+	if [[ -z $CAP_Z_FLAG ]]; then
+	    if [[ -x ./rogomatic ]]; then
+		ROGOMATIC_TOOL="./rogomatic"
+	    fi
 	fi
     fi
 
     # verify that the rogomatic tool is executable
     #
     if [[ ! -e $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
+	echo "$0: Warning: (-r) rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -f $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
+	echo "$0: Warning: (-r) rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -x $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
+	echo "$0: Warning: (-r) rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
 	return 1
     fi
 
     # find player
     #
-    PLAYER_TOOL=$(type -P player)
-    if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./player ]]; then
-	    PLAYER_TOOL="./player"
+    if [[ -z $PLAYER_TOOL ]]; then
+	PLAYER_TOOL=$(type -P player)
+	if [[ -z $CAP_Z_FLAG ]]; then
+	    if [[ -x ./player ]]; then
+		PLAYER_TOOL="./player"
+	    fi
 	fi
     fi
 
     # verify that the player tool is executable
     #
     if [[ ! -e $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player does not exist: $PLAYER_TOOL" 1>&2
+	echo "$0: Warning: (-P) player does not exist: $PLAYER_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -f $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player is not a regular file: $PLAYER_TOOL" 1>&2
+	echo "$0: Warning: (-P) player is not a regular file: $PLAYER_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -x $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player is not an executable file: $PLAYER_TOOL" 1>&2
+	echo "$0: Warning: (-P) player is not an executable file: $PLAYER_TOOL" 1>&2
 	return 1
     fi
 
     # find rogue
     #
-    ROGUE_TOOL=$(type -P rogue)
-    if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ../rogue5.4/rogue ]]; then
-	    ROGUE_TOOL="../rogue5.4/rogue"
-	elif [[ -x ./rogue ]]; then
-	    ROGUE_TOOL="./rogue"
+    if [[ -z $ROGUE_TOOL ]]; then
+	ROGUE_TOOL=$(type -P rogue)
+	if [[ -z $CAP_Z_FLAG ]]; then
+	    if [[ -x ../rogue5.4/rogue ]]; then
+		ROGUE_TOOL="../rogue5.4/rogue"
+	    elif [[ -x ./rogue ]]; then
+		ROGUE_TOOL="./rogue"
+	    fi
 	fi
     fi
 
     # verify that the rogomatic tool is executable
     #
     if [[ ! -e $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue does not exist: $ROGUE_TOOL" 1>&2
+	echo "$0: Warning: (-f) rogue does not exist: $ROGUE_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -f $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue is not a regular file: $ROGUE_TOOL" 1>&2
+	echo "$0: Warning: (-f) rogue is not a regular file: $ROGUE_TOOL" 1>&2
 	return 1
     fi
     if [[ ! -x $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue is not an executable file: $ROGUE_TOOL" 1>&2
+	echo "$0: Warning: (-f) rogue is not an executable file: $ROGUE_TOOL" 1>&2
 	return 1
     fi
 
@@ -257,6 +239,20 @@ function find_progs
 	OPTION+=("$CRASH_BASE_DIR")
     fi
 
+    # report locations of debug is high enough
+    #
+    if [[ $V_FLAG -ge 3 ]]; then
+	echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
+	echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
+	echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
+	echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
+	for index in "${!OPTION[@]}"; do
+	    echo "$0: debug[3]: OPTION[$index]=${OPTION[$index]}" 1>&2
+	done
+	echo "$0: debug[3]: end of setup_run" 1>&2
+	echo 1>&2
+    fi
+
     # found everything
     #
     return 0
@@ -269,7 +265,7 @@ export USAGE="usage: $0
         [-h] [-v level] [-V] [-n] [-N]
         [-i idlesec] [-R run_rogo] [-s stopfile]
         [-a secs] [-C coredir] [-d] [-D rgmdir] [-e] [-f rogue] [-G goodlvl] [-H]
-        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-W term_type] [-Z]
+        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-Z]
 
     -h          print help message and exit
     -v level    set verbosity level (def level: $V_FLAG)
@@ -301,10 +297,6 @@ export USAGE="usage: $0
     -S seed             set rogomatic seed (def: use a random seed)
     -U usec             set the sleep time between actions to usec microseconds (def: $USLEEP)
                             NOTE: 0 ==> no delay, and implies -H
-    -W term_type        launch within a separate terminal window (def: do not)
-                            NOTE: Supported term_type: xterm, iterm2
-                            NOTE: aliases for the iterm2 term_type: iTerm2, iterm2, iTerm, iterm
-                            NOTE: iterm2 term_type is supported under macOS only
     -Z                  search for run_rogo, rogomatic, player, rogue only along \$PATH (def: try in . first)
 
 Exit codes:
@@ -320,7 +312,7 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:W:Z flag; do
+while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
   case "$flag" in
     h) echo "$USAGE"
 	exit 2
@@ -371,8 +363,6 @@ while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:W:Z flag; do
     U) USLEEP="$OPTARG"
 	CAP_U_FLAG="-U"
 	;;
-    W) TERM_TYPE="$OPTARG"
-	;;
     Z) CAP_Z_FLAG="-Z"
 	;;
 
@@ -420,31 +410,20 @@ if [[ $# -ne 0 ]]; then
 fi
 
 
-# validate -W term_type if given
-#
-if [[ -n $TERM_TYPE ]]; then
-    case "$TERM_TYPE" in
-    xterm) ;;
-    iTerm2|iterm2|iTerm|iterm) TERM_TYPE=iterm2 ;;
-    *) echo "$0: ERROR: unsupported -W term_type: $TERM_TYPE" 1>&2
-       echo "$USAGE" 1>&2
-       exit 3
-       ;;
-    esac
-fi
-if [[ $TERM_TYPE == "iterm2" && $OS_TYPE != "Darwin" ]]; then
-    echo "$0: ERROR: -T iterm2 only supported under macOS" 1>&2
-   echo "$USAGE" 1>&2
-   exit 3
-fi
-
-
 # find the programs
 #
 # NOTE: This will reset the locations that were established before
 #       the command line was parsed by getopts.
 #
-find_progs
+setup_run
+status="$?"
+while [[ $status -ne 0 ]]; do
+    echo "$0: notice: waiting $IDLE_SEC seconds for the required tools to be found" 1>&2
+    sleep "$IDLE_SEC"
+    continue
+    setup_run
+    status="$?"
+done
 
 
 # verify the rogomatic directory
@@ -477,10 +456,6 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: SECS=$SECS" 1>&2
     echo "$0: debug[3]: NOOP=$NOOP" 1>&2
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
-    echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
-    echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
-    echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
-    echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
     echo "$0: debug[3]: IDLE_SEC=$IDLE_SEC" 1>&2
     echo "$0: debug[3]: GOODGAME=$GOODGAME" 1>&2
     echo "$0: debug[3]: USLEEP=$USLEEP" 1>&2
@@ -492,14 +467,10 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
-    echo "$0: debug[3]: TERM_TYPE=$TERM_TYPE" 1>&2
     echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
     echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
     echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
     echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
-    for index in "${!OPTION[@]}"; do
-	echo "$0: debug[$V_FLAG]: OPTION[$index]=${OPTION[$index]}" 1>&2
-    done
 fi
 
 
@@ -572,7 +543,7 @@ while :; do
 
     # search again for executables
     #
-    find_progs
+    setup_run
     status="$?"
     if [[ $status -ne 0 ]]; then
 	sleep "$IDLE_SEC"
