@@ -1844,8 +1844,10 @@ charsavail(void)
     int retc;
 
     retc = ioctl(READ, FIONREAD, &n);
-    if (retc) {
+    if (retc < 0) {
+#if 0 /* the saynow() call below is just unnecessary noise */
 	saynow("Ioctl returns %d, n=%ld.\n", retc, n);
+#endif
 	n = 0;
     }
 
