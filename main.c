@@ -662,8 +662,8 @@ main(int argc, char *argv[])
 	realstdout = fdopen(dup(STDOUT_FILENO), "w");
 	ret = freopen("/dev/null", "w", stdout);
 	if (ret == NULL) {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u freopen(/dev/null, w, stdout) failed: %s\n\n", __func__,
-		    __FILE__, __LINE__, dnum, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u freopen(/dev/null, w, stdout) failed: %s\n\n",
+			ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
     }

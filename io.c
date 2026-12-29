@@ -395,16 +395,16 @@ getrogue(char *waitstr, int onat)
 		     * force the scroll reading state to be unset
 		     */
 		    if (scroll_state != s_unset) {
-			debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"Quaff what? \"\n", __func__, __FILE__,
-				 __LINE__, s_state_name(scroll_state));
+			debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"Quaff what? \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			scroll_state = s_unset;
 		    }
 
 		    /*
 		     * start the potion quaffing state
 		     */
-		    debuglog("%s: file: %s line: %d potion_state: %s ==> p_what saw: \"Quaff what? \"\n", __func__, __FILE__,
-			     __LINE__, p_state_name(potion_state));
+		    debuglog(ERROR_FMT " potion_state: %s ==> p_what saw: \"Quaff what? \"\n",
+			ERROR_ARGS, p_state_name(potion_state));
 		    potion_state = p_what;
 		}
 	    } else {
@@ -422,16 +422,16 @@ getrogue(char *waitstr, int onat)
 		     * force the potion quaffing state to be unset
 		     */
 		    if (potion_state != p_unset) {
-			debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"Read what? \"\n", __func__, __FILE__,
-				 __LINE__, p_state_name(potion_state));
+			debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"Read what? \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			potion_state = p_unset;
 		    }
 
 		    /*
 		     * start the scroll reading state
 		     */
-		    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_what saw: \"Read what? \"\n", __func__, __FILE__,
-			     __LINE__, s_state_name(scroll_state));
+		    debuglog(ERROR_FMT " scroll_state: %s ==> s_what saw: \"Read what? \"\n",
+			ERROR_ARGS, s_state_name(scroll_state));
 		    scroll_state = s_what;
 		}
 	    } else {
@@ -454,8 +454,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"(* for list) \"\n", __func__,
-				     __FILE__, __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"(* for list) \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -463,8 +463,8 @@ getrogue(char *waitstr, int onat)
 			 * advance potion quaff state
 			 */
 			potion_state = p_list;
-			debuglog("%s: file: %s line: %d potion_state: p_what ==> %s saw: \"(* for list) \"\n", __func__, __FILE__,
-				 __LINE__, p_state_name(potion_state));
+			debuglog(ERROR_FMT " potion_state: p_what ==> %s saw: \"(* for list) \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 
 			/*
 			 * advance the scroll reading state if it was s_what
@@ -475,8 +475,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"(* for list) \"\n", __func__,
-				     __FILE__, __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"(* for list) \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 
@@ -484,8 +484,8 @@ getrogue(char *waitstr, int onat)
 			 * advance scroll reading state
 			 */
 			scroll_state = s_list;
-			debuglog("%s: file: %s line: %d scroll_state: s_what ==> %s saw: \"(* for list) \"\n", __func__, __FILE__,
-				 __LINE__, s_state_name(scroll_state));
+			debuglog(ERROR_FMT " scroll_state: s_what ==> %s saw: \"(* for list) \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 
 			/*
 			 * otherwise force the scroll reading, and force the potion quaffing state to be unset
@@ -496,8 +496,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"(* for list) \"\n", __func__,
-				     __FILE__, __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"(* for list) \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -505,8 +505,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"(* for list) \"\n", __func__,
-				     __FILE__, __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"(* for list) \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 		    }
@@ -536,8 +536,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"--More--\"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"--More--\"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -545,8 +545,8 @@ getrogue(char *waitstr, int onat)
 			 * advance potion quaff state
 			 */
 			potion_state = p_more;
-			debuglog("%s: file: %s line: %d potion_state: p_list ==> %s saw: \"--More--\"\n", __func__, __FILE__,
-				 __LINE__, p_state_name(potion_state));
+			debuglog(ERROR_FMT " potion_state: p_list ==> %s saw: \"--More--\"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 
 			/*
 			 * advance the scroll reading state if it was s_list
@@ -557,8 +557,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"--More--\"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"--More--\"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 
@@ -566,8 +566,8 @@ getrogue(char *waitstr, int onat)
 			 * advance scroll reading state
 			 */
 			scroll_state = s_more;
-			debuglog("%s: file: %s line: %d scroll_state: s_list ==> %s saw: \"--More--\"\n", __func__, __FILE__,
-				 __LINE__, s_state_name(scroll_state));
+			debuglog(ERROR_FMT " scroll_state: s_list ==> %s saw: \"--More--\"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 
 			/*
 			 * otherwise force the scroll reading, and force the potion quaffing state to be unset
@@ -578,8 +578,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"--More--\"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"--More--\"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -587,8 +587,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"--More--\"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"--More--\"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 		    }
@@ -632,8 +632,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"Call it: \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -642,12 +642,12 @@ getrogue(char *waitstr, int onat)
 			 */
 			if (potion_state == p_list) {
 			    potion_state = p_call;
-			    debuglog("%s: file: %s line: %d potion_state: p_list ==> %s saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: p_list ==> %s saw: \"Call it: \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			} else if (potion_state == p_more) {
 			    potion_state = p_call;
-			    debuglog("%s: file: %s line: %d potion_state: p_more ==> %s saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: p_more ==> %s saw: \"Call it: \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			}
 
 			/*
@@ -659,8 +659,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"Call it: \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 
@@ -669,12 +669,12 @@ getrogue(char *waitstr, int onat)
 			 */
 			if (scroll_state == s_list) {
 			    scroll_state = s_call;
-			    debuglog("%s: file: %s line: %d scroll_state: s_list ==> %s saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: s_list ==> %s saw: \"Call it: \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			} else if (scroll_state == s_more) {
 			    scroll_state = s_call;
-			    debuglog("%s: file: %s line: %d scroll_state: s_more ==> %s saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: s_more ==> %s saw: \"Call it: \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			}
 
 			/*
@@ -686,8 +686,8 @@ getrogue(char *waitstr, int onat)
 			 * force the scroll reading state to be unset
 			 */
 			if (scroll_state != s_unset) {
-			    debuglog("%s: file: %s line: %d scroll_state: %s ==> s_unset saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, s_state_name(scroll_state));
+			    debuglog(ERROR_FMT " scroll_state: %s ==> s_unset saw: \"Call it: \"\n",
+				ERROR_ARGS, s_state_name(scroll_state));
 			    scroll_state = s_unset;
 			}
 
@@ -695,8 +695,8 @@ getrogue(char *waitstr, int onat)
 			 * force the potion quaffing state to be unset
 			 */
 			if (potion_state != p_unset) {
-			    debuglog("%s: file: %s line: %d potion_state: %s ==> p_unset saw: \"Call it: \"\n", __func__, __FILE__,
-				     __LINE__, p_state_name(potion_state));
+			    debuglog(ERROR_FMT " potion_state: %s ==> p_unset saw: \"Call it: \"\n",
+				ERROR_ARGS, p_state_name(potion_state));
 			    potion_state = p_unset;
 			}
 		    }
@@ -717,11 +717,11 @@ getrogue(char *waitstr, int onat)
 				 * advance potion quaffing state to p_quest
 				 */
 				potion_state = p_quest;
-				debuglog("%s: file: %s line: %d potion_state: p_call ==> %s saw: \"Call it: \"\n", __func__,
-					 __FILE__, __LINE__, p_state_name(potion_state));
+				debuglog(ERROR_FMT " potion_state: p_call ==> %s saw: \"Call it: \"\n",
+					ERROR_ARGS, p_state_name(potion_state));
 
 				/* since rogue 5.4.5, calling something ? sets the proper name be set automatically */
-				debuglog("%s: file: %s line: %d sending: \"?{nl};\"\n", __func__, __FILE__, __LINE__);
+				debuglog(ERROR_FMT " sending: \"?{nl};\"\n", ERROR_ARGS);
 				sendnow("?\n;");
 
 				/*
@@ -733,23 +733,23 @@ getrogue(char *waitstr, int onat)
 				 * advance scroll reading state to s_quest
 				 */
 				scroll_state = s_quest;
-				debuglog("%s: file: %s line: %d scroll_state: s_call ==> %s saw: \"Call it: \"\n", __func__,
-					 __FILE__, __LINE__, s_state_name(scroll_state));
+				debuglog(ERROR_FMT " scroll_state: s_call ==> %s saw: \"Call it: \"\n",
+					ERROR_ARGS, s_state_name(scroll_state));
 
 				/* since rogue 5.4.5, calling something ? sets the proper name be set automatically */
-				debuglog("%s: file: %s line: %d sending: \"?{nl};\"\n", __func__, __FILE__, __LINE__);
+				debuglog(ERROR_FMT " sending: \"?{nl};\"\n", ERROR_ARGS);
 				sendnow("?\n;");
 			    }
 			}
 
 			/* Send an escape and semicolon to clear the message */
-			debuglog("%s: file: %s line: %d sending: \"ESC;\"\n", __func__, __FILE__, __LINE__);
+			debuglog(ERROR_FMT " sending: \"ESC;\"\n", ERROR_ARGS);
 			sendnow("%c;", ESC);
 
 		    } else {
 
 			/* Send an escape to clear the message */
-			debuglog("%s: file: %s line: %d sending: \"ESC\"\n", __func__, __FILE__, __LINE__);
+			debuglog(ERROR_FMT " sending: \"ESC\"\n", ERROR_ARGS);
 			sendnow("%c", ESC);
 		    }
 		}
@@ -767,9 +767,9 @@ getrogue(char *waitstr, int onat)
 	    if (ch == *tombstone_grass) {
 		++tombstone_grass;
 		if (*tombstone_grass == '\0') {
-		    debuglog("%s: file: %s line: %d saw: \")_______\"\n", __func__, __FILE__, __LINE__);
+		    debuglog(ERROR_FMT " saw: \")_______\"\n", ERROR_ARGS);
 		    addch(ch);
-		    debuglog("%s: file: %s line: %d calling: deadrogue()\n", __func__, __FILE__, __LINE__);
+		    debuglog(ERROR_FMT " calling: deadrogue()\n", ERROR_ARGS);
 		    deadrogue();
 		    return;
 		}
@@ -1527,20 +1527,20 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
 	switch (errno) {
 	case EINVAL:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n",
-	    	ERROR_ARGS, rogpid, options, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options,
+		 strerror(errno));
 	    not_reached();
 	    break;
 
 	case ECHILD:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n",
-		 ERROR_ARGS, rogpid, options, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, options,
+		 strerror(errno));
 	    not_reached();
 	    break;
 
 	default:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n",
-	    	ERROR_ARGS, rogpid, options, ret, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, options, ret,
+		 strerror(errno));
 	    not_reached();
 	    break;
 	}

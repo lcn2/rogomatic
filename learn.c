@@ -333,8 +333,7 @@ readgenes(char *genepool)
     b = buf;
     ret = fgets(b, BUFSIZ, gfil);
     if (ret == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u read header line failed:: %s\n", __func__, __FILE__, __LINE__, dnum,
-	     strerror(errno));
+	quit(1, ERROR_FMT "%u read header line failed:: %s\n", ERROR_ARGS, strerror(errno));
 	not_reached();
     }
     sscanf(b, "%ld %d %d %d %d %d", &inittime, &trialno, &lastid, &crosses, &shifts, &mutations);
