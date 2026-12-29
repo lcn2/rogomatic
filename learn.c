@@ -317,6 +317,7 @@ readgenes(char *genepool)
     char *b;
     int g = 0;
     FILE *gfil;
+    char *ret; /* fgets() return value */
 
     if ((gfil = fopen(genepool, "r")) == NULL) {
 	if (fexists(genepool)) {
@@ -330,7 +331,12 @@ readgenes(char *genepool)
 
     /* Read the header line */
     b = buf;
-    fgets(b, BUFSIZ, gfil);
+    ret = fgets(b, BUFSIZ, gfil);
+    if (ret == NULL) {
+	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u read header line failed:: %s\n", __func__, __FILE__, __LINE__, dnum,
+	     strerror(errno));
+	not_reached();
+    }
     sscanf(b, "%ld %d %d %d %d %d", &inittime, &trialno, &lastid, &crosses, &shifts, &mutations);
     SKIPTO('|', b);
     parsestat(b, &g_score);
