@@ -141,7 +141,7 @@ done
 if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: debug level: $V_FLAG" 1>&2
 fi
-if [[ ! $CPULOOP_SEC =~ ^[0-9]+$ || $CPULOOP_SEC -le 0 ]]; then
+if [[ ! $CPULOOP_SEC =~ ^[1-9][0-9]*$ || $CPULOOP_SEC -le 0 ]]; then
     echo "$0: ERROR: -z $CPULOOP_SEC must be a positive integer" 1>&2
     echo "$USAGE" 1>&2
     exit 3
