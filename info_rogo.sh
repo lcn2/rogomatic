@@ -232,7 +232,7 @@ fi
 
 # print rogue scoreboard
 #
-"$ROGUE_TOOL" -s "$RGMDIR/rogue.scr" 2>/dev/null | grep -v 'Score Name'
+"$ROGUE_TOOL" -s "$RGMDIR/rogue.scr" </dev/null 2>/dev/null | grep -v 'Score Name'
 
 # gather stats
 #

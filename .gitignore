@@ -17,6 +17,7 @@ info_rogo
 lex.yy.c
 .lldbinit
 Makefile.bak
+minfo_rogo
 modern_curses.h
 mrerun_rogo
 mstop_rogo

@@ -1,4 +1,3 @@
-```markdown
 # TL;DR
 
 To make and install:
@@ -44,9 +43,21 @@ will cause `./rerun_rogo` to stop the rerun cycle when `rogue(6)` next exits.
 To launch multiple parallel rogomatic sessions (for example, IDs `0` through `7`)
 in separate terminal windows:
 
+For macOS with `iTerm2.app`:
+
 ```bash
 ./mrerun_rogo -W iterm2 0-7
-# or on Linux / X11:
+```
+
+For macOS with `Terminal.app`:
+
+```bash
+./mrerun_rogo -W terminal 0-7
+```
+
+Linux with X11 and `xterm(1)`:
+
+```bsh
 ./mrerun_rogo -W xterm 0-7
 ```
 
@@ -203,6 +214,17 @@ The `./info_rogo` script prints a summary of a rogomatic rerun history from
 ./info_rogo -D /var/tmp/mrogo/rogo.0
 ```
 
+## minfo_rogo
+
+The `./minfo_rogo` script invokes `./info_rogo` for one or more IDs or ID ranges
+under `base_rgmdir/rogo.ID` (default `base_rgmdir`: `/var/tmp/mrogo`), printing a
+header for each ID followed by that directory's `info_rogo` output.
+
+```bash
+./minfo_rogo 0-7
+./minfo_rogo -D /var/tmp/mrogo 0 2 4-6
+```
+
 ## Special files and directories
 
 ### .stopfile
@@ -269,7 +291,7 @@ The contents of each `rogo.X` sub-directory of `/var/tmp/mrogo` is a separate
 The contents of each `rogo.X` sub-directory has the same structure as
 `/var/tmp/rogo`.
 
-This directory tree is used by the `mrerun_rogo`, `mstop_rogo`, and `info_rogo` tools.
+This directory tree is used by the `mrerun_rogo`, `mstop_rogo`, and `minfo_rogo` tools.
 The required `ID` argument refers to a given `/var/tmp/mrogo/rogo.ID` directory.
 
 ## rogue
@@ -351,10 +373,8 @@ This code is based on the [rogueforge rogomatic14 repo](https://github.com/rogue
 The [rogomatic repo](https://github.com/lcn2/rogomatic) improves on the above mentioned repo in several important aspects:
 
 * Improved the C source to be able to compile under recent C compilers
-* Compatible with the [BSD rogue5.4 repo](https://github.com/lcn2/rogue5.4) and `rogue(6)` version **5.4.5 2026-10-04**
-* Made the C code style more consistent, and readable by using `make clang-format` using `.clang-format`
-* Fixed several bugs in the `rogue(6)` code
-* Fixed many bugs in the `rogomatic(6)` code
+* Fixed several bugs in the rogue code
+* Compatible with the [BSD rogue5.4 repo](https://github.com/lcn2/rogue5.4)
 * etc.
 
 ### Bug reports and Pull Requests welcome
