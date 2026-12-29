@@ -952,7 +952,7 @@ depend: ${SRC}
 	${Q} ${RM} -rf skel
 	${Q} ${MKDIR} -p skel
 	-${Q} for i in ${C_SRC}; do \
-	    ${SED} -n '/^#[      ]*include[      ]*"/p' "$$i" > "skel/$$i"; \
+	    ${SED} -n '/^#[[:space:]]*include[[:space:]]*"/p' "$$i" > "skel/$$i"; \
 	done
 	${Q} ${MKDIR} -p skel/custom
 	-${Q} for i in ${H_SRC} ${BUILD_H_SRC} /dev/null; do \
