@@ -32,17 +32,20 @@
 
 # setup
 #
-export VERSION="1.0.0 2026-08-10"
+export VERSION="1.1.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
 export SCRIPT_PID="$$"
 #
 export V_FLAG=0
-export SECS=""
 #
 export NOOP=
 export DO_NOT_PROCESS=
+#
+export EXIT_CODE="0"
+#
+export UNDO=""
 
 
 # NOTE: The following BASE_RGMDIR is NOT the default for rogomatic (/var/tmp/rogomatic)
@@ -55,8 +58,8 @@ export BASE_RGMDIR="/var/tmp/mrogo"
 # usage
 #
 export USAGE="usage: $0
-        [-h] [-v level] [-V] [-n] [-N]
-        [-D base_rgmdir] [ID ...]
+        [-h] [-v level] [-V] [-n] [-N] [-D base_rgmdir]
+	ID_or_RANGE [ID_or_RANGE ...]
 
     -h          print help message and exit
     -v level    set verbosity level (def level: $V_FLAG)
@@ -65,8 +68,10 @@ export USAGE="usage: $0
     -N          do not process anything, just parse arguments (def: process something)
 
     -D base_rgmdir      base dir under which a rogo.ID sub-dirs will used (def: $BASE_RGMDIR)
+    -u                  undo - remove any existing stopfile for the given ID_or_RANGE's (def: create)
 
-    [ID ...]    create a .stopfile for mrerun_rodo IDs (def: create for all sub-dirs under $BASE_RGMDIR)
+    ID_or_RANGE ...     launch under a sub-directory under base_rgmdir/rogo.ID
+                             NOTE: ID_or_RANGE may be an integer >= 0, or a non-negative integer range (example: 0-7)
 
 Exit codes:
      0         all OK
@@ -82,7 +87,7 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:VnND: flag; do
+while getopts :hv:VnND:u flag; do
   case "$flag" in
     h) echo "$USAGE"
 	exit 2
@@ -98,6 +103,8 @@ while getopts :hv:VnND: flag; do
 	;;
 
     D) BASE_RGMDIR="$OPTARG"
+	;;
+    u) UNDO="-u"
 	;;
 
     \?) echo "$0: ERROR: invalid option: -$OPTARG" 1>&2
@@ -124,6 +131,14 @@ fi
 # remove the options
 #
 shift $(( OPTIND - 1 ));
+#
+# verify arg count
+#
+if [[ $# -lt 1 ]]; then
+    echo "$0: ERROR: expected at least 1 arg, found: $#" 1>&2
+    echo "$USAGE" 1>&2
+    exit 3
+fi
 
 
 # verify the rogomatic directory
@@ -154,17 +169,16 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: NAME=$NAME" 1>&2
     echo "$0: debug[3]: SCRIPT_PID=$SCRIPT_PID" 1>&2
     echo "$0: debug[3]: V_FLAG=$V_FLAG" 1>&2
-    echo "$0: debug[3]: SECS=$SECS" 1>&2
     echo "$0: debug[3]: NOOP=$NOOP" 1>&2
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
+    echo "$0: debug[3]: EXIT_CODE=$EXIT_CODE" 1>&2
+    echo "$0: debug[3]: UNDO=$UNDO" 1>&2
     echo "$0: debug[3]: BASE_RGMDIR=$BASE_RGMDIR" 1>&2
-    if [[ $# -eq 0 ]]; then
-	echo "$0: debug[3]: no ID args given, process all rogo.ID subdirs of: $BASE_RGMDIR" 1>&2
-    else
-	for ID in "$@"; do
-	    echo "$0: debug[3]: process ID: $ID" 1>&2
-	done
-    fi
+    ((i=0))
+    for ID_RANGE in "$@"; do
+	echo "$0: debug[3]: ID_or_RANGE[$i]: $ID_RANGE" 1>&2
+	((++i))
+    done
 fi
 
 
@@ -178,14 +192,47 @@ if [[ -n $DO_NOT_PROCESS ]]; then
 fi
 
 
-# case: 1 or more ID args given
+# process each ID arg
 #
-export RGMDIR=
-if [[ $# -gt 0 ]]; then
+for ID_RANGE in "$@"; do
 
-    # sanity check: each ID has a writable sub-directory
+    # case: ID_RANGE is of the form: ID1-ID2
     #
-    for ID in "$@"; do
+    if [[ $ID_RANGE =~ ^([0-9]+)-([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="${BASH_REMATCH[2]}"
+	if [[  $V_FLAG -ge 1 ]]; then
+	    echo "$0: debug[1]: about to process ID range: $LOW_ID thru $HIGH_ID" 1>&2
+	fi
+
+    # case: ID_RANGE is just a numeric ID
+    #
+    elif [[ $ID_RANGE =~ ^([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="$LOW_ID"
+
+    # case: invalid ID_RANGE command line arg
+    #
+    else
+	echo "$0: Warning: ignoring invalid ID (or ID range) command line arg: $ID_RANGE" 1>&2
+	EXIT_CODE="3"   # delayed: exit 3
+	continue
+    fi
+    if [[ $LOW_ID -gt $HIGH_ID || $LOW_ID -lt 0 || $HIGH_ID -lt 0 ]]; then
+	echo "$0: Warning: ignoring invalid ID range: $ID_RANGE" 1>&2
+	EXIT_CODE="3"   # delayed: exit 3
+	continue
+    fi
+
+    # process a valid ID_RANGE (which may just be a single ID)
+    #
+    for ID in $(seq "$LOW_ID" "$HIGH_ID"); do
+
+	# setup for this ID
+	#
+	if [[  $V_FLAG -ge 1 ]]; then
+	    echo "$0: debug[1]: about to process ID: $ID" 1>&2
+	fi
 
 	# determine proper rogomatic directory for this ID
 	#
@@ -194,14 +241,10 @@ if [[ $# -gt 0 ]]; then
 	# verify the rogomatic directory for this ID is a writable directory
 	#
 	if [[ ! -d $RGMDIR || ! -w $RGMDIR ]]; then
-	    echo "$0: ERROR: ID: $ID does not have a valid writable sub-directory: $RGMDIR" 1>&2
-	    exit 6
+	    echo "$0: Warning: skipping ID: $ID - not a writable sub-directory: $RGMDIR" 1>&2
+	    EXIT_CODE="5"   # delayed: exit 5
+	    continue
 	fi
-    done
-
-    # form stopfiles for each ID
-    #
-    for ID in "$@"; do
 
 	# determine proper rogomatic directory for this ID
 	#
@@ -211,76 +254,54 @@ if [[ $# -gt 0 ]]; then
 	#
 	if [[ -z $NOOP ]]; then
 
-	    # form stopfile
+	    # case -u: remove stopfile
 	    #
-	    touch "$STOP_FILE" >/dev/null 2>&1
-	    if [[ ! -e $STOP_FILE ]]; then
-		echo "$0: ERROR: failed to create stopfile: $STOP_FILE" 1>&2
-		exit 5
-	    elif [[ $V_FLAG -ge 1 ]]; then
-		echo "$0: notice: created stopfile: $STOP_FILE" 1>&2
-	    fi
-
-	elif [[ $V_FLAG -ge 3 ]]; then
-	    echo "$0: debug[3]: because of -n, did not create: $STOP_FILE" 1>&2
-	fi
-    done
-
-# case: no ID args
-#
-# Create .stopfile under all sub-directories under $BASE_RGMDIR
-#
-else
-
-    # look for rogo.ID sub-directories under $BASE_RGMDIR
-    #
-    RMGDIR_SET="$(find "$BASE_RGMDIR" -mindepth 1 -maxdepth 1 -type d -name 'rogo.*' 2>/dev/null | LC_ALL=C sort)"
-    if [[ -z $RMGDIR_SET ]]; then
-	echo "$0: ERROR: no rogo.ID sub-directories found under: $BASE_RGMDIR" 1>&2
-	exit 6
-    fi
-
-    # sanity check: all sub-directory is a writable directory
-    #
-    for RGMDIR in $RMGDIR_SET; do
-
-	# verify a writable rogomatic directory for this sub-directory
-	#
-	if [[ ! -d $RGMDIR || ! -w $RGMDIR ]]; then
-	    echo "$0: ERROR: not a writable sub-directory: $RGMDIR" 1>&2
-	    exit 6
-	fi
-    done
-
-    # create stopfile for this sub-directory
-    #
-    for RGMDIR in $RMGDIR_SET; do
-
-	# determine proper rogomatic directory for this sub-directory
-	#
-	STOP_FILE="$RGMDIR/.stopfile"
-
-	# create stopfile
-	#
-	if [[ -z $NOOP ]]; then
+	    if [[ -n $UNDO ]]; then
+		if [[ -e $STOP_FILE ]]; then
+		    rm -f "$STOP_FILE"
+		    status="$?"
+		    if [[ $status -ne 0 || -e $STOP_FILE ]]; then
+			echo "$0: Warning: for ID: $ID - failed to remove stopfile: $STOP_FILE" 1>&2
+			EXIT_CODE="5"   # delayed: exit 5
+			continue
+		    elif [[ $V_FLAG -ge 1 ]]; then
+			echo "$0: notice: for ID: $ID - removed stopfile: $STOP_FILE" 1>&2
+		    fi
+		elif [[ $V_FLAG -ge 1 ]]; then
+		    echo "$0: notice: for ID: $ID - nothing to undo, stopfile does not exist: $STOP_FILE" 1>&2
+		fi
 
 	    # form stopfile
 	    #
-	    touch "$STOP_FILE" >/dev/null 2>&1
-	    if [[ ! -e $STOP_FILE ]]; then
-		echo "$0: ERROR: failed to form stopfile: $STOP_FILE" 1>&2
-		exit 5
-	    elif [[ $V_FLAG -ge 1 ]]; then
-		echo "$0: notice: formed stopfile: $STOP_FILE" 1>&2
+	    else
+		if [[ ! -e $STOP_FILE ]]; then
+		    touch "$STOP_FILE" >/dev/null 2>&1
+		    if [[ ! -e $STOP_FILE ]]; then
+			echo "$0: Warning: for ID: $ID - failed to create stopfile: $STOP_FILE" 1>&2
+			EXIT_CODE="5"   # delayed: exit 5
+			continue
+		    elif [[ $V_FLAG -ge 1 ]]; then
+			echo "$0: notice: for ID: $ID - created stopfile: $STOP_FILE" 1>&2
+		    fi
+		elif [[ $V_FLAG -ge 1 ]]; then
+		    echo "$0: notice: for ID: $ID - stopfile already exists: $STOP_FILE" 1>&2
+		fi
 	    fi
 
 	elif [[ $V_FLAG -ge 3 ]]; then
-	    echo "$0: debug[3]: because of -n, did not create: $STOP_FILE" 1>&2
+	    if [[ -n $UNDO ]]; then
+		echo "$0: debug[3]: for ID: $ID - because of -n, did not attempt to remove: $STOP_FILE" 1>&2
+	    else
+		echo "$0: debug[3]: for ID: $ID - because of -n, did not attempt to create: $STOP_FILE" 1>&2
+	    fi
 	fi
     done
-fi
+done
 
 
 # All Done!!! -- Jessica Noll, Age 2
 #
-exit 0
+if [[ $V_FLAG -ge 1 ]]; then
+    echo "$0: debug[1]: about to exit: $EXIT_CODE" 1>&2
+fi
+exit "$EXIT_CODE"
