@@ -425,6 +425,7 @@ Exit codes:
      5         some internal tool is not found or not an executable file
      6         flock(1) test on player lock file failed
      7         rerun_rogo tool failed
+     8         invalid -W term_type, term_type application not found, or failed to launch term_type application
  >= 10         internal error
 
 $NAME version: $VERSION"
@@ -539,19 +540,19 @@ if [[ -n $TERM_TYPE ]]; then
     bg) QUIET_MODE="-q" ;;
     *) echo "$0: ERROR: unsupported -W term_type: $TERM_TYPE" 1>&2
        echo "$USAGE" 1>&2
-       exit 3
+       exit 8
        ;;
     esac
 fi
 if [[ $TERM_TYPE == "iterm2" && $OS_TYPE != "Darwin" ]]; then
    echo "$0: ERROR: -T iterm2 only supported under macOS" 1>&2
    echo "$USAGE" 1>&2
-   exit 3
+   exit 8
 fi
 if [[ $TERM_TYPE == "terminal" && $OS_TYPE != "Darwin" ]]; then
    echo "$0: ERROR: -T terminal only supported under macOS" 1>&2
    echo "$USAGE" 1>&2
-   exit 3
+   exit 8
 fi
 
 
