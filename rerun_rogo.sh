@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.4.1 2026-12-28"
+export VERSION="2.0.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -77,120 +77,120 @@ export OS_TYPE
 # code directory and don't want to crash a long running rerun_rogo run.
 #
 # usage:
-#	setup_run
+#       setup_run
 #
 # returns:
-#	0 ==> all is OK
-#	1 ==> some tool was not found
+#       0 ==> all is OK
+#       1 ==> some tool was not found
 #
 function setup_run
 {
     # find run_rogo
     #
     if [[ -z $RUN_ROGO_TOOL ]]; then
-	RUN_ROGO_TOOL=$(type -P run_rogo)
-	if [[ -z $CAP_Z_FLAG ]]; then
-	    if [[ -x ./run_rogo ]]; then
-		RUN_ROGO_TOOL="./run_rogo"
-	    elif [[ -x ./run_rogo.sh ]]; then
-		RUN_ROGO_TOOL="./run_rogo.sh"
-	    fi
-	fi
+        RUN_ROGO_TOOL=$(type -P run_rogo)
+        if [[ -z $CAP_Z_FLAG ]]; then
+            if [[ -x ./run_rogo ]]; then
+                RUN_ROGO_TOOL="./run_rogo"
+            elif [[ -x ./run_rogo.sh ]]; then
+                RUN_ROGO_TOOL="./run_rogo.sh"
+            fi
+        fi
     fi
 
     # verify that the run_rogo tool is executable
     #
     if [[ ! -e $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: (-R) run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo  "$0: Warning: (-R) run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: (-R) run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo  "$0: Warning: (-R) run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $RUN_ROGO_TOOL ]]; then
-	echo  "$0: Warning: (-R) run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo  "$0: Warning: (-R) run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
 
     # find rogomatic
     #
     if [[ -z $ROGOMATIC_TOOL ]]; then
-	ROGOMATIC_TOOL=$(type -P rogomatic)
-	if [[ -z $CAP_Z_FLAG ]]; then
-	    if [[ -x ./rogomatic ]]; then
-		ROGOMATIC_TOOL="./rogomatic"
-	    fi
-	fi
+        ROGOMATIC_TOOL=$(type -P rogomatic)
+        if [[ -z $CAP_Z_FLAG ]]; then
+            if [[ -x ./rogomatic ]]; then
+                ROGOMATIC_TOOL="./rogomatic"
+            fi
+        fi
     fi
 
     # verify that the rogomatic tool is executable
     #
     if [[ ! -e $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: (-r) rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-r) rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: (-r) rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-r) rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: (-r) rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-r) rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
 
     # find player
     #
     if [[ -z $PLAYER_TOOL ]]; then
-	PLAYER_TOOL=$(type -P player)
-	if [[ -z $CAP_Z_FLAG ]]; then
-	    if [[ -x ./player ]]; then
-		PLAYER_TOOL="./player"
-	    fi
-	fi
+        PLAYER_TOOL=$(type -P player)
+        if [[ -z $CAP_Z_FLAG ]]; then
+            if [[ -x ./player ]]; then
+                PLAYER_TOOL="./player"
+            fi
+        fi
     fi
 
     # verify that the player tool is executable
     #
     if [[ ! -e $PLAYER_TOOL ]]; then
-	echo "$0: Warning: (-P) player does not exist: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-P) player does not exist: $PLAYER_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $PLAYER_TOOL ]]; then
-	echo "$0: Warning: (-P) player is not a regular file: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-P) player is not a regular file: $PLAYER_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $PLAYER_TOOL ]]; then
-	echo "$0: Warning: (-P) player is not an executable file: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-P) player is not an executable file: $PLAYER_TOOL" 1>&2
+        return 1
     fi
 
     # find rogue
     #
     if [[ -z $ROGUE_TOOL ]]; then
-	ROGUE_TOOL=$(type -P rogue)
-	if [[ -z $CAP_Z_FLAG ]]; then
-	    if [[ -x ../rogue5.4/rogue ]]; then
-		ROGUE_TOOL="../rogue5.4/rogue"
-	    elif [[ -x ./rogue ]]; then
-		ROGUE_TOOL="./rogue"
-	    fi
-	fi
+        ROGUE_TOOL=$(type -P rogue)
+        if [[ -z $CAP_Z_FLAG ]]; then
+            if [[ -x ../rogue5.4/rogue ]]; then
+                ROGUE_TOOL="../rogue5.4/rogue"
+            elif [[ -x ./rogue ]]; then
+                ROGUE_TOOL="./rogue"
+            fi
+        fi
     fi
 
-    # verify that the rogomatic tool is executable
+    # verify that the rogue tool is executable
     #
     if [[ ! -e $ROGUE_TOOL ]]; then
-	echo "$0: Warning: (-f) rogue does not exist: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-f) rogue does not exist: $ROGUE_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $ROGUE_TOOL ]]; then
-	echo "$0: Warning: (-f) rogue is not a regular file: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-f) rogue is not a regular file: $ROGUE_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $ROGUE_TOOL ]]; then
-	echo "$0: Warning: (-f) rogue is not an executable file: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: (-f) rogue is not an executable file: $ROGUE_TOOL" 1>&2
+        return 1
     fi
 
     # build the run_rogo command line options
@@ -198,59 +198,59 @@ function setup_run
     unset OPTION
     declare -ag OPTION
     if [[ -n $CAP_H_FLAG || $USLEEP -le 0 ]]; then
-	OPTION+=("-H")	# no half time show
+        OPTION+=("-H")  # no half time show
     fi
     if [[ -n $CAP_U_FLAG ]]; then
-	OPTION+=("-U")		# usec delay (or none)
-	OPTION+=("$USLEEP")
+        OPTION+=("-U")          # usec delay (or none)
+        OPTION+=("$USLEEP")
     fi
-    OPTION+=("-P")		# set player path
+    OPTION+=("-P")              # set player path
     OPTION+=("$PLAYER_TOOL")
-    OPTION+=("-f")		# set rogue path
+    OPTION+=("-f")              # set rogue path
     OPTION+=("$ROGUE_TOOL")
-    OPTION+=("-D")		# set rogomatic directory path
+    OPTION+=("-D")              # set rogomatic directory path
     OPTION+=("$RGMDIR")
     if [[ -n $CAP_G_FLAG ]]; then
-	OPTION+=("-G")		# set good game level
-	OPTION+=("$GOODGAME")
+        OPTION+=("-G")          # set good game level
+        OPTION+=("$GOODGAME")
     fi
     if [[ -n $SECS ]]; then
-	OPTION+=("-a")		# set sleep time between actions
-	OPTION+=("$SECS")
+        OPTION+=("-a")          # set sleep time between actions
+        OPTION+=("$SECS")
     fi
     if [[ -n $SEED ]]; then
-	OPTION+=("-S")		# set seed for pseudo-random number generator
-	OPTION+=("$SEED")
+        OPTION+=("-S")          # set seed for pseudo-random number generator
+        OPTION+=("$SEED")
     fi
     if [[ -n $D_FLAG ]]; then
-	OPTION+=("-d")		# use a UTC date and time sub-directory under rogomatic directory path
+        OPTION+=("-d")          # use a UTC date and time sub-directory under rogomatic directory path
     fi
     if [[ -n $E_FLAG ]]; then
-	OPTION+=("-e")		# turn OFF rogomatic game logging
+        OPTION+=("-e")          # turn OFF rogomatic game logging
     fi
     if [[ -n $CAP_Z_FLAG ]]; then
-	OPTION+=("-Z")		# search for rogomatic, player, rogue only along $PATH
+        OPTION+=("-Z")          # search for rogomatic, player, rogue only along $PATH
     fi
     if [[ -n $QUIET_MODE ]]; then
-	OPTION+=("-q")		# turn on quiet mode
+        OPTION+=("-q")          # turn on quiet mode
     fi
     if [[ -n $CRASH_BASE_DIR ]]; then
-	OPTION+=("-C")		# set collect generated cores directory
-	OPTION+=("$CRASH_BASE_DIR")
+        OPTION+=("-C")          # set collect generated cores directory
+        OPTION+=("$CRASH_BASE_DIR")
     fi
 
     # report locations of debug is high enough
     #
     if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
-	echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
-	echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
-	echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
-	for index in "${!OPTION[@]}"; do
-	    echo "$0: debug[3]: OPTION[$index]=${OPTION[$index]}" 1>&2
-	done
-	echo "$0: debug[3]: end of setup_run" 1>&2
-	echo 1>&2
+        echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
+        echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
+        echo "$0: debug[3]: PLAYER_TOOL=$PLAYER_TOOL" 1>&2
+        echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
+        for index in "${!OPTION[@]}"; do
+            echo "$0: debug[3]: OPTION[$index]=${OPTION[$index]}" 1>&2
+        done
+        echo "$0: debug[3]: end of setup_run" 1>&2
+        echo 1>&2
     fi
 
     # found everything
@@ -279,7 +279,7 @@ export USAGE="usage: $0
     -s stopfile         stop the rerun cycle if stopfile exists (def: $STOP_FILE)
 
     -a secs             set the timeout timer to secs seconds (def: no timeout timer)
-    -C coredir          move code dumps under coredir, @ ==> use rgmdir/coredump (def: don't save core dumps)
+    -C coredir          move core dumps under coredir, @ ==> use rgmdir/coredump (def: don't save core dumps)
                             NOTE: To improve the ability to debug core dumps using lldb(1), compile
                                   rogomatic, and player using: make clobber clang
     -d                  use a UTC date and time sub-directory under rogomatic directory path (def: don't)
@@ -315,72 +315,74 @@ $NAME version: $VERSION"
 while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
   case "$flag" in
     h) echo "$USAGE"
-	exit 2
-	;;
+        exit 2
+        ;;
     v) V_FLAG="$OPTARG"
-	;;
+        ;;
     V) echo "$VERSION"
-	exit 2
-	;;
+        exit 2
+        ;;
     n) NOOP="-n"
-	;;
+        ;;
     N) DO_NOT_PROCESS="-N"
-	;;
+        ;;
 
     i) IDLE_SEC="$OPTARG"
-	;;
+        ;;
     R) RUN_ROGO_TOOL="$OPTARG"
-	;;
+        ;;
     s) STOP_FILE="$OPTARG"
-	;;
+        ;;
 
     a) SECS="$OPTARG"
-	;;
+        ;;
     C) CRASH_BASE_DIR="$OPTARG"
-	;;
+        ;;
     d) D_FLAG="-d"
-	;;
+        ;;
     D) RGMDIR="$OPTARG"
+       PLAYER_LOCK="$RGMDIR/player.lck"
        STOP_FILE="$RGMDIR/.stopfile"
-	;;
+        ;;
     e) E_FLAG="-e"
-	;;
+        ;;
     f) ROGUE_TOOL="$OPTARG"
-	;;
+        ;;
     G) GOODGAME="$OPTARG"
-	;;
+        CAP_G_FLAG="-G"
+        ;;
     H) CAP_H_FLAG="-H"
-	;;
+        ;;
 
     P) PLAYER_TOOL="$OPTARG"
-	;;
+        ;;
     q) QUIET_MODE="-q"
-	;;
+        ;;
     r) ROGOMATIC_TOOL="$OPTARG"
-	;;
+        ;;
     S) SEED="$OPTARG"
-	;;
+        ;;
     U) USLEEP="$OPTARG"
-	CAP_U_FLAG="-U"
-	;;
+        CAP_U_FLAG="-U"
+        ;;
     Z) CAP_Z_FLAG="-Z"
-	;;
+        ;;
 
     \?) echo "$0: ERROR: invalid option: -$OPTARG" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     :) echo "$0: ERROR: option -$OPTARG requires an argument" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     *) echo "$0: ERROR: unexpected value from getopts: $flag" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
   esac
 done
 if [[ $V_FLAG -ge 1 ]]; then
@@ -420,7 +422,6 @@ status="$?"
 while [[ $status -ne 0 ]]; do
     echo "$0: notice: waiting $IDLE_SEC seconds for the required tools to be found" 1>&2
     sleep "$IDLE_SEC"
-    continue
     setup_run
     status="$?"
 done
@@ -477,9 +478,9 @@ fi
 # verify that player isn't already running
 #
 # NOTE: While there is a race condition between the player tool locking the
-#	player lock file, and the use of `flock(1)` below, this race condition
-#	is OK: We do NOT need perfection in the test below, just a chance
-#	for an early exit if it is obvious that player lock file is locked.
+#       player lock file, and the use of `flock(1)` below, this race condition
+#       is OK: We do NOT need perfection in the test below, just a chance
+#       for an early exit if it is obvious that player lock file is locked.
 #
 flock -n -E 1 -o "$PLAYER_LOCK" true
 status="$?"
@@ -496,7 +497,7 @@ fi
 #
 if [[ -n $DO_NOT_PROCESS ]]; then
     if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
+        echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
 fi
@@ -505,19 +506,26 @@ fi
 # setup for process cycling
 #
 if [[ -z $QUIET_MODE ]]; then
-    trap 'tput reset; reset; exit' 0 1 2 3 15
+    trap 'rc=$?; tput reset; reset; exit "$rc"' 0
+    trap 'exit 129' 1
+    trap 'exit 130' 2
+    trap 'exit 131' 3
+    trap 'exit 143' 15
 else
-    trap 'exit' 0 1 2 3 15
+    trap 'exit 129' 1
+    trap 'exit 130' 2
+    trap 'exit 131' 3
+    trap 'exit 143' 15
 fi
 if [[ -e $STOP_FILE ]]; then
     if [[ $V_FLAG -ge 1 ]]; then
-	echo "$0: debug[1]: rm -f $STOP_FILE" 1>&2
+        echo "$0: debug[1]: rm -f $STOP_FILE" 1>&2
     fi
     rm -f "$STOP_FILE"
-    fi
     if [[ -e $STOP_FILE ]]; then
-	echo "$0: ERROR: unable to pre-remote stopfile: $STOP_FILE" 1>&2
-    exit 11
+        echo "$0: ERROR: unable to pre-remove stopfile: $STOP_FILE" 1>&2
+        exit 11
+    fi
 fi
 
 
@@ -525,20 +533,14 @@ fi
 #
 while :; do
 
-    # if we find a stopfile, remove the stopfile, and the loop
+    # if we find a stopfile, remove the stopfile, and exit the loop
     #
     if [[ -e $STOP_FILE ]]; then
-	if [[ -z $QUIET_MODE ]]; then
-	    trap 'tput reset; reset; exit' 0 1 2 3 15
-	else
-	    trap 'exit' 0 1 2 3 15
-	fi
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[1]: stopfile detected, exiting: $STOP_FILE" 1>&2
-	fi
-	rm -f "$STOP_FILE"
-	trap "exit" 0 1 2 3 15
-	break
+        if [[ $V_FLAG -ge 1 ]]; then
+            echo "$0: debug[1]: stopfile detected, exiting: $STOP_FILE" 1>&2
+        fi
+        rm -f "$STOP_FILE"
+        break
     fi
 
     # search again for executables
@@ -546,55 +548,55 @@ while :; do
     setup_run
     status="$?"
     if [[ $status -ne 0 ]]; then
-	sleep "$IDLE_SEC"
-	continue
+        sleep "$IDLE_SEC"
+        continue
     fi
 
     # run_rogo tool
     #
     if [[ -z $NOOP ]]; then
 
-	# case: -q quiet mode, append run_rogo output to $RGMDIR/run_rogo.log
-	#
-	if [[ -n $QUIET_MODE ]]; then
-	    if [[ $V_FLAG -ge 1 ]]; then
-		echo "$0: debug[5]: about to execute: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
-	    fi
-	    "$RUN_ROGO_TOOL" "${OPTION[@]}" >> "$RGMDIR/run_rogo.log" 2>&1
-	    status="$?"
-	    if [[ $status -ne 0 ]]; then
-		if [[ $status -eq 129 ]]; then
-		    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
-		elif [[ $status -eq 7 ]]; then
-		    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
-		else
-		    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1 failed," \
-			 "error code: $status" 1>&2
-		fi
-	    fi
+        # case: -q quiet mode, append run_rogo output to $RGMDIR/run_rogo.log
+        #
+        if [[ -n $QUIET_MODE ]]; then
+            if [[ $V_FLAG -ge 1 ]]; then
+                echo "$0: debug[1]: about to execute: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
+            fi
+            "$RUN_ROGO_TOOL" "${OPTION[@]}" >> "$RGMDIR/run_rogo.log" 2>&1
+            status="$?"
+            if [[ $status -ne 0 ]]; then
+                if [[ $status -eq 129 ]]; then
+                    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
+                elif [[ $status -eq 7 ]]; then
+                    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1" 1>&2
+                else
+                    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} >> $RGMDIR/run_rogo.log 2>&1 failed," \
+                         "error code: $status" 1>&2
+                fi
+            fi
 
-	# case: normal (non quiet) mode
-	#
-	else
-	    if [[ $V_FLAG -ge 1 ]]; then
-		echo "$0: debug[5]: about to execute: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
-	    fi
-	    "$RUN_ROGO_TOOL" "${OPTION[@]}"
-	    status="$?"
-	    if [[ $status -ne 0 ]]; then
-		if [[ $status -eq 129 ]]; then
-		    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
-		elif [[ $status -eq 7 ]]; then
-		    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
-		else
-		    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} failed," \
-			 "error code: $status" 1>&2
-		fi
-	    fi
-	fi
+        # case: normal (non quiet) mode
+        #
+        else
+            if [[ $V_FLAG -ge 1 ]]; then
+                echo "$0: debug[1]: about to execute: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
+            fi
+            "$RUN_ROGO_TOOL" "${OPTION[@]}"
+            status="$?"
+            if [[ $status -ne 0 ]]; then
+                if [[ $status -eq 129 ]]; then
+                    echo "$0: notice SIGHUP: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
+                elif [[ $status -eq 7 ]]; then
+                    echo "$0: notice: run_rogo has an exit 7: $RUN_ROGO_TOOL ${OPTION[*]}" 1>&2
+                else
+                    echo "$0: Warning: $RUN_ROGO_TOOL ${OPTION[*]} failed," \
+                         "error code: $status" 1>&2
+                fi
+            fi
+        fi
     elif [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: because of -n, execution of $RUN_ROGO_TOOL ${OPTION[*]} was disabled" 1>&2
-	sleep "$IDLE_SEC"
+        echo "$0: debug[3]: because of -n, execution of $RUN_ROGO_TOOL ${OPTION[*]} was disabled" 1>&2
+        sleep "$IDLE_SEC"
     fi
 done
 
