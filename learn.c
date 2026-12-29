@@ -321,8 +321,7 @@ readgenes(char *genepool)
 
     if ((gfil = fopen(genepool, "r")) == NULL) {
 	if (fexists(genepool)) {
-	    quit(1, ERROR_FMT "%u Cannot open file: %s: %s\n",
-		ERROR_ARGS, genepool, strerror(errno));
+	    quit(1, ERROR_FMT "%u Cannot open file: %s: %s\n", ERROR_ARGS, genepool, strerror(errno));
 	    not_reached();
 	} else {
 	    return (0);

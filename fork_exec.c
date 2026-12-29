@@ -92,12 +92,10 @@ fork_exec(char *file, char *arglist[])
     if (pid == 0) {
 	ret = execvp(file, arglist);
 	if (ret < 0) {
-	    quit(1, ERROR_FMT "%u failed to execvp: %s error: %s\n",
-		ERROR_ARGS, file, strerror(errno));
+	    quit(1, ERROR_FMT "%u failed to execvp: %s error: %s\n", ERROR_ARGS, file, strerror(errno));
 	    not_reached();
 	}
-	quit(1, ERROR_FMT "%u child execvp returned with: %jd: error: %s\n",
-		ERROR_ARGS, (intmax_t)pid, strerror(errno));
+	quit(1, ERROR_FMT "%u child execvp returned with: %jd: error: %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
 	not_reached();
 
 	/*
@@ -106,8 +104,7 @@ fork_exec(char *file, char *arglist[])
     } else {
 	wait_ret = waitpid(pid, &stat_loc, 0);
 	if (wait_ret < 0) {
-	    quit(1, ERROR_FMT "%u failed to waitpid(%jd, &stat_loc, 0): %s\n",
-		ERROR_ARGS, (intmax_t)pid, strerror(errno));
+	    quit(1, ERROR_FMT "%u failed to waitpid(%jd, &stat_loc, 0): %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
 	    not_reached();
 	}
 	ret = WEXITSTATUS(stat_loc);

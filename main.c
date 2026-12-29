@@ -462,13 +462,12 @@ main(int argc, char *argv[])
     if (argc > 2) {
 	rogpid = atoi(argv[2]);
 	if (errno != 0) {
-	    fprintf(stderr, ERROR_FMT "%u argv[2]: %s cannot be converted into an int: %s\n",
-		   ERROR_ARGS, argv[2], strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u argv[2]: %s cannot be converted into an int: %s\n", ERROR_ARGS, argv[2],
+		    strerror(errno));
 	    exit(1);
 	}
 	if (rogpid < 0) {
-	    fprintf(stderr, ERROR_FMT "%u argv[2]: %s pid arg < 0: %d\n",
-		ERROR_ARGS, argv[2], rogpid);
+	    fprintf(stderr, ERROR_FMT "%u argv[2]: %s pid arg < 0: %d\n", ERROR_ARGS, argv[2], rogpid);
 	    exit(1);
 	}
     }
@@ -490,7 +489,7 @@ main(int argc, char *argv[])
 	if (i != 11) {
 	    fprintf(stderr,
 		    ERROR_FMT "%u argv[3]: %s "
-		    "failed to scanf 11 flags or values, returned: %d\n",
+			      "failed to scanf 11 flags or values, returned: %d\n",
 		    ERROR_ARGS, argv[3], i);
 	    exit(1);
 	}
@@ -585,8 +584,7 @@ main(int argc, char *argv[])
      */
     player_lock_fd = test_lock_file(__func__, rgmdir, "player.lck");
     if (player_lock_fd < 0) {
-	fprintf(stderr, ERROR_FMT "%u failed to to lock %s/player.lck\n",
-		ERROR_ARGS, rgmdir);
+	fprintf(stderr, ERROR_FMT "%u failed to to lock %s/player.lck\n", ERROR_ARGS, rgmdir);
 	exit(1);
     }
 
@@ -648,8 +646,7 @@ main(int argc, char *argv[])
 	memset(pidfilename, 0, sizeof(pidfilename));
 	snprintf(pidfilename, sizeof(pidfilename) - 1, "%s/rogomaticpid.%d", rgmdir, pid);
 	if ((pidfp = fopen(pidfilename, "w")) == NULL) {
-	    fprintf(stderr, ERROR_FMT "%u Can't open '%s'.\n", ERROR_ARGS,
-		    pidfilename);
+	    fprintf(stderr, ERROR_FMT "%u Can't open '%s'.\n", ERROR_ARGS, pidfilename);
 	    exit(1);
 	}
     }
@@ -662,8 +659,7 @@ main(int argc, char *argv[])
 	realstdout = fdopen(dup(STDOUT_FILENO), "w");
 	ret = freopen("/dev/null", "w", stdout);
 	if (ret == NULL) {
-	    fprintf(stderr, ERROR_FMT "%u freopen(/dev/null, w, stdout) failed: %s\n\n",
-			ERROR_ARGS, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u freopen(/dev/null, w, stdout) failed: %s\n\n", ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
     }
@@ -1212,19 +1208,16 @@ main(int argc, char *argv[])
 	 * form our good game time string
 	 */
 	if (gettimeofday(&tp, NULL) < 0) {
-	    fprintf(stderr, ERROR_FMT "%u gettimeofday failed: %s\n",
-		ERROR_ARGS, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u gettimeofday failed: %s\n", ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
 	now = gmtime(&tp.tv_sec);
 	if (now == NULL) {
-	    fprintf(stderr, ERROR_FMT "%u gmtime failed: %s\n", ERROR_ARGS,
-		    strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u gmtime failed: %s\n", ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
 	if (strftime(timebuf, MU_BUF, "goodgame.%Y%m%d.%H%M%S", now) <= 0) {
-	    fprintf(stderr, ERROR_FMT "%u strftime failed: %s\n", ERROR_ARGS,
-		    strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u strftime failed: %s\n", ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
 
