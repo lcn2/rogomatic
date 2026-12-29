@@ -51,6 +51,7 @@ export CAP_U_FLAG=
 export D_FLAG=
 export E_FLAG=
 export CAP_Z_FLAG=
+export S_FLAG=
 export QUIET_MODE=
 export CRASH_BASE_DIR=
 
@@ -332,6 +333,7 @@ while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
     R) RUN_ROGO_TOOL="$OPTARG"
         ;;
     s) STOP_FILE="$OPTARG"
+	S_FLAG="-s"
         ;;
 
     a) SECS="$OPTARG"
@@ -341,8 +343,10 @@ while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
     d) D_FLAG="-d"
         ;;
     D) RGMDIR="$OPTARG"
-       PLAYER_LOCK="$RGMDIR/player.lck"
-       STOP_FILE="$RGMDIR/.stopfile"
+	PLAYER_LOCK="$RGMDIR/player.lck"
+	if [[ -z $S_FLAG ]]; then
+	   STOP_FILE="$RGMDIR/.stopfile"
+	fi
         ;;
     e) E_FLAG="-e"
         ;;
@@ -466,6 +470,7 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: D_FLAG=$D_FLAG" 1>&2
     echo "$0: debug[3]: E_FLAG=$E_FLAG" 1>&2
     echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
+    echo "$0: debug[3]: S_FLAG=$S_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
     echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
