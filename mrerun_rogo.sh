@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.1.0 2026-12-28"
+export VERSION="2.0.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -104,6 +104,7 @@ export E_FLAG=
 export CAP_Z_FLAG=
 export QUIET_MODE=
 export CRASH_BASE_DIR=
+export TERM_TYPE=
 
 
 # NOTE: The following BASE_RGMDIR is NOT the default for rogomatic (/var/tmp/rogomatic)
@@ -115,11 +116,24 @@ export S_FLAG=
 export STOP_FILE=
 
 
-# find_progs - find executables, and set run_rogo command line options
+# determine OS type via uname -s
+#
+OS_TYPE=$(uname -s)
+export OS_TYPE
+
+
+# find_progs - find executables
 #
 # We search the local directory, nearby directory in case of rogue,
 # and along the $PATH.  We do this in case we are building in the source
 # code directory and don't want to crash a long running rerun_rogo run.
+#
+# usage:
+#	find_progs
+#
+# returns:
+#	0 ==> all is OK
+#	1 ==> some warning was issued
 #
 function find_progs
 {
@@ -213,9 +227,62 @@ function find_progs
 	return 1
     fi
 
+    # found everything
+    #
+    return 0
+}
+
+
+# setup_id - setup for a specific numerical ID
+#
+# For a given numerical ID, we setup for later processing:
+#
+#	$RGMDIR				# based on $ID, creating $RGMDIR if needed
+#	$PLAYER_LOCK			# based on $RGMDIR (and indirectly on $ID)
+#	$STOP_FILE			# based on $RGMDIR (and indirectly on $ID)
+#	${UNSTUCK_PLAYER_OPTION[@]}	# based on $RGMDIR (and indirectly on $ID) plus command line options
+#	${RERUN_OPTION[@]}		# based on $RGMDIR (and indirectly on $ID) plus command line options
+#
+# usage:
+#	setup_id ID
+#
+# returns:
+#	0 ==> successful setup for ID
+#	1 ==> some warning was issued, cannot process with this ID
+#
+function setup_id
+{
+    if  [[ $# -ne 1 ]]; then
+	echo "$0: ERROR: setup_id expects 1 arg, found: $#" 1>&2
+	exit 3
+    fi
+    ID="$1"
+
     # set the rogomatic directory
     #
     export RGMDIR="$BASE_RGMDIR/rogo.$ID"
+    if [[ ! -d $RGMDIR ]]; then
+	mkdir -p "$RGMDIR"
+    fi
+    if [[ ! -e $RGMDIR ]]; then
+	echo "$0: Warning: non-existent rogomatic directory path: $RGMDIR" 1>&2
+	return 1
+    fi
+    if [[ ! -d $RGMDIR ]]; then
+	echo "$0: Warning: not a directory: $RGMDIR" 1>&2
+	return 1
+    fi
+    if [[ ! -w $RGMDIR ]]; then
+	echo "$0: Warning: not a writable directory: $RGMDIR" 1>&2
+	return 1
+    fi
+    export PLAYER_LOCK="$RGMDIR/player.lck"
+
+    # set the .stopfile if -s was not used
+    #
+    if [[ -z $S_FLAG ]]; then
+	STOP_FILE="$RGMDIR/.stopfile"
+    fi
 
     # build unstuck_player command line options
     #
@@ -288,7 +355,7 @@ function find_progs
 	RERUN_OPTION+=("$CRASH_BASE_DIR")
     fi
 
-    # found everything
+    # successful setup for ID
     #
     return 0
 }
@@ -300,7 +367,8 @@ export USAGE="usage: $0
         [-h] [-v level] [-V] [-n] [-N]
         [-o unstuck_player] [-O rerun_rogo] [-R run_rogo] [-s stopfile]
         [-a secs] [-C ccoredir] [-d] [-D base_rgmdir] [-e] [-f rogue] [-G goodlvl] [-H]
-        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-Z] ID
+        [-P player] [-q] [-r rogomatic] [-S seed] [-U usec] [-Z] [-W term_type]
+	ID_or_RANGE [ID_or_RANGE ...]
 
     -h          print help message and exit
     -v level    set verbosity level (def level: $V_FLAG)
@@ -328,13 +396,22 @@ export USAGE="usage: $0
     -P player           path to player (def: $PLAYER_TOOL)
     -q                  quiet mode: do not output rogue game play (def: do)
                             NOTE: rerun_rogo stdout & stderr appended to rgmdir/rogo.ID/rerun_rogo.log
+                            NOTE: -W bg impliex -q
     -r rogomatic        path to rogomatic (def: $ROGOMATIC_TOOL)
     -S seed             set rogomatic seed (def: use a random seed)
     -U usec             set the sleep time between actions to usec microseconds (def: $USLEEP)
                             NOTE: 0 ==> no delay, and implies -H
+    -W term_type        launch within a separate terminal window (def: do not)
+                            NOTE: Supported term_type: xterm, iterm2, bg
+                            NOTE: aliases for the iterm2 term_type: iTerm2, iterm2, iTerm, iterm
+                            NOTE: iterm2 term_type is supported under macOS only
+                            NOTE: bg (just run in the background) implies -q
+                            NOTE: While -W bg implies -q, stdout or stderr output from multiple IDs may still overlap
     -Z                  search for run_rogo, rogomatic, player, rogue only along \$PATH (def: try in . first)
 
-    ID                  create sub-directory rogo.id under base_rgmdir
+    ID_or_RANGE ...     launch under a sub-directory under base_rgmdir/rogo.ID
+                             NOTE: ID_or_RANGE may be an integer >= 0, or a non-negative integer range (example: 0-7)
+                             NOTE: Multiple ID_or_RANGE args are supported ONLY if -W term_type is also used
 
 Exit codes:
      0         all OK
@@ -350,7 +427,7 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:VnNo:O:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
+while getopts :hv:VnNo:O:R:s:a:C:dD:ef:G:HP:qr:S:U:W:Z flag; do
   case "$flag" in
     h) echo "$USAGE"
 	exit 2
@@ -403,6 +480,8 @@ while getopts :hv:VnNo:O:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
     U) USLEEP="$OPTARG"
 	CAP_U_FLAG="-U"
 	;;
+    W) TERM_TYPE="$OPTARG"
+	;;
     Z) CAP_Z_FLAG="-Z"
 	;;
 
@@ -438,31 +517,75 @@ shift $(( OPTIND - 1 ));
 #
 # verify arg count
 #
-if [[ $# -ne 1 ]]; then
-    echo "$0: ERROR: expected 1 arg, found: $#" 1>&2
-    echo "$USAGE" 1>&2
-    exit 3
-fi
-export ID="$1"
-if [[ -z $ID ]]; then
-    echo "$0: ERROR: id cannot be empty" 1>&2
+if [[ $# -lt 1 ]]; then
+    echo "$0: ERROR: expected at least 1 arg, found: $#" 1>&2
     echo "$USAGE" 1>&2
     exit 3
 fi
 
 
-# find the programs
+# validate -W term_type if given
 #
-# NOTE: This will reset the locations that were established before
-#       the command line was parsed by getopts.
-#
-find_progs
-status="$?"
-if [[ $status -ne 0 ]]; then
-    echo "$0: ERROR: find_progs failed," \
-	 "error code: $status" 1>&2
-    exit 5
+if [[ -n $TERM_TYPE ]]; then
+    case "$TERM_TYPE" in
+    xterm) ;;
+    iTerm2|iterm2|iTerm|iterm) TERM_TYPE=iterm2 ;;
+    bg) QUIET_MODE="-q" ;;
+    *) echo "$0: ERROR: unsupported -W term_type: $TERM_TYPE" 1>&2
+       echo "$USAGE" 1>&2
+       exit 3
+       ;;
+    esac
 fi
+if [[ $TERM_TYPE == "iterm2" && $OS_TYPE != "Darwin" ]]; then
+   echo "$0: ERROR: -T iterm2 only supported under macOS" 1>&2
+   echo "$USAGE" 1>&2
+   exit 3
+fi
+
+
+# validate ID_or_RANGE args
+#
+if [[ $# -gt 1 && -z $TERM_TYPE ]]; then
+    echo "$0: ERROR: Use of multiple ID_or_RANGE args requires use of an -W term_type command line option" 1>&2
+    echo "$USAGE" 1>&2
+    exit 3
+fi
+for ID_RANGE in "$@"; do
+
+    # case: ID_RANGE is of the form: ID1-ID2
+    #
+    if [[ $ID_RANGE =~ ^([0-9]+)-([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="${BASH_REMATCH[2]}"
+
+    # case: ID_RANGE is just a numeric ID
+    #
+    elif [[ $ID_RANGE =~ ^([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="$LOW_ID"
+
+    # case: invalid ID_RANGE command line arg
+    #
+    else
+	echo "$0: ERROR: ignoring ID_or_RANGE arg: $ID_RANGE" 1>&2
+	echo "$USAGE" 1>&2
+	exit 3
+    fi
+    if [[ $LOW_ID -gt $HIGH_ID || $LOW_ID -lt 0 || $HIGH_ID -lt 0 ]]; then
+	echo "$0: ERROR: invalid ID_or_RANGE range: $ID_RANGE" 1>&2
+	echo "$USAGE" 1>&2
+	exit 3
+    fi
+
+    # If the range is more than one ID, we must also have a -W term_type
+    #
+    if [[ $LOW_ID -lt $HIGH_ID && -z $TERM_TYPE ]]; then
+	echo "$0: ERROR: use of a range of IDs requires use of an -W term_type command line option" 1>&2
+	echo "$USAGE" 1>&2
+	exit 3
+    fi
+done
 
 
 # verify the rogomatic directory
@@ -482,28 +605,19 @@ if [[ ! -w $BASE_RGMDIR ]]; then
     echo "$0: ERROR: not a writable directory: $BASE_RGMDIR" 1>&2
     exit 4
 fi
-if [[ ! -d $RGMDIR ]]; then
-    mkdir -p "$RGMDIR"
-fi
-if [[ ! -e $RGMDIR ]]; then
-    echo "$0: ERROR: non-existent rogomatic directory path: $RGMDIR" 1>&2
-    exit 4
-fi
-if [[ ! -d $RGMDIR ]]; then
-    echo "$0: ERROR: not a directory: $RGMDIR" 1>&2
-    exit 4
-fi
-if [[ ! -w $RGMDIR ]]; then
-    echo "$0: ERROR: not a writable directory: $RGMDIR" 1>&2
-    exit 4
-fi
-export PLAYER_LOCK="$RGMDIR/player.lck"
 
 
-# set the .stopfile if -s was not used
+# find the programs
 #
-if [[ -z $S_FLAG ]]; then
-    STOP_FILE="$RGMDIR/.stopfile"
+# NOTE: This will reset the locations that were established before
+#       the command line was parsed by getopts.
+#
+find_progs
+status="$?"
+if [[ $status -ne 0 ]]; then
+    echo "$0: ERROR: find_progs failed," \
+	 "error code: $status" 1>&2
+    exit 5
 fi
 
 
@@ -535,36 +649,12 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: CAP_Z_FLAG=$CAP_Z_FLAG" 1>&2
     echo "$0: debug[3]: QUIET_MODE=$QUIET_MODE" 1>&2
     echo "$0: debug[3]: CRASH_BASE_DIR=$CRASH_BASE_DIR" 1>&2
+    echo "$0: debug[3]: TERM_TYPE=$TERM_TYPE" 1>&2
     echo "$0: debug[3]: BASE_RGMDIR=$BASE_RGMDIR" 1>&2
     echo "$0: debug[3]: S_FLAG=$S_FLAG" 1>&2
     echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
-    echo "$0: debug[3]: ID=$ID" 1>&2
-    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
+    echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
     echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
-    for index in "${!RERUN_OPTION[@]}"; do
-	echo "$0: debug[$V_FLAG]: RERUN_OPTION[$index]=${RERUN_OPTION[$index]}" 1>&2
-    done
-    for index in "${!UNSTUCK_PLAYER_OPTION[@]}"; do
-	echo "$0: debug[$V_FLAG]: UNSTUCK_PLAYER_OPTION[$index]=${UNSTUCK_PLAYER_OPTION[$index]}" 1>&2
-    done
-fi
-
-
-# verify that player isn't already running
-#
-# NOTE: While there is a race condition between the player tool locking the
-#       player lock file, and the use of `flock(1)` below, this race condition
-#       is OK: We do NOT need perfection in the test below, just a chance
-#       for an early exit if it is obvious that player lock file is locked.
-#
-flock -n -E 1 -o "$PLAYER_LOCK" true
-status="$?"
-if [[ $status -eq 1 ]]; then
-    echo "$0: ERROR: player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
-    exit 1
-elif [[ $status -ne 0 ]]; then
-    echo "$0: ERROR: flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
-    exit 10
 fi
 
 
@@ -578,102 +668,166 @@ if [[ -n $DO_NOT_PROCESS ]]; then
 fi
 
 
-# verify that player isn't already running
+# process each ID arg
 #
-if [[ -z $NOOP ]]; then
-    flock -n -E 1 -o "$RGMDIR/player.lck" true
-    status="$?"
-    if [[ $status -eq 1 ]]; then
-	echo "$0: ERROR: player appears to be running, file is locked: $RGMDIR/player.lck" 1>&2
-	exit 1
-    elif [[ $status -ne 0 ]]; then
-	echo "$0: ERROR: flock -n -E 1 -o $RGMDIR/player.lck failed, error: $status" 1>&2
-	exit 11
-    fi
-elif [[ $V_FLAG -ge 3 ]]; then
-    echo "$0: debug[3]: because of -n, if not test lock: $RGMDIR/player.lck" 1>&2
-fi
+for ID_RANGE in "$@"; do
 
-
-# report any SIGHUP received
-#
-trap 'tput reset; reset; exit 129' HUP
-
-
-# run unstuck_player tool in the background
-#
-export WATCHER_PID=
-if [[ -z $NOOP ]]; then
-    (
-	# run unstuck_player in the background
-	#
-	if [[ $V_FLAG -ge 3 ]]; then
-	    echo "$0: debug[3]: about to execute: $UNSTUCK_PLAYER_TOOL ${UNSTUCK_PLAYER_OPTION[*]}" 1>&2
-	fi
-	exec "$UNSTUCK_PLAYER_TOOL" "${UNSTUCK_PLAYER_OPTION[@]}"
-    ) &
-    WATCHER_PID="$!"
-    if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: background watcher pid: $WATCHER_PID"
-    fi
-
-elif [[ $V_FLAG -ge 3 ]]; then
-    echo "$0: debug[3]: because of -n, execution of $UNSTUCK_PLAYER_TOOL ${UNSTUCK_PLAYER_OPTION[*]} was disabled" 1>&2
-fi
-
-
-# run rerun_rogo tool
-#
-if [[ -z $NOOP ]]; then
-
-    # case: -q quiet mode, append rerun_rogo output to $RGMDIR/rerun_rogo.log
+    # case: ID_RANGE is of the form: ID1-ID2
     #
-    if [[ -n $QUIET_MODE ]]; then
-
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[5]: about to execute: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} >> $RGMDIR/rerun_rogo.log 2>&1" 1>&2
-	fi
-	"$RERUN_ROGO_TOOL" "${RERUN_OPTION[@]}" >> "$RGMDIR/rerun_rogo.log" 2>&1
-	RERUN_EXIT="$?"
-	if [[ $RERUN_EXIT -ne 0 ]]; then
-	    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} >> $RGMDIR/rerun_rogo.log 2>&1 failed," \
-		 "error code: $RERUN_EXIT" 1>&2
+    if [[ $ID_RANGE =~ ^([0-9]+)-([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="${BASH_REMATCH[2]}"
+	if [[  $V_FLAG -ge 1 ]]; then
+	    echo "$0: debug[1]: about to process ID range: $LOW_ID thru $HIGH_ID" 1>&2
 	fi
 
-    # case: normal (non quiet) mode
+    # case: ID_RANGE is just a numeric ID
+    #
+    elif [[ $ID_RANGE =~ ^([0-9]+)$ ]]; then
+	LOW_ID="${BASH_REMATCH[1]}"
+	HIGH_ID="$LOW_ID"
+
+    # case: invalid ID_RANGE command line arg
     #
     else
-
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[5]: about to execute: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]}" 1>&2
-	fi
-	"$RERUN_ROGO_TOOL" "${RERUN_OPTION[@]}"
-	RERUN_EXIT="$?"
-	if [[ $RERUN_EXIT -ne 0 ]]; then
-	    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} failed," \
-		 "error code: $RERUN_EXIT" 1>&2
-	fi
-
+	echo "$0: Warning: ignoring invalid ID (or ID range) command line arg: $ID_RANGE" 1>&2
+	continue
+    fi
+    if [[ $LOW_ID -gt $HIGH_ID || $LOW_ID -lt 0 || $HIGH_ID -lt 0 ]]; then
+	echo "$0: Warning: ignoring invalid ID range: $ID_RANGE" 1>&2
+	continue
     fi
 
-    # cleanup trap
+    # process a valid ID_RANGE (which may just be a single ID)
     #
-    trap - HUP
+    for ID in $(seq "$LOW_ID" "$HIGH_ID"); do
 
-    # terminate unstuck_player tool
-    #
-    if [[ -n $WATCHER_PID && $WATCHER_PID -ne $SCRIPT_PID ]]; then
-	if [[ $V_FLAG -ge 3 ]]; then
-	    echo "$0: debug[3]: kill -TERM $WATCHER_PID 2>/dev/null" 1>&2
+	# setup for this ID
+	#
+	if [[  $V_FLAG -ge 1 ]]; then
+	    echo "$0: debug[1]: about to process ID: $ID" 1>&2
 	fi
-	kill -TERM "$WATCHER_PID" 2>/dev/null || true
-    fi
-    tput reset
-    reset
+	setup_id "$ID"
+	status="$?"
+	if [[ $status -ne 0 ]]; then
+	    echo "$0: Warning: setup_id unsuccessful for ID: $ID" 1>&2
+	    continue
+	fi
+	#
+	if [[  $V_FLAG -ge 1 ]]; then
+	    echo "$0: debug[1]: processing for ID: $ID" 1>&2
+	fi
+	if [[  $V_FLAG -ge 3 ]]; then
+	    echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
+	fi
+	if [[  $V_FLAG -ge 5 ]]; then
+	    for index in "${!RERUN_OPTION[@]}"; do
+		echo "$0: debug[5]: RERUN_OPTION[$index]=${RERUN_OPTION[$index]}" 1>&2
+	    done
+	    for index in "${!UNSTUCK_PLAYER_OPTION[@]}"; do
+		echo "$0: debug[5]: UNSTUCK_PLAYER_OPTION[$index]=${UNSTUCK_PLAYER_OPTION[$index]}" 1>&2
+	    done
+	fi
 
-elif [[ $V_FLAG -ge 3 ]]; then
-    echo "$0: debug[3]: because of -n, execution of $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} was disabled" 1>&2
-fi
+	# verify that player isn't already running
+	#
+	# NOTE: While there is a race condition between the player tool locking the
+	#       player lock file, and the use of `flock(1)` below, this race condition
+	#       is OK: We do NOT need perfection in the test below, just a chance
+	#       for an early exit if it is obvious that player lock file is locked.
+	#
+	flock -n -E 1 -o "$PLAYER_LOCK" true
+	status="$?"
+	if [[ $status -eq 1 ]]; then
+	    echo "$0: Warning: skipping ID: $ID as player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
+	    continue
+	elif [[ $status -ne 0 ]]; then
+	    echo "$0: Warning: skipping ID: $ID as flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+	    continue
+	fi
+
+
+	# report any SIGHUP received
+	#
+	trap 'tput reset; reset; exit 129' HUP
+
+
+	# run unstuck_player tool in the background
+	#
+	export WATCHER_PID=
+	if [[ -z $NOOP ]]; then
+	    (
+		# run unstuck_player in the background
+		#
+		if [[ $V_FLAG -ge 3 ]]; then
+		    echo "$0: debug[3]: about to execute: $UNSTUCK_PLAYER_TOOL ${UNSTUCK_PLAYER_OPTION[*]}" 1>&2
+		fi
+		exec "$UNSTUCK_PLAYER_TOOL" "${UNSTUCK_PLAYER_OPTION[@]}"
+	    ) &
+	    WATCHER_PID="$!"
+	    if [[ $V_FLAG -ge 3 ]]; then
+		echo "$0: debug[3]: background watcher pid: $WATCHER_PID"
+	    fi
+
+	elif [[ $V_FLAG -ge 3 ]]; then
+	    echo "$0: debug[3]: because of -n, execution of $UNSTUCK_PLAYER_TOOL ${UNSTUCK_PLAYER_OPTION[*]} was disabled" 1>&2
+	fi
+
+
+	# run rerun_rogo tool
+	#
+	if [[ -z $NOOP ]]; then
+
+	    # case: -q quiet mode, append rerun_rogo output to $RGMDIR/rerun_rogo.log
+	    #
+	    if [[ -n $QUIET_MODE ]]; then
+
+		if [[ $V_FLAG -ge 1 ]]; then
+		    echo "$0: debug[5]: about to execute: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} >> $RGMDIR/rerun_rogo.log 2>&1" 1>&2
+		fi
+		"$RERUN_ROGO_TOOL" "${RERUN_OPTION[@]}" >> "$RGMDIR/rerun_rogo.log" 2>&1
+		RERUN_EXIT="$?"
+		if [[ $RERUN_EXIT -ne 0 ]]; then
+		    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} >> $RGMDIR/rerun_rogo.log 2>&1 failed," \
+			 "error code: $RERUN_EXIT" 1>&2
+		fi
+
+	    # case: normal (non quiet) mode
+	    #
+	    else
+
+		if [[ $V_FLAG -ge 1 ]]; then
+		    echo "$0: debug[5]: about to execute: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]}" 1>&2
+		fi
+		"$RERUN_ROGO_TOOL" "${RERUN_OPTION[@]}"
+		RERUN_EXIT="$?"
+		if [[ $RERUN_EXIT -ne 0 ]]; then
+		    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} failed," \
+			 "error code: $RERUN_EXIT" 1>&2
+		fi
+
+	    fi
+
+	    # cleanup trap
+	    #
+	    trap - HUP
+
+	    # terminate unstuck_player tool
+	    #
+	    if [[ -n $WATCHER_PID && $WATCHER_PID -ne $SCRIPT_PID ]]; then
+		if [[ $V_FLAG -ge 3 ]]; then
+		    echo "$0: debug[3]: kill -TERM $WATCHER_PID 2>/dev/null" 1>&2
+		fi
+		kill -TERM "$WATCHER_PID" 2>/dev/null || true
+	    fi
+	    tput reset
+	    reset
+
+	elif [[ $V_FLAG -ge 3 ]]; then
+	    echo "$0: debug[3]: because of -n, execution of $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} was disabled" 1>&2
+	fi
+    done
+done
 
 
 # All Done!!! -- Jessica Noll, Age 2
