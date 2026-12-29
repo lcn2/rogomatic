@@ -113,9 +113,9 @@ USLEEP= 14000
 #
 # NOTE: Historically PLUNGE_LVL was 18 and was a constant in an if statement:
 #
-#	  if (Level > 17 && Level < 26 && godownstairs (NOTRUNNING)) {
+#         if (Level > 17 && Level < 26 && godownstairs (NOTRUNNING)) {
 #
-#       By using a lower value, we start to plunge earlier.  We might nit
+#       By using a lower value, we start to plunge earlier.  We might not
 #       obtain as much gold, but we increase the chance we survive to
 #       find the Amulet of Yendor.
 #
@@ -143,8 +143,8 @@ Q=@
 S= >/dev/null 2>&1
 #S=
 
-# H=@:	do not report hsrc file formation progress
-# H=@	echo hsrc file formation progress
+# H=@:  do not report hsrc file formation progress
+# H=@   echo hsrc file formation progress
 #
 #H=@:
 H=@
@@ -161,9 +161,9 @@ CCWARN=
 target=$(shell uname -s 2>/dev/null)
 ifeq ($(target),NetBSD)
 # The NetBSD maintainers don't define permission bits S_IRUSR et al. in <sys/stat.h>, so NetBSD needs to:
-# -D_XOPEN_SOURCE=800		enable permission bits S_IRUSR et al.
+# -D_XOPEN_SOURCE=800           enable permission bits S_IRUSR et al.
 # While other systems enable strlcpy, strlcat via <string.h>, NetBSD doesn't, so NetBSD needs to:
-# -D_NETBSD_SOURCE		enable strlcpy, strlcat
+# -D_NETBSD_SOURCE              enable strlcpy, strlcat
 CPPFLAGS= -D_XOPEN_SOURCE=800 -D_NETBSD_SOURCE
 else
 CPPFLAGS=
@@ -205,7 +205,7 @@ else
 LIBS= -lncurses
 endif
 
-OTHER_TARGES= titlepage
+OTHER_TARGETS= titlepage
 
 # targets and local files no longer supported
 #
@@ -214,7 +214,7 @@ OTHER_TARGES= titlepage
 OBSOLETE_TARGETS= kill_player kill_player.sh run-rogo run-rogo.sh rerun-rogo rerun-rogo.sh
 
 TARGETS= rogomatic player rgmplot histplot gene run_rogo rerun_rogo unstuck_player end_player \
-	 mrerun_rogo mstop_rogo info_rogo
+	mrerun_rogo mstop_rogo info_rogo minfo_rogo
 
 
 ################################
@@ -243,7 +243,7 @@ C_SRC= ${CFILES} ${MISC_C}
 
 SRC= ${C_SRC} ${H_SRC} ${BUILD_H_SRC}
 
-SH_SRC= run_rogo.sh rerun_rogo.sh unstuck_player.sh end_player.sh mrerun_rogo.sh info_rogo.sh
+SH_SRC= run_rogo.sh rerun_rogo.sh unstuck_player.sh end_player.sh mrerun_rogo.sh mstop_rogo.sh info_rogo.sh minfo_rogo.sh
 
 SH_TOOL= run_rogo
 
@@ -256,10 +256,10 @@ DOC_SRC= rogomatic.6.in rogomatic.cat.in
 # These original documentation files install under the ${ORIG_DESTDOC} directory.
 #
 ORIG_DOC= ORIG_DOC/amulet.photo ORIG_DOC/Bugreport ORIG_DOC/copyright \
-	  ORIG_DOC/knowledge ORIG_DOC/README.0 ORIG_DOC/rnotes ORIG_DOC/rogo.mss \
-	  ORIG_DOC/rogomatic.man ORIG_DOC/rogtitle.mss ORIG_DOC/rogue.commands \
-	  ORIG_DOC/strike.mss ORIG_DOC/terminfo.vt100 ORIG_DOC/title.ani \
-	  ORIG_DOC/title.start ORIG_DOC/titlepage.ani
+	ORIG_DOC/knowledge ORIG_DOC/README.0 ORIG_DOC/rnotes ORIG_DOC/rogo.mss \
+	ORIG_DOC/rogomatic.man ORIG_DOC/rogtitle.mss ORIG_DOC/rogue.commands \
+	ORIG_DOC/strike.mss ORIG_DOC/terminfo.vt100 ORIG_DOC/title.ani \
+	ORIG_DOC/title.start ORIG_DOC/titlepage.ani
 
 # These documentation files install under the ${DESTDOC} directory.
 #
@@ -485,13 +485,17 @@ info_rogo: info_rogo.sh
 	${CP} -f info_rogo.sh $@
 	${CHMOD} +x $@
 
+minfo_rogo: minfo_rogo.sh
+	${CP} -f minfo_rogo.sh $@
+	${CHMOD} +x $@
+
 
 ##################################################
 # other targets that are not automatically built #
 ##################################################
 
 # NOTE: This rule is NOT part of the build of rogomatic documentation!
-#	We use this rule to form the rogomatic.cat.in file from the rogomatic.6.in file.
+#       We use this rule to form the rogomatic.cat.in file from the rogomatic.6.in file.
 #
 form_rogomatic_cat_in: rogomatic.6.in
 	${RM} -f rogomatic.cat.in
@@ -587,8 +591,8 @@ clang:
 #
 # Suggestion:
 #
-#	make clobber asan
-#	rm -f asan.log.* ; ASAN_OPTIONS="log_path=asan.log" ./rogomatic ; reset ; cat asan.log.*
+#       make clobber asan
+#       rm -f asan.log.* ; ASAN_OPTIONS="log_path=asan.log" ./rogomatic ; reset ; cat asan.log.*
 #
 asan:
 ifeq ($(target),Darwin)
@@ -611,7 +615,7 @@ titlepage: titlepage.c
 
 
 #####################
-# constricted files #
+# constructed files #
 #####################
 
 hsrc: ${BUILD_H_SRC}
@@ -682,7 +686,7 @@ have_strlcpy.h: have_strlcpy.c ${MAKE_FILE}
 	    ${CAT} unused_tmp >> $@; \
 	else \
 	    echo '#undef INCLUDE_STRLCPY /* no - use code from strl.c */' \
-	         >> $@; \
+		 >> $@; \
 	fi
 	${Q} echo '' >> $@
 	${Q} echo '' >> $@
@@ -723,7 +727,7 @@ have_strlcat.h: have_strlcat.c ${MAKE_FILE}
 	    ${CAT} unused_tmp >> $@; \
 	else \
 	    echo '#undef INCLUDE_STRLCAT /* no - use code from strl.c */' \
-	         >> $@; \
+		 >> $@; \
 	fi
 	${Q} echo '' >> $@
 	${Q} echo '' >> $@
@@ -763,7 +767,7 @@ rogomatic.cat: rogomatic.6 rogomatic.cat.in
 	elif test "x${NROFF}" != "x" -a "x${TBL}" != "x" -a "x${COLCRT}" != "x" ; then \
 	    echo "${NROFF} -man rogomatic.6 | ${COLCRT} - > $@" ; \
 	    ${NROFF} -man rogomatic.6 | ${COLCRT} - > $@ ; \
-        else \
+	else \
 	    echo "LC_CTYPE=C ${SED} \
 			      -e 's;${AT}RGMDIR${AT};${RGMDIR};' \
 			      -e 's;${AT}BINDIR${AT};${BINDIR};' \
@@ -804,14 +808,14 @@ clean: legacy_clean
 
 clobber: legacy_clobber clean
 	${RM} -f tags index rogomatic.6 rogomatic.cat
-	${RM} -f ${OTHER_TARGES}
+	${RM} -f ${OTHER_TARGETS}
 	${RM} -f ${TARGETS}
 	${RM} -f ${BUILD_H_SRC}
 	${RM} -rf *.dSYM
 	-@for i in ${OBSOLETE_TARGETS}; do \
 	    if [[ -e $$i ]]; then \
-	        echo "${RM} -f $$i" ; \
-	        ${RM} -f "$$i" ; \
+		echo "${RM} -f $$i" ; \
+		${RM} -f "$$i" ; \
 	    fi; \
 	done
 
@@ -834,7 +838,7 @@ endif
 	-@for i in ${OBSOLETE_TARGETS} run_rogo.sh; do \
 	    if [[ -e ${BINDIR}/$$i ]]; then \
 		echo "removing obsolete: ${BINDIR}/$$i" ; \
-	        ${RM} -f -v "${BINDIR}/$$i" ; \
+		${RM} -f -v "${BINDIR}/$$i" ; \
 	    fi; \
 	done
 
@@ -872,7 +876,7 @@ uninstall:
 	-@for i in ${OBSOLETE_TARGETS} run_rogo.sh; do \
 	    if [[ -e ${BINDIR}/$$i ]]; then \
 		echo "removing obsolete: ${BINDIR}/$$i" ; \
-	        ${RM} -f -v "${BINDIR}/$$i" ; \
+		${RM} -f -v "${BINDIR}/$$i" ; \
 	    fi; \
 	done
 
@@ -948,7 +952,7 @@ depend: ${SRC}
 	${Q} ${RM} -rf skel
 	${Q} ${MKDIR} -p skel
 	-${Q} for i in ${C_SRC}; do \
-	    ${SED} -n '/^#[	 ]*include[	 ]*"/p' "$$i" > "skel/$$i"; \
+	    ${SED} -n '/^#[[:space:]]*include[[:space:]]*"/p' "$$i" > "skel/$$i"; \
 	done
 	${Q} ${MKDIR} -p skel/custom
 	-${Q} for i in ${H_SRC} ${BUILD_H_SRC} /dev/null; do \
@@ -956,7 +960,7 @@ depend: ${SRC}
 		tag="`echo $$i | ${SED} 's/[\.+,:]/_/g'`"; \
 		echo "#if !defined($$tag)" > "skel/$$i"; \
 		echo "#define $$tag" >> "skel/$$i"; \
-		${SED} -n '/^#[	 ]*include[	 ]*"/p' "$$i" | \
+		${SED} -n '/^#[[:space:]]*include[[:space:]]*"/p' "$$i" | \
 		    LANG=C ${SORT} -u >> "skel/$$i"; \
 		echo '#endif /* '"$$tag"' */' >> "skel/$$i"; \
 	    fi; \

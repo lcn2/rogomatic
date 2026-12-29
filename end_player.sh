@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.0.2 2026-06-28"
+export VERSION="2.0.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -42,6 +42,8 @@ export NOOP=
 export DO_NOT_PROCESS=
 #
 export USR="$USER"
+OS_TYPE="$(uname -s)"
+export OS_TYPE
 
 
 # usage
@@ -71,34 +73,34 @@ $NAME version: $VERSION"
 while getopts :hv:VnNu: flag; do
   case "$flag" in
     h) echo "$USAGE"
-	exit 2
-	;;
+        exit 2
+        ;;
     v) V_FLAG="$OPTARG"
-	;;
+        ;;
     V) echo "$VERSION"
-	exit 2
-	;;
+        exit 2
+        ;;
     n) NOOP="-n"
-	;;
+        ;;
     N) DO_NOT_PROCESS="-N"
-	;;
+        ;;
     u) USR="$OPTARG"
         ;;
     \?) echo "$0: ERROR: invalid option: -$OPTARG" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     :) echo "$0: ERROR: option -$OPTARG requires an argument" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     *) echo "$0: ERROR: unexpected value from getopts: $flag" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
   esac
 done
 if [[ $V_FLAG -ge 1 ]]; then
@@ -130,6 +132,7 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
     echo "$0: debug[3]: USER=$USER" 1>&2
     echo "$0: debug[3]: USR=$USR" 1>&2
+    echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
 fi
 
 
@@ -137,9 +140,18 @@ fi
 #
 if [[ -n $DO_NOT_PROCESS ]]; then
     if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
+        echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
+fi
+
+
+# set platform-specific killall options
+#
+if [[ $OS_TYPE == "Darwin" ]]; then
+    KILLALL_OPTS=(-u "$USR" -HUP)
+else
+    KILLALL_OPTS=(-v -q -u "$USR" -HUP)
 fi
 
 
@@ -149,65 +161,62 @@ fi
 #
 if [[ -z $NOOP ]]; then
     if [[ $V_FLAG -ge 1 ]]; then
-	echo "$0: debug[1]: at $(date): about to: killall -v -q -u $USR -HUP rogue" 1>&2
+        echo "$0: debug[1]: at $(date): about to: killall ${KILLALL_OPTS[*]} rogue" 1>&2
     fi
-    killall -v -q -u "$USR" -HUP rogue 1>&2
+    killall "${KILLALL_OPTS[@]}" rogue 1>&2
     STATUS="$?"
 else
     if [[ $V_FLAG -ge 1 ]]; then
-	echo "$0: debug[1]: use of -n disabled: killall -v -q -u $USR -HUP rogue" 1>&2
+        echo "$0: debug[1]: use of -n disabled: killall ${KILLALL_OPTS[*]} rogue" 1>&2
     fi
     STATUS=0
 fi
 
-# case: HUP of rogue failed
+# report rogue HUP result
 #
 if [[ $STATUS -ne 0 ]]; then
-
-    # report HUP failed
-    #
     if [[ $STATUS -eq 1 ]]; then
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[1]: no rogue process(es) found" 1>&2
-	fi
+        if [[ $V_FLAG -ge 1 ]]; then
+            echo "$0: debug[1]: no rogue process(es) found" 1>&2
+        fi
     else
-	echo "$0: Warning: killall -v -q -u $USR -HUP rogue failed: error: $STATUS" 1>&2
+        echo "$0: Warning: killall ${KILLALL_OPTS[*]} rogue failed: error: $STATUS" 1>&2
     fi
-
-    # sleep a wee bit
-    #
-    sleep 0.5
-
-    # try to HUP player
-    #
-    if [[ -z $NOOP ]]; then
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[1]: at $(date): about to: killall -v -q -u $USR -HUP player" 1>&2
-	fi
-	killall -v -q -u "$USR" -HUP player 1>&2
-	STATUS="$?"
-    else
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[1]: use of -n disabled: killall -v -q -u $USR -HUP player" 1>&2
-	fi
-	STATUS=0
-    fi
-    if [[ $STATUS -ne 0 ]]; then
-	if [[ $STATUS -eq 1 ]]; then
-	    if [[ $V_FLAG -ge 1 ]]; then
-		echo "$0: debug[1]: no player process(es) found" 1>&2
-	    fi
-	else
-	    echo "$0: Warning: killall -v -q -u $USR -HUP player failed: error: $STATUS" 1>&2
-	fi
-    else
-	echo "$0: debug[3]: player hit with HUP signal at $(date)" 1>&2
-    fi
-
-# case: HUP of rogue successful
-#
 elif [[ $V_FLAG -ge 3 && -z $NOOP ]]; then
     echo "$0: debug[3]: rogue hit with HUP signal at $(date)" 1>&2
+fi
+
+# sleep a wee bit
+#
+sleep 0.5
+
+# try to HUP player
+#
+if [[ -z $NOOP ]]; then
+    if [[ $V_FLAG -ge 1 ]]; then
+        echo "$0: debug[1]: at $(date): about to: killall ${KILLALL_OPTS[*]} player" 1>&2
+    fi
+    killall "${KILLALL_OPTS[@]}" player 1>&2
+    STATUS="$?"
+else
+    if [[ $V_FLAG -ge 1 ]]; then
+        echo "$0: debug[1]: use of -n disabled: killall ${KILLALL_OPTS[*]} player" 1>&2
+    fi
+    STATUS=0
+fi
+
+# report player HUP result
+#
+if [[ $STATUS -ne 0 ]]; then
+    if [[ $STATUS -eq 1 ]]; then
+        if [[ $V_FLAG -ge 1 ]]; then
+            echo "$0: debug[1]: no player process(es) found" 1>&2
+        fi
+    else
+        echo "$0: Warning: killall ${KILLALL_OPTS[*]} player failed: error: $STATUS" 1>&2
+    fi
+elif [[ $V_FLAG -ge 3 && -z $NOOP ]]; then
+    echo "$0: debug[3]: player hit with HUP signal at $(date)" 1>&2
 fi
 
 

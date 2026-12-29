@@ -32,12 +32,11 @@
 
 # setup
 #
-export VERSION="1.0.0 2026-12-27"
+export VERSION="2.0.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
 export V_FLAG=0
-export SECS=
 #
 export NOOP=
 export DO_NOT_PROCESS=
@@ -54,12 +53,6 @@ export ROGUE_TOOL
 #       This is the default value used by rerun_rogo and run_rogo
 #
 export RGMDIR="/var/tmp/rogo"
-
-
-# options we will to the rogue(6) command line
-#
-unset OPTION
-declare -ag OPTION
 
 
 # usage
@@ -91,17 +84,17 @@ $NAME version: $VERSION"
 while getopts :hv:VnNf:D: flag; do
   case "$flag" in
     h) echo "$USAGE"
-	exit 2
-	;;
+        exit 2
+        ;;
     v) V_FLAG="$OPTARG"
-	;;
+        ;;
     V) echo "$VERSION"
-	exit 2
-	;;
+        exit 2
+        ;;
     n) NOOP="-n"
-	;;
+        ;;
     N) DO_NOT_PROCESS="-N"
-	;;
+        ;;
 
     f) ROGUE_TOOL="$OPTARG"
         ;;
@@ -109,20 +102,20 @@ while getopts :hv:VnNf:D: flag; do
         ;;
 
     \?) echo "$0: ERROR: invalid option: -$OPTARG" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     :) echo "$0: ERROR: option -$OPTARG requires an argument" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     *) echo "$0: ERROR: unexpected value from getopts: $flag" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
   esac
 done
 if [[ $V_FLAG -ge 1 ]]; then
@@ -144,7 +137,7 @@ fi
 
 # verify the rogomatic directory
 #
-if [[ ! -d $RGMDIR ]]; then
+if [[ ! -d $RGMDIR && -z $NOOP ]]; then
     mkdir -p "$RGMDIR"
 fi
 if [[ ! -e $RGMDIR ]]; then
@@ -164,23 +157,29 @@ fi
 # verify coredump directory
 #
 export COREDUMP_DIR="$RGMDIR/coredump"
-if [[ ! -d $COREDUMP_DIR ]]; then
-    mkdir -p "$COREDUMP_DIR"
-fi
-if [[ ! -e $COREDUMP_DIR ]]; then
-    echo "$0: ERROR: non-existent rogomatic core dump directory path: $COREDUMP_DIR" 1>&2
-    exit 6
-fi
-if [[ ! -d $COREDUMP_DIR ]]; then
+if [[ -z $NOOP ]]; then
+    if [[ ! -d $COREDUMP_DIR ]]; then
+        mkdir -p "$COREDUMP_DIR"
+    fi
+    if [[ ! -e $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: non-existent rogomatic core dump directory path: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+    if [[ ! -d $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: rogomatic core dump is not a directory: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+    if [[ ! -w $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: not a writable rogomatic core directory: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+elif [[ -e $COREDUMP_DIR && ! -d $COREDUMP_DIR ]]; then
     echo "$0: ERROR: rogomatic core dump is not a directory: $COREDUMP_DIR" 1>&2
     exit 6
 fi
-if [[ ! -w $COREDUMP_DIR ]]; then
-    echo "$0: ERROR: not a writable rogomatic core directory: $COREDUMP_DIR" 1>&2
-    exit 6
-fi
 
-# verify that the rogomatic tool is executable
+
+# verify that the rogue tool is executable
 #
 if [[ ! -e $ROGUE_TOOL ]]; then
     echo "$0: Warning: rogue does not exist: $ROGUE_TOOL" 1>&2
@@ -204,14 +203,11 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: VERSION=$VERSION" 1>&2
     echo "$0: debug[3]: NAME=$NAME" 1>&2
     echo "$0: debug[3]: V_FLAG=$V_FLAG" 1>&2
-    echo "$0: debug[3]: SECS=$SECS" 1>&2
     echo "$0: debug[3]: NOOP=$NOOP" 1>&2
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
     echo "$0: debug[3]: ROGUE_TOOL=$ROGUE_TOOL" 1>&2
     echo "$0: debug[3]: RGMDIR=$RGMDIR" 1>&2
-    for index in "${!OPTION[@]}"; do
-        echo "$0: debug[$V_FLAG]: OPTION[$index]=${OPTION[$index]}" 1>&2
-    done
+    echo "$0: debug[3]: COREDUMP_DIR=$COREDUMP_DIR" 1>&2
 fi
 
 
@@ -219,7 +215,7 @@ fi
 #
 if [[ -n $DO_NOT_PROCESS ]]; then
     if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
+        echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
 fi
@@ -230,10 +226,10 @@ fi
 printf "level\tdeaths\tpercent drop\n"
 if [[ -f $RGMDIR/total.lvllog ]]; then
     grep '^[0-9]' "$RGMDIR/total.lvllog" | grep -v ' \.\.\.$' | awk '{ print $5;}' |
-	LC_ALL=C sort -n |
-	uniq -c |
-	awk 'BEGIN { prev=0; } \
-	     NF == 2 { if (prev>0) { diff=$1-prev;  printf("%d\t%d\t%5.1f\n", $2, $1, -diff*100.0/prev); } \
+        LC_ALL=C sort -n |
+        uniq -c |
+        awk 'BEGIN { prev=0; } \
+             NF == 2 { if (prev>0) { diff=$1-prev;  printf("%d\t%d\t%5.1f\n", $2, $1, -diff*100.0/prev); } \
                    else { printf("%d\t%d\n", $2, $1); } prev=$1; }'
 else
     echo "# no games found"
@@ -242,7 +238,8 @@ fi
 
 # print rogue scoreboard
 #
-"$ROGUE_TOOL" -s "$RGMDIR/rogue.scr" 2>/dev/null | grep -v 'Score Name'
+"$ROGUE_TOOL" -s "$RGMDIR/rogue.scr" </dev/null 2>/dev/null | grep -v 'Score Name'
+
 
 # gather stats
 #
@@ -254,17 +251,23 @@ if [[ -f $RGMDIR/total.lvllog ]]; then
 else
     AMULET_COUNT=0
 fi
-GOODGAME_COUNT=$(find "$RGMDIR" -name 'goodgame.*' -print 2>/dev/null | wc -l 2>/dev/null)
+GOODGAME_COUNT=$(find "$RGMDIR" -name 'goodgame.*' -print 2>/dev/null | wc -l | tr -d ' ')
 if [[ -z $GOODGAME_COUNT ]]; then
     GOODGAME_COUNT=0
 fi
 if [[ -f $RGMDIR/unstuck.log ]]; then
-    HUNG_COUNT=$(grep -c stalled "$RGMDIR/unstuck.log")
+    HUNG_COUNT=$(grep -c stalled "$RGMDIR/unstuck.log" 2>/dev/null)
+    LOOP_COUNT=$(grep -c 'player looping' "$RGMDIR/unstuck.log" 2>/dev/null)
 else
     HUNG_COUNT=0
+    LOOP_COUNT=0
 fi
-CODEDUMP_COUNT=$(find "$RGMDIR/coredump" -mindepth 1 -maxdepth 1 -name 'crash.*' 2>/dev/null | wc -l 2>/dev/null)
-if [[ -z $CODEDUMP_COUNT ]]; then
+if [[ -d $COREDUMP_DIR ]]; then
+    CODEDUMP_COUNT=$(find "$COREDUMP_DIR" -mindepth 1 -maxdepth 1 -name 'crash.*' 2>/dev/null | wc -l | tr -d ' ')
+    if [[ -z $CODEDUMP_COUNT ]]; then
+        CODEDUMP_COUNT=0
+    fi
+else
     CODEDUMP_COUNT=0
 fi
 if [[ -f $RGMDIR/total.lvllog ]]; then
@@ -276,7 +279,8 @@ fi
 
 # count types of games
 #
-echo "game count: amulet good hung loops core total: $AMULET_COUNT $GOODGAME_COUNT $HUNG_COUNT $CODEDUMP_COUNT $TOTAL_COUNT"
+echo "game count: amulet good hung loops core total: " \
+     "$AMULET_COUNT $GOODGAME_COUNT $HUNG_COUNT $LOOP_COUNT $CODEDUMP_COUNT $TOTAL_COUNT"
 
 
 # All Done!!! -- Jessica Noll, Age 2
