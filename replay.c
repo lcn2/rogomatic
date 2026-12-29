@@ -158,7 +158,7 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
 {
     char ch;
     int l = 0;
-    int ret;	    /* fillstruct() SUCCESS or FAILURE */
+    int ret; /* fillstruct() SUCCESS or FAILURE */
 
     *nmlev = 0;
 
@@ -205,7 +205,7 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
 static int
 fillstruct(FILE *f, struct levstruct *lev)
 {
-    int ret;	    /* fscanf(3) scan match count */
+    int ret; /* fscanf(3) scan match count */
 
     lev->level = 0;
     lev->gold = 0;
