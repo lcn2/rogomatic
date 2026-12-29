@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="2.0.0 2026-12-28"
+export VERSION="2.0.1 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -43,6 +43,8 @@ export SECS=""
 #
 export NOOP=
 export DO_NOT_PROCESS=
+#
+export EXIT_CODE="0"
 #
 # This next setting is just for the usage message
 RERUN_ROGO_TOOL=$(type -P rerun_rogo)
@@ -420,6 +422,8 @@ Exit codes:
      3         command line error
      4         base_rgmdir, or computed rogomatic directory is not a valid writable directory
      5         some internal tool is not found or not an executable file
+     6         flock(1) test on player lock file failed
+     7         rerun_rogo tool failed
  >= 10         internal error
 
 $NAME version: $VERSION"
@@ -633,6 +637,7 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: SECS=$SECS" 1>&2
     echo "$0: debug[3]: NOOP=$NOOP" 1>&2
     echo "$0: debug[3]: DO_NOT_PROCESS=$DO_NOT_PROCESS" 1>&2
+    echo "$0: debug[3]: EXIT_CODE=$EXIT_CODE" 1>&2
     echo "$0: debug[3]: RERUN_ROGO_TOOL=$RERUN_ROGO_TOOL" 1>&2
     echo "$0: debug[3]: RUN_ROGO_TOOL=$RUN_ROGO_TOOL" 1>&2
     echo "$0: debug[3]: ROGOMATIC_TOOL=$ROGOMATIC_TOOL" 1>&2
@@ -655,6 +660,11 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: STOP_FILE=$STOP_FILE" 1>&2
     echo "$0: debug[3]: OS_TYPE=$OS_TYPE" 1>&2
     echo "$0: debug[3]: PLAYER_LOCK=$PLAYER_LOCK" 1>&2
+    ((i=0))
+    for ID_RANGE in "$@"; do
+	echo "$0: debug[3]: ID_or_RANGE[$i]: $ID_RANGE" 1>&2
+	((++i))
+    done
 fi
 
 
@@ -691,10 +701,12 @@ for ID_RANGE in "$@"; do
     #
     else
 	echo "$0: Warning: ignoring invalid ID (or ID range) command line arg: $ID_RANGE" 1>&2
+	EXIT_CODE="3"   # delayed: exit 3
 	continue
     fi
     if [[ $LOW_ID -gt $HIGH_ID || $LOW_ID -lt 0 || $HIGH_ID -lt 0 ]]; then
 	echo "$0: Warning: ignoring invalid ID range: $ID_RANGE" 1>&2
+	EXIT_CODE="3"   # delayed: exit 3
 	continue
     fi
 
@@ -711,6 +723,7 @@ for ID_RANGE in "$@"; do
 	status="$?"
 	if [[ $status -ne 0 ]]; then
 	    echo "$0: Warning: setup_id unsuccessful for ID: $ID" 1>&2
+	    EXIT_CODE="4"   # delayed: exit 4
 	    continue
 	fi
 	#
@@ -739,18 +752,17 @@ for ID_RANGE in "$@"; do
 	flock -n -E 1 -o "$PLAYER_LOCK" true
 	status="$?"
 	if [[ $status -eq 1 ]]; then
-	    echo "$0: Warning: skipping ID: $ID as player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
+	    echo "$0: notice: ignoring ID: $ID as player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
 	    continue
 	elif [[ $status -ne 0 ]]; then
 	    echo "$0: Warning: skipping ID: $ID as flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+	    EXIT_CODE="6"   # delayed: exit 6
 	    continue
 	fi
-
 
 	# report any SIGHUP received
 	#
 	trap 'tput reset; reset; exit 129' HUP
-
 
 	# run unstuck_player tool in the background
 	#
@@ -773,7 +785,6 @@ for ID_RANGE in "$@"; do
 	    echo "$0: debug[3]: because of -n, execution of $UNSTUCK_PLAYER_TOOL ${UNSTUCK_PLAYER_OPTION[*]} was disabled" 1>&2
 	fi
 
-
 	# run rerun_rogo tool
 	#
 	if [[ -z $NOOP ]]; then
@@ -790,6 +801,7 @@ for ID_RANGE in "$@"; do
 		if [[ $RERUN_EXIT -ne 0 ]]; then
 		    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} >> $RGMDIR/rerun_rogo.log 2>&1 failed," \
 			 "error code: $RERUN_EXIT" 1>&2
+		    EXIT_CODE="7"   # delayed: exit 7
 		fi
 
 	    # case: normal (non quiet) mode
@@ -804,6 +816,7 @@ for ID_RANGE in "$@"; do
 		if [[ $RERUN_EXIT -ne 0 ]]; then
 		    echo "$0: ERROR: $RERUN_ROGO_TOOL ${RERUN_OPTION[*]} failed," \
 			 "error code: $RERUN_EXIT" 1>&2
+		    EXIT_CODE="7"   # delayed: exit 7
 		fi
 
 	    fi
@@ -832,4 +845,7 @@ done
 
 # All Done!!! -- Jessica Noll, Age 2
 #
-exit 0
+if [[ $V_FLAG -ge 1 ]]; then
+    echo "$0: debug[1]: about to exit: $EXIT_CODE" 1>&2
+fi
+exit "$EXIT_CODE"
