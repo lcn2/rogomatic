@@ -505,6 +505,7 @@ fi
 
 # setup for process cycling
 #
+rc=0
 if [[ -z $QUIET_MODE ]]; then
     trap 'rc=$?; tput reset; reset; exit "$rc"' 0
     trap 'exit 129' 1
