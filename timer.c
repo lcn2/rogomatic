@@ -119,8 +119,8 @@ enable_alarm_use(void)
      * setup special SIGALRM signal action
      */
     if (sigaction(SIGALRM, &sa, NULL) == -1) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed set sigaction for SIGALRM: %s\n", __func__, __FILE__, __LINE__,
-	     dnum, strerror(errno));
+	quit(1, ERROR_FMT "%u failed set sigaction for SIGALRM: %s\n",
+		ERROR_ARGS, strerror(errno));
 	not_reached();
     }
 
@@ -149,8 +149,8 @@ disable_alarm_use(void)
      * special SIGALRM signal action is disabled
      */
     if (sigaction(SIGALRM, &sa, NULL) == -1) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed disable sigaction for SIGALRM: %s\n", __func__, __FILE__,
-	     __LINE__, dnum, strerror(errno));
+	quit(1, ERROR_FMT "%u failed disable sigaction for SIGALRM: %s\n",
+		ERROR_ARGS, strerror(errno));
 	not_reached();
     }
 
@@ -180,7 +180,7 @@ set_alarm(void)
     if (is_timer_active()) {
 	ret = setitimer(ITIMER_REAL, &timer, NULL);
 	if (ret < 0) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to set alarm: %s\n", __func__, __FILE__, __LINE__, dnum,
+	    quit(1, ERROR_FMT "%u failed to set alarm: %s\n", ERROR_ARGS,
 		 strerror(errno));
 	    not_reached();
 	}
@@ -209,7 +209,7 @@ clear_alarm(void)
     /* clear the single-shot SIGALRM alarm */
     ret = setitimer(ITIMER_REAL, &disable_timer, NULL);
     if (ret < 0) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed disable alarm: %s\n", __func__, __FILE__, __LINE__, dnum,
+	quit(1, ERROR_FMT "%u failed disable alarm: %s\n", ERROR_ARGS,
 	     strerror(errno));
 	not_reached();
     }

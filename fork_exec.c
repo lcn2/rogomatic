@@ -63,8 +63,8 @@
  *
  *	ret = fork_exec("sort", arglist);
  *	if (ret != 0) {
- *	    quit (1, "ERROR: %s: file: %s line: %d dungeon: %u failed to: sort +4nr -o %s %s exit code: %d\n",
- *		     __func__, __FILE__, __LINE__, dnum, newfil, delfil, ret);
+ *	    quit (1, ERROR_FMT "%u failed to: sort +4nr -o %s %s exit code: %d\n",
+ *		     ERROR_ARGS, newfil, delfil, ret);
  *	    not_reached ();
  *	}
  */
@@ -82,8 +82,7 @@ fork_exec(char *file, char *arglist[])
      */
     pid = fork();
     if (pid < 0) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u filed to fork: %s\n", __func__, __FILE__, __LINE__, dnum,
-	     strerror(errno));
+	quit(1, ERROR_FMT "%u filed to fork: %s\n", ERROR_ARGS, strerror(errno));
 	not_reached();
     }
 
@@ -93,12 +92,12 @@ fork_exec(char *file, char *arglist[])
     if (pid == 0) {
 	ret = execvp(file, arglist);
 	if (ret < 0) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to execvp: %s error: %s\n", __func__, __FILE__, __LINE__,
-		 dnum, file, strerror(errno));
+	    quit(1, ERROR_FMT "%u failed to execvp: %s error: %s\n",
+		ERROR_ARGS, file, strerror(errno));
 	    not_reached();
 	}
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u child execvp returned with: %jd: error: %s\n", __func__, __FILE__,
-	     __LINE__, dnum, (intmax_t)pid, strerror(errno));
+	quit(1, ERROR_FMT "%u child execvp returned with: %jd: error: %s\n",
+		ERROR_ARGS, (intmax_t)pid, strerror(errno));
 	not_reached();
 
 	/*
@@ -107,8 +106,8 @@ fork_exec(char *file, char *arglist[])
     } else {
 	wait_ret = waitpid(pid, &stat_loc, 0);
 	if (wait_ret < 0) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to waitpid(%jd, &stat_loc, 0): %s\n", __func__, __FILE__,
-		 __LINE__, dnum, (intmax_t)pid, strerror(errno));
+	    quit(1, ERROR_FMT "%u failed to waitpid(%jd, &stat_loc, 0): %s\n",
+		ERROR_ARGS, (intmax_t)pid, strerror(errno));
 	    not_reached();
 	}
 	ret = WEXITSTATUS(stat_loc);

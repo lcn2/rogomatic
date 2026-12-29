@@ -1442,13 +1442,13 @@ quitrogue(char *reason, int gld, int terminationtype)
 
     memset(sumline2, 0, sizeof(sumline2)); /* paranoia */
     if (Str % 100) {
-	snprintf(sumline2, BIGBUF, "%.*s%2d.%2d", SM_BUF, sumline, Str / 100, Str % 100);
+	snprintf(sumline2, sizeof(sumline2), "%.*s%2d.%2d", SM_BUF, sumline, Str / 100, Str % 100);
     } else {
-	snprintf(sumline2, BIGBUF, "%.*s  %2d ", SM_BUF, sumline, Str / 100);
+	snprintf(sumline2, sizeof(sumline2), "%.*s  %2d ", SM_BUF, sumline, Str / 100);
     }
 
     memset(sumline, 0, sizeof(sumline)); /* paranoia */
-    snprintf(sumline, BIGBUF, "%.*s %2d %2d/%-6d %6d %-10u", SM_BUF, sumline2, Ac, Explev, Exp, ltm.gamecnt, dnum);
+    snprintf(sumline, sizeof(sumline), "%.*s %2d %2d/%-6d %6d %-10u", SM_BUF, sumline2, Ac, Explev, Exp, ltm.gamecnt, dnum);
 
     /* Now write the summary line to the log file */
     at(R - 1, 0);
@@ -1499,8 +1499,7 @@ quitrogue(char *reason, int gld, int terminationtype)
      * look for a rogue process, either running, or stopped, or a killed zombie process
      */
     if (rogpid < 0) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u no rogue pid to wait for: %d\n", __func__, __FILE__, __LINE__, dnum,
-	     rogpid);
+	quit(1, ERROR_FMT "%u no rogue pid to wait for: %d\n", ERROR_ARGS, rogpid);
 	not_reached();
     }
     options = (WNOHANG | WUNTRACED);
@@ -1528,20 +1527,20 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
 	switch (errno) {
 	case EINVAL:
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", __func__,
-		 __FILE__, __LINE__, dnum, rogpid, options, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n",
+	    	ERROR_ARGS, rogpid, options, strerror(errno));
 	    not_reached();
 	    break;
 
 	case ECHILD:
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n",
-		 __func__, __FILE__, __LINE__, dnum, rogpid, options, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n",
+		 ERROR_ARGS, rogpid, options, strerror(errno));
 	    not_reached();
 	    break;
 
 	default:
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", __func__,
-		 __FILE__, __LINE__, dnum, rogpid, options, ret, strerror(errno));
+	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n",
+	    	ERROR_ARGS, rogpid, options, ret, strerror(errno));
 	    not_reached();
 	    break;
 	}

@@ -78,7 +78,7 @@ add_score(char *new_line, char *vers, int ntrm)
 
     /* Now create a temporary to copy into */
     if ((newlog = wopen(delfil, "a")) == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u Unable to write: %s: %s\n", __func__, __FILE__, __LINE__, dnum, delfil,
+	quit(1, ERROR_FMT "%u Unable to write: %s: %s\n", ERROR_ARGS, delfil,
 	     strerror(errno));
 	not_reached();
     } else {
@@ -168,8 +168,8 @@ dumpscore(char *vers)
 	     */
 	    code = fork_exec("sort", args_0);
 	    if (code != 0) {
-		quit(1, "ERROR: %s: file: %s line: %d dungeon: %u sort -k +6nr -o %s %s failed, exit code: %d\n", __func__,
-		     __FILE__, __LINE__, dnum, newfil, delfil, code);
+		quit(1, ERROR_FMT "%u sort -k +6nr -o %s %s failed, exit code: %d\n",
+		    ERROR_ARGS, newfil, delfil, code);
 		not_reached();
 	    }
 
@@ -178,8 +178,8 @@ dumpscore(char *vers)
 	     */
 	    code = fork_exec("sort", args_1);
 	    if (code != 0) {
-		quit(1, "ERROR: %s: file: %s line: %d dungeon: %u sort -k +6nr -o %s %s %s failed, exit code: %d\n", __func__,
-		     __FILE__, __LINE__, dnum, allfil, newfil, scrfil, code);
+		quit(1, ERROR_FMT "%u sort -k +6nr -o %s %s %s failed, exit code: %d\n",
+		    ERROR_ARGS, allfil, newfil, scrfil, code);
 		not_reached();
 	    }
 
@@ -190,8 +190,7 @@ dumpscore(char *vers)
 
 		/* unlock */
 		unlock_file(__func__, lock_fd);
-		quit(1, "ERROR: %s: file: %s line: %d dungeon: %u new file is wrong length!\n", __func__, __FILE__, __LINE__,
-		     dnum);
+		quit(1, ERROR_FMT "%u new file is wrong length!\n", ERROR_ARGS);
 		not_reached();
 	    } else {
 		/* New file is okay, unlink old files and pointer swap score file */
@@ -215,8 +214,8 @@ dumpscore(char *vers)
 	     */
 	    code = fork_exec("sort", args);
 	    if (code != 0) {
-		quit(1, "ERROR: %s: file: %s line: %d dungeon: %u sort -k +6nr -o %s %s failed, exit code: %d\n", __func__,
-		     __FILE__, __LINE__, dnum, scrfil, delfil, code);
+		quit(1, ERROR_FMT "%u sort -k +6nr -o %s %s failed, exit code: %d\n",
+		    ERROR_ARGS, scrfil, delfil, code);
 		not_reached();
 	    }
 
@@ -236,7 +235,7 @@ dumpscore(char *vers)
 
 	/* unlock */
 	unlock_file(__func__, lock_fd);
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u Can't find: %s\n", __func__, __FILE__, __LINE__, dnum, scrfil);
+	quit(1, ERROR_FMT "%u Can't find: %s\n", ERROR_ARGS, scrfil);
 	not_reached();
     }
 

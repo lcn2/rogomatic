@@ -120,6 +120,10 @@ typedef enum { false = 0, true = 1 } bool;
 #  endif
 #endif
 
+/* Error message prefix. */
+#define ERROR_FMT	"ERROR: %s: file: %s line: %d dungeon: "
+#define ERROR_ARGS	__func__, __FILE__, __LINE__, dnum
+
 /* Critical buffer sizes */
 
 /* BIGBUF - 2K (2048) is a good size */
@@ -442,9 +446,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define onrc(attribute, r, c)                                                                                               \
       (valrc((r), (c)) ? ((attribute) & scrmap[(r)][(c)])                                                                     \
-		       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d onrc(0x%x,%d,%d) out of range\n", __func__, dnum, \
-			       __FILE__, __LINE__, (attribute), (r), (c)),                                                    \
-			  not_reached(), 0))
+		       : (quit(1, ERROR_FMT " %d onrc(0x%x,%d,%d) out of range\n",\
+		       ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_onrc (attribute,r,c) - test if a screen map location has certain attribute bit(s) set - no ERROR
@@ -468,9 +471,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define on(attribute)                                                                                                  \
       (valrc((atrow), (atcol)) ? ((attribute) & scrmap[(atrow)][(atcol)])                                                \
-			       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d on(0x%x) at (%d,%d) out of range\n", \
-				       __func__, dnum, __FILE__, __LINE__, (attribute), (atrow), (atcol)),               \
-				  not_reached(), 0))
+			       : (quit(1, ERROR_FMT " %d on(0x%x) at (%d,%d) out of range\n", \
+				ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), 0))
 
 /*
  * if_on (attribute) - test if current screen map location has certain attribute bit(s) set - no ERROR
@@ -494,9 +496,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define seerc(character, r, c)                                                                                               \
       (valrc((r), (c)) ? ((character) == screen[(r)][(c)])                                                                     \
-		       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d seerc('%c',%d,%d) out of range\n", __func__, dnum, \
-			       __FILE__, __LINE__, (character), (r), (c)),                                                     \
-			  not_reached(), false))
+		       : (quit(1, ERROR_FMT " %d seerc('%c',%d,%d) out of range\n",\
+		       ERROR_ARGS, (character), (r), (c)), not_reached(), false))
 
 /*
  * if_seerc (character,r,c) - test if a given screen location is a given character - no ERROR
@@ -520,9 +521,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define see(character)                                                                                                  \
       (valrc((atrow), (atcol)) ? ((character) == screen[(atrow)][(atcol)])                                                \
-			       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d see('%c') at (%d,%d) out of range\n", \
-				       __func__, dnum, __FILE__, __LINE__, (character), (atrow), (atcol)),                \
-				  not_reached(), false))
+			       : (quit(1, ERROR_FMT " %d see('%c') at (%d,%d) out of range\n", \
+				       ERROR_ARGS, (character), (atrow), (atcol)), not_reached(), false))
 
 /*
  * if_see (character) - test if the current screen location is a given character - no ERROR
@@ -546,9 +546,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define setrc(attribute, r, c)                                                                                               \
       (valrc((r), (c)) ? (scrmap[r][c] |= (attribute))                                                                         \
-		       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d seerc(0x%x,%d,%d) out of range\n", __func__, dnum, \
-			       __FILE__, __LINE__, (attribute), (r), (c)),                                                     \
-			  not_reached(), 0))
+		       : (quit(1, ERROR_FMT " %d seerc(0x%x,%d,%d) out of range\n", \
+		       ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_setrc (attribute,r,c) - set attribute bit(s) at a given screen map location - no ERROR
@@ -572,9 +571,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define set(attribute)                                                                                                  \
       (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (attribute))                                                    \
-			       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d set(0x%x) at (%d,%d) out of range\n", \
-				       __func__, dnum, __FILE__, __LINE__, (attribute), (atrow), (atcol)),                \
-				  not_reached(), 0))
+			       : (quit(1, ERROR_FMT " %d set(0x%x) at (%d,%d) out of range\n", \
+				ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), 0))
 
 /*
  * if_set (attribute) - set attribute bit(s) at the current screen map location - no ERROR
@@ -598,9 +596,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define unsetrc(attribute, r, c)                                                                                               \
       (valrc((r), (c)) ? (scrmap[(r)][(c)] &= ~(attribute))                                                                      \
-		       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d unsetrc(0x%x,%d,%d) out of range\n", __func__, dnum, \
-			       __FILE__, __LINE__, (attribute), (r), (c)),                                                       \
-			  not_reached(), 0))
+		       : (quit(1, ERROR_FMT " %d unsetrc(0x%x,%d,%d) out of range\n",\
+		       ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location - no ERROR
@@ -624,9 +621,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define unset(attribute)                                                                                                    \
       (valrc((atrow), (atcol)) ? (scrmap[(atrow)][(atcol)] &= ~(attribute))                                                   \
-			       : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d unsetrc(0x%x) at (%d,%d) out of range\n", \
-				       __func__, dnum, __FILE__, __LINE__, (attribute), (atrow), (atcol)),                    \
-				  not_reached(), 0))
+			       : (quit(1, ERROR_FMT " %d unsetrc(0x%x) at (%d,%d) out of range\n",\
+			       ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), 0))
 
 /*
  * if_unset (attribute) - clear attribute bit(s) at the current screen map location - no ERROR
@@ -675,9 +671,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define atdrow(dir)                                                                                                           \
       (valdir((dir)) ? (atrow + deltr[(dir)])                                                                                   \
-		     : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d atdrow(%d) out of range\n", __func__, dnum, __FILE__, \
-			     __LINE__, (dir)),                                                                                  \
-			not_reached(), 0))
+		     : (quit(1, ERROR_FMT " %d atdrow(%d) out of range\n",\
+		     ERROR_ARGS, (dir)), not_reached(), 0))
 
 /*
  * is_atdrow (dir) - row number adjacent to the current location in a given direction - no ERROR
@@ -701,9 +696,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define atdcol(dir)                                                                                                           \
       (valdir((dir)) ? (atcol + deltc[(dir)])                                                                                   \
-		     : (quit(1, "ERROR: %s: dungeon: %u file: %s line: %d atdcol(%d) out of range\n", __func__, dnum, __FILE__, \
-			     __LINE__, (dir)),                                                                                  \
-			not_reached(), 0))
+		     : (quit(1, ERROR_FMT " %d atdcol(%d) out of range\n",\
+		     ERROR_ARGS, (dir)), not_reached(), 0))
 
 /*
  * if_atdcol (dir) - column number adjacent to the current location in a given direction - no ERROR

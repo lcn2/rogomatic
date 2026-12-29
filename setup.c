@@ -386,13 +386,13 @@ main(int argc, char *argv[])
 	snprintf(rogoseed, sizeof(rogoseed) - 1, "%u", dnum);
     }
     if (rogoseed[0] == '\0') { /* paranoia */
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogoseed is an empty string\n", __func__, __FILE__, __LINE__,
-		dnum);
+	fprintf(stderr, ERROR_FMT "%u rogoseed is an empty string\n",
+		ERROR_ARGS);
 	exit(1);
     }
     if (setenv("ROGOSEED", rogoseed, 1) != 0) {
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u can't setenv (\"ROGOSEED\", \"%s\", 1)\n", __func__, __FILE__,
-		__LINE__, dnum, rogoseed);
+	fprintf(stderr, ERROR_FMT "%u can't setenv (\"ROGOSEED\", \"%s\", 1)\n",
+		ERROR_ARGS, rogoseed);
 	exit(1);
     }
 
@@ -405,15 +405,15 @@ main(int argc, char *argv[])
      */
     if (a_flag) {
 	if (timer_str == NULL) { /* paranoia */
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u timer_str is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	    fprintf(stderr, ERROR_FMT "%u timer_str is NULL\n", ERROR_ARGS);
 	    exit(1);
 	} else if (timer_str[0] == '\0') {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u timer_str is an empty string\n", __func__, __FILE__,
-		    __LINE__, dnum);
+	    fprintf(stderr, ERROR_FMT "%u timer_str is an empty string\n",
+		ERROR_ARGS);
 	    exit(1);
 	} else if (setenv("ROGOTIMER", timer_str, 1) != 0) {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u can't setenv (\"ROGOTIMER\", \"%s\", 1)\n", __func__,
-		    __FILE__, __LINE__, dnum, timer_str);
+	    fprintf(stderr, ERROR_FMT "%u can't setenv (\"ROGOTIMER\", \"%s\", 1)\n",
+		   ERROR_ARGS, timer_str);
 	    exit(1);
 	}
     }
@@ -444,8 +444,8 @@ main(int argc, char *argv[])
      */
     player_lock_fd = test_lock_file(__func__, rgmdir, "player.lck");
     if (player_lock_fd < 0) {
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u failed to to lock %s/player.lck\n", __func__, __FILE__, __LINE__,
-		dnum, rgmdir);
+	fprintf(stderr, ERROR_FMT "%u failed to to lock %s/player.lck\n",
+		ERROR_ARGS, rgmdir);
 	exit(1);
     }
     /* release the player lock */
@@ -466,8 +466,8 @@ main(int argc, char *argv[])
 	if (access(rfilearg, R_OK | X_OK) == 0) {
 	    rfile = rfilearg;
 	} else {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue arg not executable: %s - %s\n", __func__, __FILE__,
-		    __LINE__, dnum, rfilearg, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u rogue arg not executable: %s - %s\n",
+		ERROR_ARGS, rfilearg, strerror(errno));
 	    exit(1);
 	}
     } else if (access("./rogue", R_OK | X_OK) == 0) {
@@ -479,7 +479,7 @@ main(int argc, char *argv[])
 	rfile = ROGUE;
 #endif
     } else {
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue not found\n", __func__, __FILE__, __LINE__, dnum);
+	fprintf(stderr, ERROR_FMT "%u rogue not found\n", ERROR_ARGS);
 	exit(1);
     }
 
@@ -490,8 +490,8 @@ main(int argc, char *argv[])
 	if (access(pfilearg, R_OK | X_OK) == 0) {
 	    pfile = pfilearg;
 	} else {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u player arg not executable: %s - %s\n", __func__, __FILE__,
-		    __LINE__, dnum, pfilearg, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u player arg not executable: %s - %s\n",
+		ERROR_ARGS, pfilearg, strerror(errno));
 	    exit(1);
 	}
     } else if (access("./player", R_OK | X_OK) == 0) {
@@ -501,7 +501,7 @@ main(int argc, char *argv[])
 	pfile = PLAYER;
 #endif
     } else {
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u player not found\n", __func__, __FILE__, __LINE__, dnum);
+	fprintf(stderr, ERROR_FMT "%u player not found\n", ERROR_ARGS);
 	exit(1);
     }
 
@@ -537,11 +537,11 @@ main(int argc, char *argv[])
 		fname = form_prefix_path(rgmdir, "", GAMELOG_FILENAME);
 	    }
 	    execl(pfile, "player", "ZZ", "0", options, fname, rgmdir, NULL);
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u Replay not available, player binary missing: %s\n", __func__,
-		    __FILE__, __LINE__, dnum, pfile);
+	    fprintf(stderr, ERROR_FMT "%u Replay not available, player binary missing: %s\n",
+		   ERROR_ARGS, pfile);
 	} else {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u replay: true, pfile == NULL\n", __func__, __FILE__, __LINE__,
-		    dnum);
+	    fprintf(stderr, ERROR_FMT "%u replay: true, pfile == NULL\n",
+		ERROR_ARGS);
 	}
 	exit(1);
     }
@@ -550,7 +550,7 @@ main(int argc, char *argv[])
      * setup pipes between rogue and player
      */
     if ((pipe(ptc) < 0) || (pipe(ctp) < 0)) {
-	fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u Cannot get pipes!\n", __func__, __FILE__, __LINE__, dnum);
+	fprintf(stderr, ERROR_FMT "%u Cannot get pipes!\n", ERROR_ARGS);
 	exit(1);
     }
     trogue = ptc[WRITE];
@@ -574,8 +574,8 @@ main(int argc, char *argv[])
 	 * set vt100 terminal as player can parse vt100 terminal output
 	 */
 	if (setenv("TERM", "vt100", 1) != 0) {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u can't setenv (\"TERM\", \"vt100\", 1)\n", __func__, __FILE__,
-		    __LINE__, dnum);
+	    fprintf(stderr, ERROR_FMT "%u can't setenv (\"TERM\", \"vt100\", 1)\n",
+		ERROR_ARGS);
 	    exit(1);
 	}
 
@@ -583,8 +583,8 @@ main(int argc, char *argv[])
 	 * set rogomatic options for player to use
 	 */
 	if (setenv("ROGUEOPTS", ropts, 1) != 0) {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u can't setenv (\"ROGUEOPTS\", \"%s\", 1)\n", __func__,
-		    __FILE__, __LINE__, dnum, ropts);
+	    fprintf(stderr, ERROR_FMT "%u can't setenv (\"ROGUEOPTS\", \"%s\", 1)\n",
+		   ERROR_ARGS, ropts);
 	    exit(1);
 	}
 
@@ -600,34 +600,34 @@ main(int argc, char *argv[])
 	    if (rfile != NULL) {
 		rogue_savefile = form_path(rgmdir, "rogue.sav");
 		execl(rfile, "rogue", "-S", "--", rogue_savefile, NULL);
-		fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue default restore exec failed: %s -S -r %s: %s\n",
-			__func__, __FILE__, __LINE__, dnum, rfile, rogue_savefile, strerror(errno));
+		fprintf(stderr, ERROR_FMT "%u rogue default restore exec failed: %s -S -r %s: %s\n",
+			ERROR_ARGS, rfile, rogue_savefile, strerror(errno));
 	    } else {
-		fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u oldgame: true, rogue path is NULL\n", __func__, __FILE__,
-			__LINE__, dnum);
+		fprintf(stderr, ERROR_FMT "%u oldgame: true, rogue path is NULL\n",
+		ERROR_ARGS);
 	    }
 
 	} else if (argc > 0) {
 
 	    if (rfile != NULL) {
 		execl(rfile, "rogue", "-S", "--", argv[0], NULL);
-		fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue restore exec failed: %s -S %s: %s\n", __func__,
-			__FILE__, __LINE__, dnum, rfile, argv[0], strerror(errno));
+		fprintf(stderr, ERROR_FMT "%u rogue restore exec failed: %s -S %s: %s\n",
+			ERROR_ARGS, rfile, argv[0], strerror(errno));
 	    } else {
-		fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u argc: %d > 0, rogue path is NULL\n", __func__, __FILE__,
-			__LINE__, dnum, argc);
+		fprintf(stderr, ERROR_FMT "%u argc: %d > 0, rogue path is NULL\n",
+		ERROR_ARGS, argc);
 	    }
 
 	} else if (rfile != NULL) {
 
 	    execl(rfile, "rogue", "-S", NULL);
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue exec failed: %s -S: %s\n", __func__, __FILE__,
-		    __LINE__, dnum, rfile, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "%u rogue exec failed: %s -S: %s\n",
+		ERROR_ARGS, rfile, strerror(errno));
 
 	} else {
 
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u rogue path never set, rogue path is NULL\n", __func__,
-		    __FILE__, __LINE__, dnum);
+	    fprintf(stderr, ERROR_FMT "%u rogue path never set, rogue path is NULL\n",
+		   ERROR_ARGS);
 	}
 	exit(1);
 
@@ -669,12 +669,12 @@ main(int argc, char *argv[])
 
 	if (pfile != NULL) {
 	    execl(pfile, "player", ft, rp, options, roguename, rgmdir, NULL);
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u Rogomatic not available, player binary missing: %s\n",
-		    __func__, __FILE__, __LINE__, dnum, pfile);
+	    fprintf(stderr, ERROR_FMT "%u Rogomatic not available, player binary missing: %s\n",
+		    ERROR_ARGS, pfile);
 	    kill(child, SIGKILL);
 	} else {
-	    fprintf(stderr, "ERROR: %s: file: %s line: %d dungeon: %u player path never set, pfile is NULL\n", __func__, __FILE__,
-		    __LINE__, dnum);
+	    fprintf(stderr, ERROR_FMT "%u player path never set, pfile is NULL\n",
+		ERROR_ARGS);
 	    exit(1);
 	}
     }
