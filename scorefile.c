@@ -110,16 +110,16 @@ add_score(char *new_line, char *vers, int ntrm)
 void
 dumpscore(char *vers)
 {
-    char *scrfil = NULL;  /* rogomatic score file path */
-    char *delfil = NULL;  /* rogomatic delta file path */
-    char *newfil = NULL;  /* rogomatic new file path */
-    char *allfil = NULL;  /* rogomatic all scores file path */
+    char *scrfil = NULL;    /* rogomatic score file path */
+    char *delfil = NULL;    /* rogomatic delta file path */
+    char *newfil = NULL;    /* rogomatic new file path */
+    char *allfil = NULL;    /* rogomatic all scores file path */
     char cmd[BIGBUF + PAD]; /* shell command buffer, +1 for paranoia */
-    FILE *scoref;	  /* score file stream */
-    FILE *deltaf;	  /* delta file stream */
-    int oldmask;	  /* original umask */
-    int lock_fd;	  /* lock file descriptor */
-    int code = 0;	  /* command exit code */
+    FILE *scoref;	    /* score file stream */
+    FILE *deltaf;	    /* delta file stream */
+    int oldmask;	    /* original umask */
+    int lock_fd;	    /* lock file descriptor */
+    int code = 0;	    /* command exit code */
     char ch;
 
     /* zeroize arrays */

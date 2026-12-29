@@ -48,11 +48,11 @@
 
 /* static declarations */
 
-static int moveavd[R][C + PAD];	/* +1 for paranoia */
-static int moveval[R][C + PAD];	/* +1 for paranoia */
-static int movecont[R][C + PAD];	/* +1 for paranoia */
+static int moveavd[R][C + PAD];	  /* +1 for paranoia */
+static int moveval[R][C + PAD];	  /* +1 for paranoia */
+static int movecont[R][C + PAD];  /* +1 for paranoia */
 static int movedepth[R][C + PAD]; /* +1 for paranoia */
-static char mvdir[R][C + PAD];	/* +1 for paranoia */
+static char mvdir[R][C + PAD];	  /* +1 for paranoia */
 static int mvtype = 0;
 static int didinit = 0;
 

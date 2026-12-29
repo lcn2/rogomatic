@@ -119,39 +119,39 @@ int
 main(int argc, char *argv[])
 {
     int ptc[2], ctp[2];
-    bool creative = false;	 /* true ==> Will use trap arrows */
-    bool time_subpath = false;	 /* true ==> uses UTC date and time sub-directory */
-    bool echo = true;		 /* true ==> Echo file to gamelog */
-    bool nohalf = false;	 /* true ==> No halftime show */
-    bool replay = false;	 /* true ==> Play back gamelog */
-    bool oldgame = false;	 /* true ==> Use saved game */
-    bool score = false;		 /* true ==> Give scores only */
-    bool terse = false;		 /* true ==> Give status lines only */
-    bool user = false;		 /* true ==> Start up in user mode */
-    bool noterm = false;	 /* true ==> Watched mode */
-    bool emacs = false;		 /* true ==> Emacs mode */
-    int child;			 /* fork return: child process id (parent), or 0 (child) */
-    char *rfile = NULL;		 /* rogue executable path, or NULL */
-    char *rfilearg = NULL;	 /* rogue executable path as specified by -f rogue, or NULL*/
-    char options[MU_BUF + PAD];	 /* rogomatic options, +1 for paranoia */
-    char ropts[SM_BUF + PAD];	 /* rogue options, +1 for paranoia */
-    char roguename[MU_BUF + PAD];	 /* rogue player name, +1 for paranoia */
-    char *pfile = NULL;		 /* player path, or NULL */
-    char *pfilearg = NULL;	 /* player executable path as specified by -P player, or NULL*/
-    char *program = "";		 /* our name */
-    char *prog = "";		 /* basename of our name */
-    char *rogue_savefile = NULL; /* the rogue save file to restore */
-    char rogoseed[MU_BUF + 1];	 /* dungeon number to set as a unsigned seed */
-    char rogue_dir[MU_BUF + 1];	 /* directory for the rogue files, not impacted by -d */
-    unsigned int dnum = 0;	 /* rogue dungeon number to set */
-    int player_lock_fd = -1;	 /* player lock file descriptor */
-    char *rogue_ver = DEFVER;	 /* rogue version string */
-    bool a_flag = false;	 /* true ==> -a secs are given, and secs was parsed for a value > 0.0 */
-    char *timer_str = "0.0";	 /* number of seconds for ROGOTIMER environment variable */
-    char *endptr = NULL;	 /* end of strtod processing */
-    double secs = 0.0;		 /* timeout timer value */
-    extern char *optarg;	 /* option argument */
-    extern int optind;		 /* argv index of the next arg */
+    bool creative = false;	  /* true ==> Will use trap arrows */
+    bool time_subpath = false;	  /* true ==> uses UTC date and time sub-directory */
+    bool echo = true;		  /* true ==> Echo file to gamelog */
+    bool nohalf = false;	  /* true ==> No halftime show */
+    bool replay = false;	  /* true ==> Play back gamelog */
+    bool oldgame = false;	  /* true ==> Use saved game */
+    bool score = false;		  /* true ==> Give scores only */
+    bool terse = false;		  /* true ==> Give status lines only */
+    bool user = false;		  /* true ==> Start up in user mode */
+    bool noterm = false;	  /* true ==> Watched mode */
+    bool emacs = false;		  /* true ==> Emacs mode */
+    int child;			  /* fork return: child process id (parent), or 0 (child) */
+    char *rfile = NULL;		  /* rogue executable path, or NULL */
+    char *rfilearg = NULL;	  /* rogue executable path as specified by -f rogue, or NULL*/
+    char options[MU_BUF + PAD];	  /* rogomatic options, +1 for paranoia */
+    char ropts[SM_BUF + PAD];	  /* rogue options, +1 for paranoia */
+    char roguename[MU_BUF + PAD]; /* rogue player name, +1 for paranoia */
+    char *pfile = NULL;		  /* player path, or NULL */
+    char *pfilearg = NULL;	  /* player executable path as specified by -P player, or NULL*/
+    char *program = "";		  /* our name */
+    char *prog = "";		  /* basename of our name */
+    char *rogue_savefile = NULL;  /* the rogue save file to restore */
+    char rogoseed[MU_BUF + 1];	  /* dungeon number to set as a unsigned seed */
+    char rogue_dir[MU_BUF + 1];	  /* directory for the rogue files, not impacted by -d */
+    unsigned int dnum = 0;	  /* rogue dungeon number to set */
+    int player_lock_fd = -1;	  /* player lock file descriptor */
+    char *rogue_ver = DEFVER;	  /* rogue version string */
+    bool a_flag = false;	  /* true ==> -a secs are given, and secs was parsed for a value > 0.0 */
+    char *timer_str = "0.0";	  /* number of seconds for ROGOTIMER environment variable */
+    char *endptr = NULL;	  /* end of strtod processing */
+    double secs = 0.0;		  /* timeout timer value */
+    extern char *optarg;	  /* option argument */
+    extern int optind;		  /* argv index of the next arg */
     int i;
 
     /*
