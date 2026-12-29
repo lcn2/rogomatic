@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="1.5.1 2026-12-28"
+export VERSION="2.0.0 2026-12-28"
 NAME=$(basename "$0")
 export NAME
 #
@@ -77,100 +77,100 @@ function find_progs
     #
     RUN_ROGO_TOOL=$(type -P run_rogo)
     if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./run_rogo ]]; then
-	    RUN_ROGO_TOOL="./run_rogo"
-	elif [[ -x ./run_rogo.sh ]]; then
-	    RUN_ROGO_TOOL="./run_rogo.sh"
-	fi
+        if [[ -x ./run_rogo ]]; then
+            RUN_ROGO_TOOL="./run_rogo"
+        elif [[ -x ./run_rogo.sh ]]; then
+            RUN_ROGO_TOOL="./run_rogo.sh"
+        fi
     fi
 
     # verify that the run_rogo tool is executable
     #
     if [[ ! -e $RUN_ROGO_TOOL ]]; then
-	echo "$0: Warning: run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: run_rogo does not exist: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $RUN_ROGO_TOOL ]]; then
-	echo "$0: Warning: run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: run_rogo is not a regular file: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $RUN_ROGO_TOOL ]]; then
-	echo "$0: Warning: run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: run_rogo is not an executable file: $RUN_ROGO_TOOL" 1>&2
+        return 1
     fi
 
     # find rogomatic
     #
     ROGOMATIC_TOOL=$(type -P rogomatic)
     if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./rogomatic ]]; then
-	    ROGOMATIC_TOOL="./rogomatic"
-	fi
+        if [[ -x ./rogomatic ]]; then
+            ROGOMATIC_TOOL="./rogomatic"
+        fi
     fi
 
     # verify that the rogomatic tool is executable
     #
     if [[ ! -e $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogomatic does not exist: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogomatic is not a regular file: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $ROGOMATIC_TOOL ]]; then
-	echo "$0: Warning: rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogomatic is not an executable file: $ROGOMATIC_TOOL" 1>&2
+        return 1
     fi
 
     # find player
     #
     PLAYER_TOOL=$(type -P player)
     if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ./player ]]; then
-	    PLAYER_TOOL="./player"
-	fi
+        if [[ -x ./player ]]; then
+            PLAYER_TOOL="./player"
+        fi
     fi
 
     # verify that the player tool is executable
     #
     if [[ ! -e $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player does not exist: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: player does not exist: $PLAYER_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player is not a regular file: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: player is not a regular file: $PLAYER_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $PLAYER_TOOL ]]; then
-	echo "$0: Warning: player is not an executable file: $PLAYER_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: player is not an executable file: $PLAYER_TOOL" 1>&2
+        return 1
     fi
 
     # find rogue
     #
     ROGUE_TOOL=$(type -P rogue)
     if [[ -z $CAP_Z_FLAG ]]; then
-	if [[ -x ../rogue5.4/rogue ]]; then
-	    ROGUE_TOOL="../rogue5.4/rogue"
-	elif [[ -x ./rogue ]]; then
-	    ROGUE_TOOL="./rogue"
-	fi
+        if [[ -x ../rogue5.4/rogue ]]; then
+            ROGUE_TOOL="../rogue5.4/rogue"
+        elif [[ -x ./rogue ]]; then
+            ROGUE_TOOL="./rogue"
+        fi
     fi
 
-    # verify that the rogomatic tool is executable
+    # verify that the rogue tool is executable
     #
     if [[ ! -e $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue does not exist: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogue does not exist: $ROGUE_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -f $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue is not a regular file: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogue is not a regular file: $ROGUE_TOOL" 1>&2
+        return 1
     fi
     if [[ ! -x $ROGUE_TOOL ]]; then
-	echo "$0: Warning: rogue is not an executable file: $ROGUE_TOOL" 1>&2
-	return 1
+        echo "$0: Warning: rogue is not an executable file: $ROGUE_TOOL" 1>&2
+        return 1
     fi
 
     # build the rogomatic command line options
@@ -178,38 +178,38 @@ function find_progs
     unset OPTION
     declare -ag OPTION
     if [[ -n $CAP_H_FLAG || $USLEEP -le 0 ]]; then
-	OPTION+=("-H")	# no half time show
+        OPTION+=("-H")  # no half time show
     fi
     if [[ -n $CAP_U_FLAG ]]; then
-	OPTION+=("-U")		# usec delay (or none)
-	OPTION+=("$USLEEP")
+        OPTION+=("-U")          # usec delay (or none)
+        OPTION+=("$USLEEP")
     fi
-    OPTION+=("-P")		# set player path
+    OPTION+=("-P")              # set player path
     OPTION+=("$PLAYER_TOOL")
-    OPTION+=("-f")		# set rogue path
+    OPTION+=("-f")              # set rogue path
     OPTION+=("$ROGUE_TOOL")
-    OPTION+=("-D")		# set rogomatic directory path
+    OPTION+=("-D")              # set rogomatic directory path
     OPTION+=("$RGMDIR")
     if [[ -n $CAP_G_FLAG ]]; then
-	OPTION+=("-G")		# set good game level
-	OPTION+=("$GOODGAME")
+        OPTION+=("-G")          # set good game level
+        OPTION+=("$GOODGAME")
     fi
     if [[ -n $SECS ]]; then
-	OPTION+=("-a")		# set sleep time between actions
-	OPTION+=("$SECS")
+        OPTION+=("-a")          # set sleep time between actions
+        OPTION+=("$SECS")
     fi
     if [[ -n $SEED ]]; then
-	OPTION+=("-S")		# set seed for pseudo-random number generator
-	OPTION+=("$SEED")
+        OPTION+=("-S")          # set seed for pseudo-random number generator
+        OPTION+=("$SEED")
     fi
     if [[ -n $D_FLAG ]]; then
-	OPTION+=("-d")		# use a UTC date and time sub-directory under rogomatic directory path
+        OPTION+=("-d")          # use a UTC date and time sub-directory under rogomatic directory path
     fi
     if [[ -n $E_FLAG ]]; then
-	OPTION+=("-e")		# turn OFF rogomatic game logging
+        OPTION+=("-e")          # turn OFF rogomatic game logging
     fi
     if [[ -n $QUIET_MODE ]]; then
-	OPTION+=("-q")		# turn on quiet mode
+        OPTION+=("-q")          # turn on quiet mode
     fi
 
     # found everything
@@ -303,7 +303,7 @@ export USAGE="usage: $0
     -N          do not process anything, just parse arguments (def: process something)
 
     -a secs             set the timeout timer to secs seconds (def: no timeout timer)
-    -C coredir          move code dumps under coredir, @ ==> use rgmdir/coredump (def: don't save core dumps)
+    -C coredir          move core dumps under coredir, @ ==> use rgmdir/coredump (def: don't save core dumps)
                             NOTE: To improve the ability to debug core dumps using lldb(1), compile
                                   rogomatic, and player using: make clobber clang
     -d                  use a UTC date and time sub-directory under rogomatic directory path (def: don't)
@@ -339,20 +339,20 @@ $NAME version: $VERSION"
 while getopts :hv:VnNa:C:dD:ef:G:HP:qr:S:U:Z flag; do
   case "$flag" in
     h) echo "$USAGE"
-	exit 2
-	;;
+        exit 2
+        ;;
     v) V_FLAG="$OPTARG"
-	;;
+        ;;
     V) echo "$VERSION"
-	exit 2
-	;;
+        exit 2
+        ;;
     n) NOOP="-n"
-	;;
+        ;;
     N) DO_NOT_PROCESS="-N"
-	;;
+        ;;
 
     a) SECS="$OPTARG"
-	;;
+        ;;
     C) CRASH_BASE_DIR="$OPTARG"
         ;;
     d) D_FLAG="-d"
@@ -364,7 +364,7 @@ while getopts :hv:VnNa:C:dD:ef:G:HP:qr:S:U:Z flag; do
     f) ROGUE_TOOL="$OPTARG"
         ;;
     G) GOODGAME="$OPTARG"
-	CAP_G_FLAG="-G"
+        CAP_G_FLAG="-G"
         ;;
     H) CAP_H_FLAG="-H"
         ;;
@@ -379,26 +379,26 @@ while getopts :hv:VnNa:C:dD:ef:G:HP:qr:S:U:Z flag; do
     S) SEED="$OPTARG"
         ;;
     U) USLEEP="$OPTARG"
-	CAP_U_FLAG="-U"
+        CAP_U_FLAG="-U"
         ;;
     Z) CAP_Z_FLAG="-Z"
-	;;
+        ;;
 
     \?) echo "$0: ERROR: invalid option: -$OPTARG" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     :) echo "$0: ERROR: option -$OPTARG requires an argument" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
     *) echo "$0: ERROR: unexpected value from getopts: $flag" 1>&2
-	echo 1>&2
-	echo "$USAGE" 1>&2
-	exit 3
-	;;
+        echo 1>&2
+        echo "$USAGE" 1>&2
+        exit 3
+        ;;
   esac
 done
 if [[ $V_FLAG -ge 1 ]]; then
@@ -511,23 +511,23 @@ fi
 #
 if [[ -n $DO_NOT_PROCESS ]]; then
     if [[ $V_FLAG -ge 3 ]]; then
-	echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
+        echo "$0: debug[3]: arguments parsed, -N given, exiting 0" 1>&2
     fi
     exit 0
 fi
 
 
-# If -D dir was used on macOS, verify that /cores is mode 1777
+# If -C dir was used on macOS, verify that /cores is mode 1777
 #
 if [[ $OS_TYPE == "Darwin" && -n $CRASH_BASE_DIR ]]; then
     if [[ "$(/usr/bin/stat -f "%A" /cores 2>/dev/null)" == "1777" ]]; then
-	if [[ $V_FLAG -ge 3 ]]; then
-	    echo "$0: debug[3]: macOS /cores correctly set mode 1777" 1>&2
-	fi
+        if [[ $V_FLAG -ge 3 ]]; then
+            echo "$0: debug[3]: macOS /cores correctly set mode 1777" 1>&2
+        fi
     else
-	echo "$0: ERROR: -D $CRASH_BASE_DIR but /cores is not mode 1777" 1>&2
-	ls -ld /cores
-	exit 6
+        echo "$0: ERROR: -C $CRASH_BASE_DIR but /cores is not mode 1777" 1>&2
+        ls -ld /cores
+        exit 6
     fi
 fi
 
@@ -547,17 +547,20 @@ if [[ -n $CRASH_BASE_DIR ]]; then
     #
     mkdir -p "$CRASH_BASE_DIR"
     if [[ ! -d $CRASH_BASE_DIR || ! -w $CRASH_BASE_DIR ]]; then
-	echo "$0: ERROR: failed to crate a writable crash collection directory: $CRASH_BASE_DIR" 1>&2
-	exit 6
+        echo "$0: ERROR: failed to create a writable crash collection directory: $CRASH_BASE_DIR" 1>&2
+        exit 6
     fi
     if [[ $V_FLAG -ge 3 ]]; then
         echo "$0: debug[3]: CRASH_BASE_DIR: $CRASH_BASE_DIR" 1>&2
     fi
 fi
 if [[ -z $QUIET_MODE ]]; then
-    trap 'tput reset; reset; exit' EXIT INT TERM
+    trap 'rc=$?; tput reset; reset; exit "$rc"' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
 else
-    trap 'exit' EXIT INT TERM
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
 fi
 
 
@@ -580,120 +583,126 @@ if [[ -z $NOOP ]]; then
     #
     while :; do
 
-	# find the programs, and set the rogomatic tool command line
-	#
-	find_progs
-	status="$?"
-	if [[ $status -ne 0 ]]; then
+        # find the programs, and set the rogomatic tool command line
+        #
+        find_progs
+        status="$?"
+        if [[ $status -ne 0 ]]; then
 
-	    # something was not found, wait and try again a bit later
-	    #
-	    sleep 2
-	    continue
-	fi
+            # something was not found, wait and try again a bit later
+            #
+            sleep 2
+            continue
+        fi
 
-	# run rogomatic
-	#
-	if [[ $V_FLAG -ge 1 ]]; then
-	    echo "$0: debug[5]: about to execute: $ROGOMATIC_TOOL ${OPTION[*]} -- &" 1>&2
-	fi
-	"$ROGOMATIC_TOOL" "${OPTION[@]}" -- &
-	TARGET_PID="$!"
+        # run rogomatic
+        #
+        if [[ $V_FLAG -ge 1 ]]; then
+            echo "$0: debug[1]: about to execute: $ROGOMATIC_TOOL ${OPTION[*]} -- &" 1>&2
+        fi
+        "$ROGOMATIC_TOOL" "${OPTION[@]}" -- &
+        TARGET_PID="$!"
 
-	# wait for rogomatic running in the background to fail
-	#
-	wait "$TARGET_PID"
-	EXIT_CODE="$?"
+        # wait for rogomatic running in the background to fail
+        #
+        wait "$TARGET_PID"
+        EXIT_CODE="$?"
 
-	if [[ -n $EXIT_CODE && $EXIT_CODE -ne 0 ]]; then
+        if [[ -n $EXIT_CODE && $EXIT_CODE -ne 0 ]]; then
 
-	    # case: exit due to a signal
-	    #
-	    if [[ $EXIT_CODE -gt 128 ]]; then
+            # case: exit due to a signal
+            #
+            if [[ $EXIT_CODE -gt 128 ]]; then
 
-		# determine signal number
-		#
-		SIGNAL=$(( EXIT_CODE - 128 ))
-		SIGNAL_NAME="$(get_signal_name "$SIGNAL")"
+                # determine signal number
+                #
+                SIGNAL=$(( EXIT_CODE - 128 ))
+                SIGNAL_NAME="$(get_signal_name "$SIGNAL")"
 
-		# report signal exit
-		#
-		echo "$0: notice: signal $SIGNAL_NAME ($SIGNAL): $ROGOMATIC_TOOL ${OPTION[*]} --" 1>&2
+                # report signal exit
+                #
+                echo "$0: notice: signal $SIGNAL_NAME ($SIGNAL): $ROGOMATIC_TOOL ${OPTION[*]} --" 1>&2
 
-		# Pause briefly to allow the system kernel time to finish writing the core dump file to disk.
-		#
-		sleep 1.0
+                # if -C was given, collect any core dump file
+                #
+                if [[ -n $CRASH_BASE_DIR ]]; then
 
-		# Search for core dump file associated with the specific target PID.
-		#
-		CORE_FILE="$(find_target_core_file "$TARGET_PID")"
-		if [[ $V_FLAG -ge 3 ]]; then
-		    if [[ -n $CORE_FILE ]]; then
-			echo "$0: debug[3]: find_target_core_file found: $CORE_FILE" 1>&2
-		    else
-			echo "$0: debug[3]: find_target_core_file found nothing" 1>&2
-		    fi
-		fi
-		BASE_CORE_FILE="$(basename "$CORE_FILE")"
+                    # Pause briefly to allow the system kernel time to finish writing the core dump file to disk.
+                    #
+                    sleep 1.0
 
-		# case: core dump file found
-		#
-		if [[ -n "$CORE_FILE" && -f "$CORE_FILE" ]]; then
+                    # Search for core dump file associated with the specific target PID.
+                    #
+                    CORE_FILE="$(find_target_core_file "$TARGET_PID")"
+                    if [[ $V_FLAG -ge 3 ]]; then
+                        if [[ -n $CORE_FILE ]]; then
+                            echo "$0: debug[3]: find_target_core_file found: $CORE_FILE" 1>&2
+                        else
+                            echo "$0: debug[3]: find_target_core_file found nothing" 1>&2
+                        fi
+                    fi
 
-		    # Construct a unique isolation directory name using timestamp, script PID, target PID, and iteration count.
-		    #
-		    TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
-		    ISOLATION_DIR="${CRASH_BASE_DIR}/crash.${TIMESTAMP}.${SCRIPT_PID}.${TARGET_PID}"
-		    mkdir -p "$ISOLATION_DIR"
-		    if [[ ! -d $ISOLATION_DIR || ! -w $ISOLATION_DIR ]]; then
-			echo "$0: ERROR: failed to crate a writable isolation directory: $ISOLATION_DIR" 1>&2
-			exit 6
-		    fi
+                    # case: core dump file found
+                    #
+                    if [[ -n "$CORE_FILE" && -f "$CORE_FILE" ]]; then
 
-		    # move core file into the isolation directory
-		    #
-		    echo "$0: Warning: moving core file: mv -f $CORE_FILE ISOLATION_DIR/$BASE_CORE_FILE" 1>&2
-		    mv -f "$CORE_FILE" "$ISOLATION_DIR/$BASE_CORE_FILE"
-		    status="$?"
-		    if [[ $status -ne 0 ]]; then
-			echo "$0: Warning: cp -v -f $CORE_FILE $ISOLATION_DIR/$BASE_CORE_FILE failed, error: $status" 1>&2
-		    fi
+                        BASE_CORE_FILE="$(basename "$CORE_FILE")"
 
-		    # save copy of rogomatic in isolation directory
-		    #
-		    if [[ $V_FLAG -ge 3 ]]; then
-			echo "$0: debug[3]: save executable copy to: cp -v -f $ROGOMATIC_TOOL $ISOLATION_DIR/rogomatic" 1>&2
-		    fi
-		    cp -f "$ROGOMATIC_TOOL" "$ISOLATION_DIR/rogomatic"
-		    status="$?"
-		    if [[ $status -ne 0 ]]; then
-			echo "$0: Warning: cp -v -f $ROGOMATIC_TOOL $ISOLATION_DIR/rogomatic failed, error: $status" 1>&2
-		    fi
+                        # Construct a unique isolation directory name using timestamp, script PID, and target PID.
+                        #
+                        TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
+                        ISOLATION_DIR="${CRASH_BASE_DIR}/crash.${TIMESTAMP}.${SCRIPT_PID}.${TARGET_PID}"
+                        mkdir -p "$ISOLATION_DIR"
+                        if [[ ! -d $ISOLATION_DIR || ! -w $ISOLATION_DIR ]]; then
+                            echo "$0: ERROR: failed to create a writable isolation directory: $ISOLATION_DIR" 1>&2
+                            exit 6
+                        fi
 
-		    # save copy of player in isolation directory
-		    #
-		    if [[ $V_FLAG -ge 3 ]]; then
-			echo "$0: debug[3]: save executable copy to: cp -v -f $PLAYER_TOOL $ISOLATION_DIR/player" 1>&2
-		    fi
-		    cp -f "$PLAYER_TOOL" "$ISOLATION_DIR/player"
-		    status="$?"
-		    if [[ $status -ne 0 ]]; then
-			echo "$0: Warning: cp -v -f $PLAYER_TOOL $ISOLATION_DIR/player failed, error: $status" 1>&2
-		    fi
-		fi
+                        # move core file into the isolation directory
+                        #
+                        echo "$0: Warning: moving core file: mv -f $CORE_FILE $ISOLATION_DIR/$BASE_CORE_FILE" 1>&2
+                        mv -f "$CORE_FILE" "$ISOLATION_DIR/$BASE_CORE_FILE"
+                        status="$?"
+                        if [[ $status -ne 0 ]]; then
+                            echo "$0: Warning: mv -f $CORE_FILE $ISOLATION_DIR/$BASE_CORE_FILE failed, error: $status" 1>&2
+                        fi
 
-	    # case: non-signal related exit
-	    #
-	    else
-		echo "$0: Warning: $ROGOMATIC_TOOL ${OPTION[*]} -- failed," \
-		     "error code: $EXIT_CODE" 1>&2
-		exit 7
-	    fi
-	fi
+                        # save copy of rogomatic in isolation directory
+                        #
+                        if [[ $V_FLAG -ge 3 ]]; then
+                            echo "$0: debug[3]: save executable copy to: cp -v -f $ROGOMATIC_TOOL $ISOLATION_DIR/rogomatic" 1>&2
+                        fi
+                        cp -f "$ROGOMATIC_TOOL" "$ISOLATION_DIR/rogomatic"
+                        status="$?"
+                        if [[ $status -ne 0 ]]; then
+                            echo "$0: Warning: cp -v -f $ROGOMATIC_TOOL $ISOLATION_DIR/rogomatic failed, error: $status" 1>&2
+                        fi
 
-	# end of loop
-	#
-	break
+                        # save copy of player in isolation directory
+                        #
+                        if [[ $V_FLAG -ge 3 ]]; then
+                            echo "$0: debug[3]: save executable copy to: cp -v -f $PLAYER_TOOL $ISOLATION_DIR/player" 1>&2
+                        fi
+                        cp -f "$PLAYER_TOOL" "$ISOLATION_DIR/player"
+                        status="$?"
+                        if [[ $status -ne 0 ]]; then
+                            echo "$0: Warning: cp -v -f $PLAYER_TOOL $ISOLATION_DIR/player failed, error: $status" 1>&2
+                        fi
+                    fi
+                fi
+
+            # case: non-signal related exit
+            #
+            else
+                echo "$0: Warning: $ROGOMATIC_TOOL ${OPTION[*]} -- failed," \
+                     "error code: $EXIT_CODE" 1>&2
+                exit 7
+            fi
+        fi
+
+        # end of loop
+        #
+        break
     done
 
 elif [[ $V_FLAG -ge 3 ]]; then
