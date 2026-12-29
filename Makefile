@@ -960,7 +960,7 @@ depend: ${SRC}
 		tag="`echo $$i | ${SED} 's/[\.+,:]/_/g'`"; \
 		echo "#if !defined($$tag)" > "skel/$$i"; \
 		echo "#define $$tag" >> "skel/$$i"; \
-		${SED} -n '/^#[  ]*include[      ]*"/p' "$$i" | \
+		${SED} -n '/^#[[:space:]]*include[[:space:]]*"/p' "$$i" | \
 		    LANG=C ${SORT} -u >> "skel/$$i"; \
 		echo '#endif /* '"$$tag"' */' >> "skel/$$i"; \
 	    fi; \
