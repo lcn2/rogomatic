@@ -57,7 +57,7 @@ For macOS with `Terminal.app`:
 
 Linux with X11 and `xterm(1)`:
 
-```bsh
+```bash
 ./mrerun_rogo -W xterm 0-7
 ```
 
