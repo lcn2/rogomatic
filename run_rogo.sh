@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="2.0.0 2026-12-28"
+export VERSION="2.0.1 2026-12-29"
 NAME=$(basename "$0")
 export NAME
 #
@@ -496,13 +496,20 @@ fi
 #       is OK: We do NOT need perfection in the test below, just a chance
 #       for an early exit if it is obvious that player lock file is locked.
 #
-flock -n -E 1 -o "$PLAYER_LOCK" true
-status="$?"
+FLOCK_OPTS=("-n")
+if flock -n -o /dev/null true 2>/dev/null; then
+    FLOCK_OPTS+=("-o")
+fi
+if flock -n -E 1 /dev/null true 2>/dev/null; then
+    FLOCK_OPTS+=("-E" "1")
+fi
+status=0
+flock "${FLOCK_OPTS[@]}" "$PLAYER_LOCK" true || status="$?"
 if [[ $status -eq 1 ]]; then
     echo "$0: ERROR: player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
     exit 1
 elif [[ $status -ne 0 ]]; then
-    echo "$0: ERROR: flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+    echo "$0: ERROR: flock ${FLOCK_OPTS[*]} $PLAYER_LOCK failed, error: $status" 1>&2
     exit 1
 fi
 

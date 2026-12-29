@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="2.0.2 2026-12-28"
+export VERSION="2.0.3 2026-12-29"
 NAME=$(basename "$0")
 export NAME
 #
@@ -960,6 +960,17 @@ if [[ -n $DO_NOT_PROCESS ]]; then
 fi
 
 
+# determine supported flock(1) options
+#
+FLOCK_OPTS=("-n")
+if flock -n -o /dev/null true 2>/dev/null; then
+    FLOCK_OPTS+=("-o")
+fi
+if flock -n -E 1 /dev/null true 2>/dev/null; then
+    FLOCK_OPTS+=("-E" "1")
+fi
+
+
 # prepare iTerm2 Dynamic Profile if -W iterm2 was requested
 #
 if [[ $TERM_TYPE == "iterm2" && -z $NOOP ]]; then
@@ -1054,13 +1065,13 @@ for ID_RANGE in "$@"; do
         #       is OK: We do NOT need perfection in the test below, just a chance
         #       for an early exit if it is obvious that player lock file is locked.
         #
-        flock -n -E 1 -o "$PLAYER_LOCK" true
-        status="$?"
+        status=0
+        flock "${FLOCK_OPTS[@]}" "$PLAYER_LOCK" true || status="$?"
         if [[ $status -eq 1 ]]; then
             echo "$0: notice: ignoring ID: $ID as player appears to be running, file is locked: $PLAYER_LOCK" 1>&2
             continue
         elif [[ $status -ne 0 ]]; then
-            echo "$0: Warning: skipping ID: $ID as flock -n -E 1 -o $PLAYER_LOCK failed, error: $status" 1>&2
+            echo "$0: Warning: skipping ID: $ID as flock ${FLOCK_OPTS[*]} $PLAYER_LOCK failed, error: $status" 1>&2
             EXIT_CODE="6"   # delayed: exit 6
             continue
         fi
