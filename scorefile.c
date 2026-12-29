@@ -120,6 +120,7 @@ dumpscore(char *vers)
     int oldmask;	    /* original umask */
     int lock_fd;	    /* lock file descriptor */
     int code = 0;	    /* command exit code */
+    int ret;		    /* link(2) return code */
     char ch;
 
     /* zeroize arrays */
@@ -198,7 +199,12 @@ dumpscore(char *vers)
 		unlink(delfil);
 		unlink(newfil);
 		unlink(scrfil);
-		link(allfil, scrfil);
+		ret = link(allfil, scrfil);
+		if (ret < 0) {
+		    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u link(%s, %s) failed, exit code: %d: %s\n", __func__,
+			 __FILE__, __LINE__, dnum, allfil, scrfil, strerror(errno));
+		    not_reached();
+		}
 		unlink(allfil);
 	    }
 
