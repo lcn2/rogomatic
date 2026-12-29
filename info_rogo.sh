@@ -157,21 +157,27 @@ fi
 # verify coredump directory
 #
 export COREDUMP_DIR="$RGMDIR/coredump"
-if [[ ! -d $COREDUMP_DIR && -z $NOOP ]]; then
-    mkdir -p "$COREDUMP_DIR"
-fi
-if [[ ! -e $COREDUMP_DIR ]]; then
-    echo "$0: ERROR: non-existent rogomatic core dump directory path: $COREDUMP_DIR" 1>&2
-    exit 6
-fi
-if [[ ! -d $COREDUMP_DIR ]]; then
+if [[ -z $NOOP ]]; then
+    if [[ ! -d $COREDUMP_DIR ]]; then
+        mkdir -p "$COREDUMP_DIR"
+    fi
+    if [[ ! -e $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: non-existent rogomatic core dump directory path: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+    if [[ ! -d $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: rogomatic core dump is not a directory: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+    if [[ ! -w $COREDUMP_DIR ]]; then
+        echo "$0: ERROR: not a writable rogomatic core directory: $COREDUMP_DIR" 1>&2
+        exit 6
+    fi
+elif [[ -e $COREDUMP_DIR && ! -d $COREDUMP_DIR ]]; then
     echo "$0: ERROR: rogomatic core dump is not a directory: $COREDUMP_DIR" 1>&2
     exit 6
 fi
-if [[ ! -w $COREDUMP_DIR ]]; then
-    echo "$0: ERROR: not a writable rogomatic core directory: $COREDUMP_DIR" 1>&2
-    exit 6
-fi
+
 
 # verify that the rogue tool is executable
 #
@@ -234,6 +240,7 @@ fi
 #
 "$ROGUE_TOOL" -s "$RGMDIR/rogue.scr" </dev/null 2>/dev/null | grep -v 'Score Name'
 
+
 # gather stats
 #
 if [[ -f $RGMDIR/total.lvllog ]]; then
@@ -255,8 +262,12 @@ else
     HUNG_COUNT=0
     LOOP_COUNT=0
 fi
-CODEDUMP_COUNT=$(find "$RGMDIR/coredump" -mindepth 1 -maxdepth 1 -name 'crash.*' 2>/dev/null | wc -l | tr -d ' ')
-if [[ -z $CODEDUMP_COUNT ]]; then
+if [[ -d $COREDUMP_DIR ]]; then
+    CODEDUMP_COUNT=$(find "$COREDUMP_DIR" -mindepth 1 -maxdepth 1 -name 'crash.*' 2>/dev/null | wc -l | tr -d ' ')
+    if [[ -z $CODEDUMP_COUNT ]]; then
+        CODEDUMP_COUNT=0
+    fi
+else
     CODEDUMP_COUNT=0
 fi
 if [[ -f $RGMDIR/total.lvllog ]]; then
@@ -268,7 +279,8 @@ fi
 
 # count types of games
 #
-echo "game count: amulet good hung loops core total: $AMULET_COUNT $GOODGAME_COUNT $HUNG_COUNT $LOOP_COUNT $CODEDUMP_COUNT $TOTAL_COUNT"
+echo "game count: amulet good hung loops core total: " \
+     "$AMULET_COUNT $GOODGAME_COUNT $HUNG_COUNT $LOOP_COUNT $CODEDUMP_COUNT $TOTAL_COUNT"
 
 
 # All Done!!! -- Jessica Noll, Age 2
