@@ -1052,7 +1052,7 @@ getrogue(char *waitstr, int onat)
 void
 terpbot(void)
 {
-    char sstr[MU_BUF + PAD];     /* scanned string, +1 for paranoia */
+    char sstr[MU_BUF + PAD];	 /* scanned string, +1 for paranoia */
     char modeline[SM_BUF + PAD]; /* mode line, +1 for paranoia */
     int oldlev = Level, oldgold = Gold, oldhp = Hp, Str18 = 0;
     extern int geneid;
@@ -2057,9 +2057,9 @@ clearscreen(void)
 char *
 statusline(void)
 {
-    static char staticarea[BIGBUF + PAD];	 /* +1 for paranoia */
+    static char staticarea[BIGBUF + PAD];  /* +1 for paranoia */
     static char staticarea2[BIGBUF + PAD]; /* +1 for paranoia */
-    char *ret;				 /* static buffer to return as a NUL terminated string */
+    char *ret;				   /* static buffer to return as a NUL terminated string */
 
     memset(staticarea, 0, sizeof(staticarea)); /* paranoia */
     strlcpy(staticarea, "Status: ", sizeof(staticarea));

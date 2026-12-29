@@ -45,9 +45,9 @@ static FILE *total_level_log_stream = NULL; /* open stream to append to the rogo
 static void
 err_doit(int errnoflag, int error, const char *fmt, va_list ap)
 {
-    FILE *stream = stderr;    /* stream to write and flush */
+    FILE *stream = stderr;	/* stream to write and flush */
     char buf[2 * BIGBUF + PAD]; /* +1 for paranoia */
-    char *p;		      /* bug char to write write as "^" + un-controlled character */
+    char *p;			/* bug char to write write as "^" + un-controlled character */
 
     /* zeroize arrays */
     memset(buf, 0, sizeof(buf)); /* paranoia */

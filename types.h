@@ -108,17 +108,17 @@ typedef enum { false = 0, true = 1 } bool;
  *
  * By default, paranoia padding is just 1.
  */
-#if !defined(PAD)
-#  if defined(NDEBUG)
-#    define PAD		(0)
-#  else
-#    if defined(KILOPAD)
-#      define PAD		(1024)
+#  if !defined(PAD)
+#    if defined(NDEBUG)
+#      define PAD (0)
 #    else
-#      define PAD		(1)
+#      if defined(KILOPAD)
+#	define PAD (1024)
+#      else
+#	define PAD (1)
+#      endif
 #    endif
 #  endif
-#endif
 
 /* Critical buffer sizes */
 

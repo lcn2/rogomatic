@@ -124,7 +124,7 @@ int
 dwait(int msgtype, const char *from, char *f, ...)
 {
     char msg[MU_BUF + PAD]; /* message buffer, +1 for paranoia */
-    int from_len;	  /* length of function name by colon (:) space */
+    int from_len;	    /* length of function name by colon (:) space */
     int r, c;
     va_list ap;
 
@@ -317,7 +317,7 @@ void
 timehistory(FILE *f, char sep)
 {
     int i, j;
-    char s[BUFSIZ + PAD];	 /* time history message, +1 for paranoia */
+    char s[BUFSIZ + PAD];  /* time history message, +1 for paranoia */
     char s2[MU_BUF + PAD]; /* level message, +1 for paranoia */
 
     /* zeroize arrays */

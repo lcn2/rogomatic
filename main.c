@@ -128,129 +128,129 @@ FILE *snapshot = NULL;	 /* File for snapshot command */
 FILE *trogue = NULL;	 /* Pipe to Rogue process */
 
 /* Characters */
-char afterid = '\0';		    /* Letter of obj after identify */
-char genepool[TY_BUF + PAD];	    /* Gene pool, +1 for paranoia */
-char *genocide;			    /* List of monsters to be genocided */
-char genocided[MU_BUF + PAD];	    /* List of monsters genocided, +1 for paranoia */
-char lastcmd[MU_BUF + PAD];	    /* Copy of last command sent to Rogue, +1 for paranoia */
-char lastname[NAMSIZ + PAD];	    /* Name of last potion/scroll/wand, +1 for paranoia */
-char nextid = '\0';		    /* Next object to identify */
-char screen[R][C + PAD];		    /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
-char sumline[BIGBUF + PAD];	    /* Termination message for Rogomatic, +1 for paranoia */
-char sumline2[BIGBUF + PAD];	    /* alternate sumline buffer, +1 for paranoia */
-char ourkiller[MU_BUF + PAD];	    /* What was listed on the tombstone - How we died, +1 for paranoia */
-char pending_call_letter = ' ';	    /* If non-blank we have a call it to do - Pack object we know a name for */
+char afterid = '\0';		      /* Letter of obj after identify */
+char genepool[TY_BUF + PAD];	      /* Gene pool, +1 for paranoia */
+char *genocide;			      /* List of monsters to be genocided */
+char genocided[MU_BUF + PAD];	      /* List of monsters genocided, +1 for paranoia */
+char lastcmd[MU_BUF + PAD];	      /* Copy of last command sent to Rogue, +1 for paranoia */
+char lastname[NAMSIZ + PAD];	      /* Name of last potion/scroll/wand, +1 for paranoia */
+char nextid = '\0';		      /* Next object to identify */
+char screen[R][C + PAD];	      /* Map of current rogue screen - characters drawn by rogue, +1 for paranoia */
+char sumline[BIGBUF + PAD];	      /* Termination message for Rogomatic, +1 for paranoia */
+char sumline2[BIGBUF + PAD];	      /* alternate sumline buffer, +1 for paranoia */
+char ourkiller[MU_BUF + PAD];	      /* What was listed on the tombstone - How we died, +1 for paranoia */
+char pending_call_letter = ' ';	      /* If non-blank we have a call it to do - Pack object we know a name for */
 char pending_call_name[NAMSIZ + PAD]; /* Pack object name for letter, +1 for paranoia */
-char versionstr[MU_BUF + PAD];	    /* Version of Rogue being used, +1 for paranoia */
-char roguename[MU_BUF + PAD];	    /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
-char playername[MU_BUF + PAD];	    /* Name we are playing under, +1 for paranoia */
-char *termination = "perditus";	    /* Latin verb for how we died */
+char versionstr[MU_BUF + PAD];	      /* Version of Rogue being used, +1 for paranoia */
+char roguename[MU_BUF + PAD];	      /* "Rog-O-Matic XIV for" + Name we are playing under, +1 for paranoia */
+char playername[MU_BUF + PAD];	      /* Name we are playing under, +1 for paranoia */
+char *termination = "perditus";	      /* Latin verb for how we died */
 
 /* Integers and Booleans */
-bool aggravated = false;       /* True if we have aggravated this level */
-int agoalc = NONE;	       /* Goal square to arch from (row) */
-int agoalr = NONE;	       /* Goal square to arch from (col) */
-int ammo = 0;		       /* Number of missiles in pack */
-bool arrowshot = false;	       /* True if an arrow shot us last turn */
-int atrow = 0;		       /* Current position of the rogue (@) (row) */
-int atcol = 0;		       /* Current position of the rogue (@) (col) */
-int atrow0 = 0;		       /* Position at start of turn (row) */
-int atcol0 = 0;		       /* Position at start of turn (col) */
-int attempt = 0;	       /* Number times we searched whole level */
-bool badarrow = false;	       /* True if cursed/lousy arrow in hand */
-int beingheld = 0;	       /* Turns a fungus has held of us */
-int beingstalked = 0;	       /* Invisible stalker strategies */
-bool blinded = false;	       /* True if blinded */
-int blindir = 0;	       /* Last direction we moved when blind */
-int cancelled = 0;	       /* Turns till use cancellation again */
-bool creative = false;	       /* True ==> creative mode, use bugs, etc. */
-bool checkrange = false;       /* True ==> check range */
-bool chicken = false;	       /* True ==> check run away code */
-bool compression = true;       /* True ==> move more than one square/turn */
-bool confused = false;	       /* True if we are confused */
-bool cosmic = false;	       /* True if we are hallucinating */
-int currentarmor = NONE;       /* Index of our armor */
-int currentweapon = NONE;      /* Index of our weapon */
-bool cursedarmor = false;      /* True if our armor is cursed */
-bool cursedweapon = false;     /* True if we are wielding cursed weapon */
-int darkdir = NONE;	       /* Direction of arrow in dark room */
-int darkturns = 0;	       /* Number of arrows left to fire in dark room */
-int debugging = D_NORMAL;      /* Debugging options in effect */
-int didreadmap = 0;	       /* Last level we read a map on */
-int doorlist[40];	       /* Holds row or column of new doors found on this level */
-bool doublehasted = false;     /* True if double hasted (Rogue 3.6) */
-int droppedscare = 0;	       /* Number of scare mon. on this level */
-bool diddrop = false;	       /* True if we dropped anything on this spot */
-bool emacs = false;	       /* True ==> format output for Emacs */
-bool exploredlevel = false;    /* True if we completely explored this level */
-bool floating = false;	       /* True if we are levitating */
-int foughtmonster = 0;	       /* rounds we fought a monster */
-bool foundarrowtrap = false;   /* Found arrow trap this level */
-bool foundtrapdoor = false;    /* Found trap door this level */
-int goalr = NONE;	       /* Current goal square (row) */
-int goalc = NONE;	       /* Current goal square (col) */
-int goodarrow = 0;	       /* Number of times we killed in one blow */
-bool goodweapon = false;       /* True if weapon in hand worth >= 100 */
-int gplusdam = 1;	       /* Our plus damage bonus from strength */
-int gplushit = 0;	       /* Our plus to hit bonus from strength */
-bool hasted = false;	       /* True if hasted */
-int head = 0;		       /* starting index of circular queue */
-int tail = 0;		       /* ending index of circular queue */
-int hitstokill = 0;	       /* Number of hits to kill last monster */
-bool interrupted = false;      /* True if at commandtop from onintr() */
-bool knowident = false;	       /* True if found an identify scroll */
-int larder = 1;		       /* Number of foods left */
-int lastate = 0;	       /* Time we last ate */
-int lastdamage = 0;	       /* Amount of last hit by a monster */
-int lastdrop = NONE;	       /* Last object we tried to drop */
-int lastfoodlevel = 1;	       /* Last level we found food */
-int lastmonster = NONE;	       /* Last monster we tried to hit */
-int lastobj = NONE;	       /* What did we last try to use */
-int lastwand = NONE;	       /* Index of last wand */
-int leftring = NONE;	       /* Index of our left ring */
-bool logdigested = false;      /* True if log file has been read by replay */
-bool logging = true;	       /* True if record rogomatic commands and rogue messages in the rogomatic game log file */
-bool lyinginwait = false;      /* True if we waited for a monster */
-int maxobj = 22;	       /* How much can we carry */
-bool missedstairs = false;     /* True if we searched everywhere */
-int morecount = 0;	       /* Number of messages since last command */
-bool msgonscreen = false;      /* True if there is a rogomatic msg on the screen */
-bool newarmor = true;	       /* True if our armor status has changed */
-int *newdoors = NULL;	       /* pointer to a row or column of a new door found on this level */
-bool newring = true;	       /* True if our ring status has changed */
-bool newweapon = true;	       /* True if our armor status has changed */
-bool nohalf = false;	       /* True if no halftime show */
-bool noterm = false;	       /* True if no human watching */
-int objcount = 0;	       /* Number of objects */
-int ourscore = 0;	       /* Our score when we died/quit */
-bool playing = true;	       /* True if still playing game */
-bool poorarrow = false;	       /* True if arrow has missed */
-bool protected = false;	       /* True if we protected our armor */
-int putonseeinv = 0;	       /* Turn when last put on see inv ring */
-bool redhands = false;	       /* True if we have red hands */
-bool replaying = false;	       /* True if replaying old game */
-bool revvideo = false;	       /* True if in rev. video mode */
-int rightring = NONE;	       /* Index of our right ring */
-int rogpid = -1;	       /* Pid of rogue process */
-int room[RGRID + PAD];	       /* Flags for each room, +! for paranoia */
-int row = 0;		       /* Current cursor position (row) */
-int col = 0;		       /* Current cursor position (col) */
-int scrmap[R][C + PAD];	       /* Flags bits for level map, +1 for paranoia */
-int slowed = 0;		       /* turns since we slowed a monster */
-int stairrow = 0;	       /* Position of stairs on this level (row) */
-int staircol = 0;	       /* Position of stairs on this level (col) */
-int teleported = 0;	       /* Number of times teleported this level */
-bool terse = false;	       /* True if in terse mode */
-bool transparent = false;      /* True if in user command mode */
-int trapr = NONE;	       /* Location of arrow trap, this level (row) */
-int trapc = NONE;	       /* Location of arrow trap, this level (col) */
-int urocnt = 0;		       /* Un-identified Rogue Object count */
-bool usesynch = false;	       /* True when the inventory is correct - finished using something */
-bool usingarrow = false;       /* True if wielding an arrow from a trap */
-int version = 0;	       /* rogue version is an integer as set by getrougeversion() */
-int wplusdam = 2;	       /* Our plus damage from weapon bonus */
-int wplushit = 1;	       /* Our plus hit from weapon bonus */
-int zone = NONE;	       /* Current screen zone, 0..8 */
+bool aggravated = false;	 /* True if we have aggravated this level */
+int agoalc = NONE;		 /* Goal square to arch from (row) */
+int agoalr = NONE;		 /* Goal square to arch from (col) */
+int ammo = 0;			 /* Number of missiles in pack */
+bool arrowshot = false;		 /* True if an arrow shot us last turn */
+int atrow = 0;			 /* Current position of the rogue (@) (row) */
+int atcol = 0;			 /* Current position of the rogue (@) (col) */
+int atrow0 = 0;			 /* Position at start of turn (row) */
+int atcol0 = 0;			 /* Position at start of turn (col) */
+int attempt = 0;		 /* Number times we searched whole level */
+bool badarrow = false;		 /* True if cursed/lousy arrow in hand */
+int beingheld = 0;		 /* Turns a fungus has held of us */
+int beingstalked = 0;		 /* Invisible stalker strategies */
+bool blinded = false;		 /* True if blinded */
+int blindir = 0;		 /* Last direction we moved when blind */
+int cancelled = 0;		 /* Turns till use cancellation again */
+bool creative = false;		 /* True ==> creative mode, use bugs, etc. */
+bool checkrange = false;	 /* True ==> check range */
+bool chicken = false;		 /* True ==> check run away code */
+bool compression = true;	 /* True ==> move more than one square/turn */
+bool confused = false;		 /* True if we are confused */
+bool cosmic = false;		 /* True if we are hallucinating */
+int currentarmor = NONE;	 /* Index of our armor */
+int currentweapon = NONE;	 /* Index of our weapon */
+bool cursedarmor = false;	 /* True if our armor is cursed */
+bool cursedweapon = false;	 /* True if we are wielding cursed weapon */
+int darkdir = NONE;		 /* Direction of arrow in dark room */
+int darkturns = 0;		 /* Number of arrows left to fire in dark room */
+int debugging = D_NORMAL;	 /* Debugging options in effect */
+int didreadmap = 0;		 /* Last level we read a map on */
+int doorlist[40];		 /* Holds row or column of new doors found on this level */
+bool doublehasted = false;	 /* True if double hasted (Rogue 3.6) */
+int droppedscare = 0;		 /* Number of scare mon. on this level */
+bool diddrop = false;		 /* True if we dropped anything on this spot */
+bool emacs = false;		 /* True ==> format output for Emacs */
+bool exploredlevel = false;	 /* True if we completely explored this level */
+bool floating = false;		 /* True if we are levitating */
+int foughtmonster = 0;		 /* rounds we fought a monster */
+bool foundarrowtrap = false;	 /* Found arrow trap this level */
+bool foundtrapdoor = false;	 /* Found trap door this level */
+int goalr = NONE;		 /* Current goal square (row) */
+int goalc = NONE;		 /* Current goal square (col) */
+int goodarrow = 0;		 /* Number of times we killed in one blow */
+bool goodweapon = false;	 /* True if weapon in hand worth >= 100 */
+int gplusdam = 1;		 /* Our plus damage bonus from strength */
+int gplushit = 0;		 /* Our plus to hit bonus from strength */
+bool hasted = false;		 /* True if hasted */
+int head = 0;			 /* starting index of circular queue */
+int tail = 0;			 /* ending index of circular queue */
+int hitstokill = 0;		 /* Number of hits to kill last monster */
+bool interrupted = false;	 /* True if at commandtop from onintr() */
+bool knowident = false;		 /* True if found an identify scroll */
+int larder = 1;			 /* Number of foods left */
+int lastate = 0;		 /* Time we last ate */
+int lastdamage = 0;		 /* Amount of last hit by a monster */
+int lastdrop = NONE;		 /* Last object we tried to drop */
+int lastfoodlevel = 1;		 /* Last level we found food */
+int lastmonster = NONE;		 /* Last monster we tried to hit */
+int lastobj = NONE;		 /* What did we last try to use */
+int lastwand = NONE;		 /* Index of last wand */
+int leftring = NONE;		 /* Index of our left ring */
+bool logdigested = false;	 /* True if log file has been read by replay */
+bool logging = true;		 /* True if record rogomatic commands and rogue messages in the rogomatic game log file */
+bool lyinginwait = false;	 /* True if we waited for a monster */
+int maxobj = 22;		 /* How much can we carry */
+bool missedstairs = false;	 /* True if we searched everywhere */
+int morecount = 0;		 /* Number of messages since last command */
+bool msgonscreen = false;	 /* True if there is a rogomatic msg on the screen */
+bool newarmor = true;		 /* True if our armor status has changed */
+int *newdoors = NULL;		 /* pointer to a row or column of a new door found on this level */
+bool newring = true;		 /* True if our ring status has changed */
+bool newweapon = true;		 /* True if our armor status has changed */
+bool nohalf = false;		 /* True if no halftime show */
+bool noterm = false;		 /* True if no human watching */
+int objcount = 0;		 /* Number of objects */
+int ourscore = 0;		 /* Our score when we died/quit */
+bool playing = true;		 /* True if still playing game */
+bool poorarrow = false;		 /* True if arrow has missed */
+bool protected = false;		 /* True if we protected our armor */
+int putonseeinv = 0;		 /* Turn when last put on see inv ring */
+bool redhands = false;		 /* True if we have red hands */
+bool replaying = false;		 /* True if replaying old game */
+bool revvideo = false;		 /* True if in rev. video mode */
+int rightring = NONE;		 /* Index of our right ring */
+int rogpid = -1;		 /* Pid of rogue process */
+int room[RGRID + PAD];		 /* Flags for each room, +! for paranoia */
+int row = 0;			 /* Current cursor position (row) */
+int col = 0;			 /* Current cursor position (col) */
+int scrmap[R][C + PAD];		 /* Flags bits for level map, +1 for paranoia */
+int slowed = 0;			 /* turns since we slowed a monster */
+int stairrow = 0;		 /* Position of stairs on this level (row) */
+int staircol = 0;		 /* Position of stairs on this level (col) */
+int teleported = 0;		 /* Number of times teleported this level */
+bool terse = false;		 /* True if in terse mode */
+bool transparent = false;	 /* True if in user command mode */
+int trapr = NONE;		 /* Location of arrow trap, this level (row) */
+int trapc = NONE;		 /* Location of arrow trap, this level (col) */
+int urocnt = 0;			 /* Un-identified Rogue Object count */
+bool usesynch = false;		 /* True when the inventory is correct - finished using something */
+bool usingarrow = false;	 /* True if wielding an arrow from a trap */
+int version = 0;		 /* rogue version is an integer as set by getrougeversion() */
+int wplusdam = 2;		 /* Our plus damage from weapon bonus */
+int wplushit = 1;		 /* Our plus hit from weapon bonus */
+int zone = NONE;		 /* Current screen zone, 0..8 */
 int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
 /* Functions */
@@ -258,19 +258,19 @@ void (*istat)(int);
 
 /* Stuff list, list of objects on this level */
 stuffrec slist[MAXSTUFF + PAD]; /* +1 for paranoia */
-int slistlen = 0;	      /* count of objects in slist[] */
+int slistlen = 0;		/* count of objects in slist[] */
 
 /* Monster list, list of monsters on this level */
 monrec mlist[MAXMONST + PAD]; /* +1 for paranoia */
-int mlistlen = 0;	    /* count of monsters in mlist[] */
+int mlistlen = 0;	      /* count of monsters in mlist[] */
 
 char targetmonster = '@'; /* Monster we are arching at */
 
 /* Monster attribute and Long term memory arrays */
-attrec monatt[Z + PAD];	    /* Monster attributes, +1 for paranoia */
-lrnrec ltm;		    /* Long term memory -- general */
+attrec monatt[Z + PAD];	      /* Monster attributes, +1 for paranoia */
+lrnrec ltm;		      /* Long term memory -- general */
 ltmrec monhist[MAXMON + PAD]; /* Long term memory -- creatures, +1 for paranoia */
-int nextmon = 0;	    /* Length of LTM */
+int nextmon = 0;	      /* Length of LTM */
 int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
@@ -346,7 +346,7 @@ stuff translate[128] = {/* \00x */ none,   none,   none, none,	none,	none,  none
 
 /* Inventory, contents of our pack */
 char space[MAXINV][NAMSIZ + PAD]; /* inventory string space, +1 for paranoia */
-invrec inven[MAXINV + PAD];	/* +1 for paranoia */
+invrec inven[MAXINV + PAD];	  /* +1 for paranoia */
 int invcount = 0;
 
 /* Time history */
@@ -382,16 +382,16 @@ extern sigjmp_buf jmp_point;   /* non-local jump point for SIGARLM signals if jm
 int
 main(int argc, char *argv[])
 {
-    char msg[SM_BUF + PAD];	  /* message buffer, +1 for paranoia */
-    bool singlestep = false;	  /* True ==> go one turn */
-    bool startecho = true;	  /* True ==> start writing to the rogomatic game log on startup */
-    bool startingup = true;	  /* True ==> startup started but not complete */
-    char logfilename[100];	  /* Name of log file */
-    pid_t pid = -1;		  /* process id */
+    char msg[SM_BUF + PAD];	    /* message buffer, +1 for paranoia */
+    bool singlestep = false;	    /* True ==> go one turn */
+    bool startecho = true;	    /* True ==> start writing to the rogomatic game log on startup */
+    bool startingup = true;	    /* True ==> startup started but not complete */
+    char logfilename[100];	    /* Name of log file */
+    pid_t pid = -1;		    /* process id */
     char pidfilename[TY_BUF + PAD]; /* +1 for paranoia */
-    FILE *pidfp = NULL;		  /* open pidfilename stream */
-    int player_lock_fd = -1;	  /* player lock file descriptor */
-    char *ROGOTIMER = NULL;	  /* ROGOTIMER environment variable or NULL */
+    FILE *pidfp = NULL;		    /* open pidfilename stream */
+    int player_lock_fd = -1;	    /* player lock file descriptor */
+    char *ROGOTIMER = NULL;	    /* ROGOTIMER environment variable or NULL */
     char ch;
     char *s;
     int i;
@@ -1191,11 +1191,11 @@ main(int argc, char *argv[])
      */
 
     if (logging && ((MaxLevel >= goodgame) || (have(amulet) != NONE))) {
-	struct timeval tp;	  /* now in UTC */
-	struct tm *now;		  /* UTC now broken out into segments */
-	char timebuf[MU_BUF + 1]; /* goodgame + . + YYYYMMDD.HHMMSS */
-	char suffix[MU_BUF + PAD];  /* end of the renamed log filename, +1 for paranoia */
-	char *lognam = NULL;	  /* name of log that will be saved under rgmdir */
+	struct timeval tp;	   /* now in UTC */
+	struct tm *now;		   /* UTC now broken out into segments */
+	char timebuf[MU_BUF + 1];  /* goodgame + . + YYYYMMDD.HHMMSS */
+	char suffix[MU_BUF + PAD]; /* end of the renamed log filename, +1 for paranoia */
+	char *lognam = NULL;	   /* name of log that will be saved under rgmdir */
 
 	/* zeroize arrays */
 	memset(timebuf, 0, sizeof(timebuf)); /* paranoia */

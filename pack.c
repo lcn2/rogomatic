@@ -346,8 +346,8 @@ int
 inventory(char *msgstart, char *msgend)
 {
     char *p, *q, *mess = msgstart, *mend = msgend;
-    char objname[NAMSIZ + PAD];  /* +1 for paranoia */
-    char dbname[NAMSIZ + PAD];   /* +1 for paranoia */
+    char objname[NAMSIZ + PAD];	 /* +1 for paranoia */
+    char dbname[NAMSIZ + PAD];	 /* +1 for paranoia */
     char codename[NAMSIZ + PAD]; /* +1 for paranoia */
     int n, ipos, xknow = 0, newitem = 0, inuse = 0, printed = 0;
     int plushit = UNKNOWN, plusdam = UNKNOWN, charges = UNKNOWN;
