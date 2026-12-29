@@ -358,7 +358,7 @@ form_path(const char *dir, const char *file)
     /* firewall */
     /* dir can be NULL */
     if (file == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u file is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u file is NULL\n", ERROR_ARGS);
 	not_reached();
     }
 
@@ -376,8 +376,8 @@ form_path(const char *dir, const char *file)
 	len = strlen(dir) + 1 + strlen(file);
 	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc full path for %s/%s\n", __func__, __FILE__,
-		 __LINE__, dnum, dir, file);
+	    quit(1, ERROR_FMT "%u failed to calloc full path for %s/%s\n",
+		ERROR_ARGS, dir, file);
 	    not_reached();
 	}
 	snprintf(path, len + 1, "%s/%s", dir, file); /* +1 for NUL */
@@ -389,7 +389,7 @@ form_path(const char *dir, const char *file)
 	len = strlen(file);
 	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc path for %s\n", __func__, __FILE__, __LINE__, dnum,
+	    quit(1, ERROR_FMT "%u failed to calloc path for %s\n", ERROR_ARGS,
 		 file);
 	    not_reached();
 	}
@@ -419,11 +419,11 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
     /* firewall */
     /* dir can be NULL */
     if (prefix == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u prefix is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u prefix is NULL\n", ERROR_ARGS);
 	not_reached();
     }
     if (file == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u file is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u file is NULL\n", ERROR_ARGS);
 	not_reached();
     }
 
@@ -434,8 +434,8 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 	len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
 	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc full path for %s/%s\n", __func__, __FILE__,
-		 __LINE__, dnum, dir, file);
+	    quit(1, ERROR_FMT "%u failed to calloc full path for %s/%s\n",
+		ERROR_ARGS, dir, file);
 	    not_reached();
 	}
 	snprintf(path, len + 1, "%s/%s%s", dir, prefix, file); /* +1 for NUL */
@@ -447,7 +447,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 	len = strlen(prefix) + strlen(file);
 	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
 	if (path == NULL) {
-	    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to calloc path for %s\n", __func__, __FILE__, __LINE__, dnum,
+	    quit(1, ERROR_FMT "%u failed to calloc path for %s\n", ERROR_ARGS,
 		 file);
 	    not_reached();
 	}
@@ -478,7 +478,7 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u caller is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u caller is NULL\n", ERROR_ARGS);
 	not_reached();
     }
     /* is it OK for dir == NULL */
@@ -498,7 +498,7 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
     lock_fd = open(path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); /* mode 0644 */
     if (lock_fd < 0) {
 	/* failed to open and/or create the lock file */
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to open lock file: %s: %s\n", caller, __FILE__, __LINE__, dnum,
+	quit(1, ERROR_FMT "%u failed to open lock file: %s: %s\n", caller, __FILE__, __LINE__, dnum,
 	     path, strerror(errno));
 	not_reached();
     }
@@ -509,7 +509,7 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
     ret = flock(lock_fd, LOCK_EX);
     if (ret < 0) {
 	/* failed to lock */
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to lock: %s: %s\n", caller, __FILE__, __LINE__, dnum, path,
+	quit(1, ERROR_FMT "%u failed to lock: %s: %s\n", caller, __FILE__, __LINE__, dnum, path,
 	     strerror(errno));
 	not_reached();
     }
@@ -548,7 +548,7 @@ test_lock_file(const char *caller, const char *dir, const char *lokfil)
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u caller is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u caller is NULL\n", ERROR_ARGS);
 	not_reached();
     }
     /* is it OK for dir == NULL */
@@ -615,7 +615,7 @@ unlock_file(const char *caller, int lock_fd)
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u caller is NULL\n", __func__, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u caller is NULL\n", ERROR_ARGS);
 	not_reached();
     }
 
@@ -633,7 +633,7 @@ unlock_file(const char *caller, int lock_fd)
     ret = flock(lock_fd, LOCK_UN);
     if (ret < 0) {
 	/* failed to lock */
-	quit(1, "ERROR: %s: file: %s line: %d dungeon: %u failed to unlock\n", caller, __FILE__, __LINE__, dnum);
+	quit(1, ERROR_FMT "%u failed to unlock\n", caller, __FILE__, __LINE__, dnum);
 	not_reached();
     }
 
