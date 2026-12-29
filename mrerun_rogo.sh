@@ -311,7 +311,7 @@ function setup_iterm2_profile
     if [[ ! -d $dynamic_dir ]]; then
         mkdir -p "$dynamic_dir" || return 1
     fi
-    if [[ ! -s $profile_json ]]; then
+    if [[ ! -s $profile_json ]] || ! grep -q '"Name"[[:space:]]*:[[:space:]]*"Rogomatic-7pt"' "$profile_json" 2>/dev/null; then
         if ! cat <<'EOF' > "$profile_json"; then
 {
   "Profiles": [
@@ -349,6 +349,7 @@ function launch_term_id
     local id="$1"
     local cmd_str=""
     local arg
+    local child_pid
 
     build_forward_opts
     printf -v cmd_str 'cd %q && %q' "$WORK_DIR" "$SELF_CMD"
@@ -363,7 +364,10 @@ function launch_term_id
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching xterm for ID $id: $XTERM_TOOL -geometry 81x25 -fa Monaco -fs 7 -e bash -c \"$cmd_str\"" 1>&2
                 fi
-                if ! "$XTERM_TOOL" -geometry 81x25 -fa "Monaco" -fs 7 -e bash -c "$cmd_str" & then
+                "$XTERM_TOOL" -geometry 81x25 -fa "Monaco" -fs 7 -e bash -c "$cmd_str" &
+                child_pid="$!"
+                sleep 0.2
+                if ! kill -0 "$child_pid" 2>/dev/null; then
                     echo "$0: Warning: failed to launch xterm for ID: $id" 1>&2
                     return 8
                 fi
@@ -430,7 +434,10 @@ EOF
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching in background for ID $id: $SELF_CMD ${FORWARD_OPTS[*]} $id &" 1>&2
                 fi
-                if ! "$SELF_CMD" "${FORWARD_OPTS[@]}" "$id" & then
+                "$SELF_CMD" "${FORWARD_OPTS[@]}" "$id" &
+                child_pid="$!"
+                sleep 0.2
+                if ! kill -0 "$child_pid" 2>/dev/null; then
                     echo "$0: Warning: failed to launch background job for ID: $id" 1>&2
                     return 8
                 fi
