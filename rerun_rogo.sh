@@ -341,8 +341,9 @@ while getopts :hv:VnNi:R:s:a:C:dD:ef:G:HP:qr:S:U:Z flag; do
     d) D_FLAG="-d"
         ;;
     D) RGMDIR="$OPTARG"
-       PLAYER_LOCK="$RGMDIR/player.lck"
-       STOP_FILE="$RGMDIR/.stopfile"
+       if [[ -z $S_FLAG ]]; then
+           STOP_FILE="$RGMDIR/.stopfile"
+       fi
         ;;
     e) E_FLAG="-e"
         ;;
