@@ -357,6 +357,7 @@ function launch_term_id
     local cmd_str=""
     local arg
     local child_pid
+    local child_status
 
     build_forward_opts
     printf -v cmd_str 'cd %q && %q' "$WORK_DIR" "$SELF_CMD"
@@ -375,8 +376,12 @@ function launch_term_id
                 child_pid="$!"
                 sleep 0.2
                 if ! kill -0 "$child_pid" 2>/dev/null; then
-                    echo "$0: Warning: failed to launch xterm for ID: $id" 1>&2
-                    return 8
+                    child_status=0
+                    wait "$child_pid" 2>/dev/null || child_status="$?"
+                    if [[ $child_status -ne 0 ]]; then
+                        echo "$0: Warning: failed to launch xterm for ID: $id (error: $child_status)" 1>&2
+                        return 8
+                    fi
                 fi
             elif [[ $V_FLAG -ge 3 ]]; then
                 echo "$0: debug[3]: because of -n, did not launch xterm for ID: $id" 1>&2
@@ -445,8 +450,12 @@ EOF
                 child_pid="$!"
                 sleep 0.2
                 if ! kill -0 "$child_pid" 2>/dev/null; then
-                    echo "$0: Warning: failed to launch background job for ID: $id" 1>&2
-                    return 8
+                    child_status=0
+                    wait "$child_pid" 2>/dev/null || child_status="$?"
+                    if [[ $child_status -ne 0 ]]; then
+                        echo "$0: Warning: failed to launch background job for ID: $id (error: $child_status)" 1>&2
+                        return 8
+                    fi
                 fi
             elif [[ $V_FLAG -ge 3 ]]; then
                 echo "$0: debug[3]: because of -n, did not launch background job for ID: $id" 1>&2
