@@ -312,7 +312,7 @@ function setup_iterm2_profile
         mkdir -p "$dynamic_dir" || return 1
     fi
     if [[ ! -s $profile_json ]]; then
-        cat <<'EOF' > "$profile_json"
+        if ! cat <<'EOF' > "$profile_json"; then
 {
   "Profiles": [
     {
@@ -326,7 +326,6 @@ function setup_iterm2_profile
   ]
 }
 EOF
-        if [[ $? -ne 0 ]]; then
             return 1
         fi
         # Give iTerm2 a moment to detect the new Dynamic Profile
@@ -364,8 +363,7 @@ function launch_term_id
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching xterm for ID $id: $XTERM_TOOL -geometry 81x25 -fa Monaco -fs 7 -e bash -c \"$cmd_str\"" 1>&2
                 fi
-                "$XTERM_TOOL" -geometry 81x25 -fa "Monaco" -fs 7 -e bash -c "$cmd_str" &
-                if [[ $? -ne 0 ]]; then
+                if ! "$XTERM_TOOL" -geometry 81x25 -fa "Monaco" -fs 7 -e bash -c "$cmd_str" & then
                     echo "$0: Warning: failed to launch xterm for ID: $id" 1>&2
                     return 8
                 fi
@@ -379,7 +377,7 @@ function launch_term_id
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching iTerm2 for ID $id" 1>&2
                 fi
-                osascript - "$cmd_str; exit" <<'EOF'
+                if ! osascript - "$cmd_str; exit" <<'EOF'; then
 on run argv
     set launchCmd to item 1 of argv
     tell application "iTerm2"
@@ -391,7 +389,6 @@ on run argv
     end tell
 end run
 EOF
-                if [[ $? -ne 0 ]]; then
                     echo "$0: Warning: failed to launch iTerm2 window for ID: $id" 1>&2
                     return 8
                 fi
@@ -406,7 +403,7 @@ EOF
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching Terminal.app for ID $id" 1>&2
                 fi
-                osascript - "$cmd_str; exit" <<'EOF'
+                if ! osascript - "$cmd_str; exit" <<'EOF'; then
 on run argv
     set launchCmd to item 1 of argv
     tell application "Terminal"
@@ -419,7 +416,6 @@ on run argv
     end tell
 end run
 EOF
-                if [[ $? -ne 0 ]]; then
                     echo "$0: Warning: failed to launch Terminal.app window for ID: $id" 1>&2
                     return 8
                 fi
@@ -434,8 +430,7 @@ EOF
                 if [[ $V_FLAG -ge 1 ]]; then
                     echo "$0: debug[1]: launching in background for ID $id: $SELF_CMD ${FORWARD_OPTS[*]} $id &" 1>&2
                 fi
-                "$SELF_CMD" "${FORWARD_OPTS[@]}" "$id" &
-                if [[ $? -ne 0 ]]; then
+                if ! "$SELF_CMD" "${FORWARD_OPTS[@]}" "$id" & then
                     echo "$0: Warning: failed to launch background job for ID: $id" 1>&2
                     return 8
                 fi

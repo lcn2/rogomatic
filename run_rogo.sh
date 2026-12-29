@@ -554,6 +554,7 @@ if [[ -n $CRASH_BASE_DIR ]]; then
         echo "$0: debug[3]: CRASH_BASE_DIR: $CRASH_BASE_DIR" 1>&2
     fi
 fi
+rc=0
 if [[ -z $QUIET_MODE ]]; then
     trap 'rc=$?; tput reset; reset; exit "$rc"' EXIT
     trap 'exit 130' INT
