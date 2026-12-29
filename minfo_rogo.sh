@@ -326,8 +326,9 @@ for ID_RANGE in "$@"; do
         if [[ $V_FLAG -ge 1 ]]; then
             echo "$0: debug[1]: about to execute: $INFO_ROGO_TOOL ${INFO_OPTION[*]} -D $RGMDIR" 1>&2
         fi
-        if ! "$INFO_ROGO_TOOL" "${INFO_OPTION[@]}" -D "$RGMDIR"; then
-            status="$?"
+        status=0
+        "$INFO_ROGO_TOOL" "${INFO_OPTION[@]}" -D "$RGMDIR" || status="$?"
+        if [[ $status -ne 0 ]]; then
             echo "$0: Warning: for ID: $ID - $INFO_ROGO_TOOL ${INFO_OPTION[*]} -D $RGMDIR failed, error: $status" 1>&2
             EXIT_CODE="7"   # delayed: exit 7
             continue
