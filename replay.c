@@ -50,7 +50,7 @@ struct levstruct {
 static int numlev = 0;
 
 static int findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum);
-static void fillstruct(FILE *f, struct levstruct *lev);
+static int fillstruct(FILE *f, struct levstruct *lev);
 static int findmatch(FILE *f, char *s);
 
 /*
@@ -158,6 +158,7 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
 {
     char ch;
     int l = 0;
+    int ret;	    /* fillstruct() SUCCESS or FAILURE */
 
     *nmlev = 0;
 
@@ -175,12 +176,20 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
 	return (FAILURE);
     }
 
-    fillstruct(f, &lvpos[l]);
+    ret = fillstruct(f, &lvpos[l]);
+    if (ret != SUCCESS) {
+	rewind(f);
+	return (FAILURE);
+    }
 
     while (++l <= maxnum && findmatch(f, NEWLEVSTR)) {
 	fseek(f, (long)-strlen(POSITAT), 1);
 	lvpos[l].pos = ftell(f);
-	fillstruct(f, &lvpos[l]);
+	ret = fillstruct(f, &lvpos[l]);
+	if (ret != SUCCESS) {
+	    rewind(f);
+	    return (FAILURE);
+	}
     }
 
     *nmlev = l;
@@ -193,9 +202,11 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
  * fields of a levstruct.
  */
 
-static void
+static int
 fillstruct(FILE *f, struct levstruct *lev)
 {
+    int ret;	    /* fscanf(3) scan match count */
+
     lev->level = 0;
     lev->gold = 0;
     lev->hp = 0;
@@ -207,42 +218,61 @@ fillstruct(FILE *f, struct levstruct *lev)
     lev->exp = 0;
 
     if (!findmatch(f, "Level:")) {
-	return;
+	return (FAILURE);
     }
 
-    fscanf(f, "%d", &lev->level);
+    ret = fscanf(f, "%d", &lev->level);
+    if (ret != 1) {
+	return (FAILURE);
+    }
 
     if (!findmatch(f, "Gold:")) {
-	return;
+	return (FAILURE);
     }
 
-    fscanf(f, "%d", &lev->gold);
+    ret = fscanf(f, "%d", &lev->gold);
+    if (ret != 1) {
+	return (FAILURE);
+    }
 
     if (!findmatch(f, "Hp:")) {
-	return;
+	return (FAILURE);
     }
 
-    fscanf(f, "%d(%d)", &lev->hp, &lev->hpmax);
+    ret = fscanf(f, "%d(%d)", &lev->hp, &lev->hpmax);
+    if (ret != 2) {
+	return (FAILURE);
+    }
 
     if (!findmatch(f, "Str:")) {
-	return;
+	return (FAILURE);
     }
 
-    fscanf(f, "%d(%d)", &lev->str, &lev->strmax);
+    ret = fscanf(f, "%d(%d)", &lev->str, &lev->strmax);
+    if (ret != 2) {
+	return (FAILURE);
+    }
 
     if (!findmatch(f, ":")) {
-	return; /* Armor class */
+	return (FAILURE); /* Armor class */
     }
 
-    fscanf(f, "%d", &lev->ac);
+    ret = fscanf(f, "%d", &lev->ac);
+    if (ret != 1) {
+	return (FAILURE);
+    }
 
     if (!findmatch(f, "Exp:")) {
-	return;
+	return (FAILURE);
     }
 
-    fscanf(f, "%d/%d", &lev->explev, &lev->exp);
+    ret = fscanf(f, "%d/%d", &lev->explev, &lev->exp);
+    if (ret != 2) {
+	return (FAILURE);
+    }
 
     saynow("Found level %d, has %d gold...", lev->level, lev->gold);
+    return (SUCCESS);
 }
 
 /*
