@@ -24,6 +24,8 @@
 #if !defined(INCLUDE_TYPES_H)
 #  define INCLUDE_TYPES_H
 
+#  include <assert.h>
+
 /*
  * types.h:
  *

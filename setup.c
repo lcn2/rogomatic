@@ -144,7 +144,7 @@ main(int argc, char *argv[])
     char *rogue_savefile = NULL;  /* the rogue save file to restore */
     char rogoseed[MU_BUF + 1];    /* dungeon number to set as a unsigned seed */
     char rogue_dir[MU_BUF + 1];   /* directory for the rogue files, not impacted by -d */
-    unsigned int dungeon = 0;        /* rogue dungeon number to set */
+    unsigned long dungeon = 0;    /* rogue dungeon number to set */
     int player_lock_fd = -1;      /* player lock file descriptor */
     char *rogue_ver = DEFVER;     /* rogue version string */
     bool a_flag = false;          /* true ==> -a secs are given, and secs was parsed for a value > 0.0 */
@@ -374,7 +374,7 @@ main(int argc, char *argv[])
          * determine dungeon number
          */
         if (gettimeofday(&tp, NULL) < 0) {
-            dungeon = time(NULL);
+            dungeon = (unsigned long)time(NULL);
         } else {
             dungeon = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
         }
@@ -385,7 +385,7 @@ main(int argc, char *argv[])
          * convert dungeon number into a string
          */
         memset(rogoseed, 0, sizeof(rogoseed)); /* paranoia */
-        snprintf(rogoseed, sizeof(rogoseed) - 1, "%u", dungeon);
+        snprintf(rogoseed, sizeof(rogoseed) - 1, "%lu", dungeon);
     }
     if (rogoseed[0] == '\0') { /* paranoia */
         fprintf(stderr, ERROR_FMT "rogoseed is an empty string\n", ERROR_ARGS);
@@ -503,7 +503,7 @@ main(int argc, char *argv[])
     /*
      * setup values that will be used as arguments to player
      */
-    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%ld,%d", creatif, watch_mode, echo, nohalftime, emacs_mode, brief, user, dungeon,
+    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%ld,%d", creatif, watch_mode, echo, nohalftime, emacs_mode, brief, user, dungeon,
              goodgame, usleep_usec, (quiet ? 1 : 0));
     snprintf(palyername, MU_BUF, "Rog-O-Matic %s for %s", RGMVER, getname());
     /* NOTE: The rogue save, rogue score, and rogue lock files are NOT subject to the -d (UTC date and time sub-dir) */
@@ -632,7 +632,7 @@ main(int argc, char *argv[])
          */
     } else {
         /* Encode the open files into a two character string */
-        char ft[3];
+        unsigned char ft[3];
         char rp[MU_BUF + PAD]; /* rogue pid, +1 for paranoia */
 
         /*
@@ -642,9 +642,12 @@ main(int argc, char *argv[])
         /* zeroize arrays */
         memset(rp, 0, sizeof(rp)); /* paranoia */
 
-        /* let player know the file descriptors that contain the pipes to the rogue program */
-        ft[0] = 'a' + from_rogue;
-        ft[1] = 'a' + to_rogue;
+        /* let player know the file descriptors that contain the pipes to the rogue program
+         * This assumes that these file descitptors are in the range 0..25.
+         */
+	assert(from_rogue < 26 && to_rogue < 26);
+        ft[0] = 'a' + (unsigned char)from_rogue;
+        ft[1] = 'a' + (unsigned char)to_rogue;
         ft[2] = '\0';
 
         /* Pass the process ID of the Rogue process as an ASCII string */
