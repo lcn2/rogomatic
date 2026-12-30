@@ -47,6 +47,7 @@
 #include "types.h"
 #include "config.h"
 #include "install.h"
+#include "globals.h"
 
 #define READ 0
 #define WRITE 1
