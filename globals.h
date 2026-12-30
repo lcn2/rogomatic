@@ -144,7 +144,7 @@ extern int rogpid;                      /* Process id of rogue process */
 extern int room[RGRID + PAD];           /* Flags for each room, +1 for paranoia */
 extern int row;                         /* Current cursor position (row) */
 extern int col;                         /* Current cursor position (col) */
-extern int scrmap[R][C + PAD];          /* attribute flags for squares, +1 for paranoia */
+extern ScrAttr scrmap[R][C + PAD];      /* attribute flags for squares, +1 for paranoia */
 extern int slowed;                      /* turns since we slowed a monster */
 extern int stairrow;                    /* Position of stairs on this level (row) */
 extern int staircol;                    /* Position of stairs on this level (col) */
