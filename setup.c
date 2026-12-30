@@ -100,7 +100,7 @@ static const char *const usage =
     "\n"
     "     [ r_file ]   With -p, r_file is the gamelog to replay from\n"
     "                  With -r, r_file is the rogue game to restore from\n"
-    "                      NOTE: use of r_file is not compatible with -s by itself\n"
+    "                      NOTE: use of r_file is not compatible with -s without rogue_ver\n"
     "\n"
     "Exit codes:\n"
     "    0         all OK\n"
