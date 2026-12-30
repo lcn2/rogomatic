@@ -849,7 +849,7 @@ parsemsg(char *mess, char *mend)
                 forget(currentarmor, CURSED);
                 remember(currentarmor, UNCURSED);
                 cursedarmor = false;
-                protected = true;
+                protege = true;
                 remember(currentarmor, PROTECTED);
 
             } else if (MATCH("your arms tingle")) {

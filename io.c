@@ -2112,7 +2112,7 @@ statusline(void)
         strlcat(staticarea, "hasted, ", sizeof(staticarea));
     }
 
-    if (protected) {
+    if (protege) {
         strlcat(staticarea, "protected, ", sizeof(staticarea));
     }
 

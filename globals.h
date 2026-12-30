@@ -133,7 +133,7 @@ extern int objcount;                    /* Number of objects */
 extern int ourscore;                    /* Our score when we died/quit */
 extern bool playing;                    /* True if still playing the game */
 extern bool poorarrow;                  /* True if arrow has missed */
-extern bool protected;                  /* True if we protected our armor */
+extern bool protege;                  	/* True if we protected our armor */
 extern int putonseeinv;                 /* Turn when last put on see inv ring */
 extern bool quiet;                      /* True ==> quiet mode */
 extern bool redhands;                   /* True if our hands are red */

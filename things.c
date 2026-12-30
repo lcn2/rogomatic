@@ -145,7 +145,7 @@ static int
 destroyjunk(int obj)
 {
 
-    if ((obj != NONE) && (gotocorner() || throw(obj, 7))) {
+    if ((obj != NONE) && (gotocorner() || hurl(obj, 7))) {
         return (1);
     }
 
@@ -255,7 +255,7 @@ point(int obj, int dir)
  */
 
 int
-throw(int obj, int dir)
+hurl(int obj, int dir)
 {
     if (obj < 0 || obj >= invcount) {
         dwait(D_ERROR, __func__, "Trying to throw: %c", LETTER(obj));
@@ -683,7 +683,7 @@ haveuseless(void)
 int
 willrust(int obj)
 {
-    return (!(protected || armorclass(obj) > 8 || armorclass(obj) < -5 || itemis(obj, PROTECTED) ||
+    return (!(protege || armorclass(obj) > 8 || armorclass(obj) < -5 || itemis(obj, PROTECTED) ||
               (stlmatch(inven[obj].str, "leather") && version > RV36B)));
 }
 
