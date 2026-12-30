@@ -155,10 +155,10 @@ dumpscore(char *vers)
         if (scoref != NULL) {
 
             /* first sort command and args */
-            char *args_0[] = {"sort", "-k", "+6nr", "-o", newfil, delfil, NULL};
+            char *args_0[] = {"sort", "-k", "6,6nr", "-o", newfil, delfil, NULL};
 
             /* second sort command and args */
-            char *args_1[] = {"sort", "-k", "+6nr", "-o", allfil, newfil, scrfil, NULL};
+            char *args_1[] = {"sort", "-k", "6,6nr", "-o", allfil, newfil, scrfil, NULL};
 
             /* close out the score file */
             fclose(scoref);
@@ -168,7 +168,7 @@ dumpscore(char *vers)
              */
             code = fork_exec("sort", args_0);
             if (code != 0) {
-                quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, newfil, delfil, code);
+                quit(1, ERROR_FMT "sort -k 6,6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, newfil, delfil, code);
                 not_reached();
             }
 
@@ -177,7 +177,7 @@ dumpscore(char *vers)
              */
             code = fork_exec("sort", args_1);
             if (code != 0) {
-                quit(1, ERROR_FMT "sort -k +6nr -o %s %s %s failed, exit code: %d\n", ERROR_ARGS, allfil, newfil, scrfil, code);
+                quit(1, ERROR_FMT "sort -k 6,6nr -o %s %s %s failed, exit code: %d\n", ERROR_ARGS, allfil, newfil, scrfil, code);
                 not_reached();
             }
 
@@ -210,14 +210,14 @@ dumpscore(char *vers)
         {
 
             /* first sort command and args */
-            char *args[] = {"sort", "-k", "+6nr", "-o", scrfil, delfil, NULL};
+            char *args[] = {"sort", "-k", "6,6nr", "-o", scrfil, delfil, NULL};
 
             /*
              * sort delta score file into a rogomatic score file
              */
             code = fork_exec("sort", args);
             if (code != 0) {
-                quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, scrfil, delfil, code);
+                quit(1, ERROR_FMT "sort -k 6,6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, scrfil, delfil, code);
                 not_reached();
             }
 
