@@ -1001,7 +1001,7 @@ extern void cancelmove(int movetype);
 extern void setnewgoal(void);
 
 /* scorefile.c */
-extern void add_score(char *new_line, char *vers, int ntrm);
+extern void add_score(char *new_line, char *vers);
 extern void dumpscore(char *vers);
 
 /* strategy.c */

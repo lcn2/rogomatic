@@ -61,7 +61,7 @@ static void intrupscore(int sig __attribute__((__unused__)));
  */
 
 void
-add_score(char *new_line, char *vers, int ntrm)
+add_score(char *new_line, char *vers)
 {
     char *delfil = NULL; /* rogomatic delta filename */
     FILE *newlog;

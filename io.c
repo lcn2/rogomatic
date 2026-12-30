@@ -1459,7 +1459,7 @@ quitrogue(char *reason, int gld, int terminationtype)
 
     /* R-2 is index of score in sumline */
     if (!replaying) {
-        add_score(sumline, versionstr, (terse || emacs || noterm));
+        add_score(sumline, versionstr);
     }
 
     /* Set the termination message based on the termination method */
