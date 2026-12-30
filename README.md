@@ -95,7 +95,7 @@ To review the stats for the above 8 IDs:
 ./minfo_rogo.sh 0-7
 ```
 
-If you want the sessions to stop after the current rogue dies (or wins):
+If you want nicely being the sessions to a close, after the current running game ends:
 
 ```bash
 ./mstop_rogo.sh -v 1 0-7
@@ -103,6 +103,32 @@ If you want the sessions to stop after the current rogue dies (or wins):
 
 After about a minute or so, the stop file will take effect.
 The `rerun_rogo.sh` tool will exit after the current rogue session ends.
+
+### try one ID per CPU
+
+A good "rule of thumb" is to run as many IDs as you have CPUs:
+
+```bash
+LAST_ID=$(nproc)
+((--LAST_ID))
+nice -n 19 ./mrerun_rogo.sh -H -U 0 -a 4.5 -v 1 -Z -W bg -q "0-$LAST_ID"
+```
+
+Later on, to look at the stats:
+
+```bash
+LAST_ID=$(nproc)
+((--LAST_ID))
+./minfo_rogo.sh "0-$LAST_ID"
+```
+
+And to nicely bring the sessions to a close:
+
+```bash
+LAST_ID=$(nproc)
+((--LAST_ID))
+./mstop_rogo.sh -v 1 "0-$LAST_ID"
+```
 
 ## IMPORTANT: Use with rogue 5.4.5
 
