@@ -457,10 +457,10 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define onrc(attribute, r, c)                                                                                           \
-      (valrc((r), (c))                                                                                                    \
-           ? ((ScrAttr)(attribute) & scrmap[(r)][(c)])                                                                             \
-           : (quit(1, ERROR_FMT "onrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
+#  define onrc(attribute, r, c)                                                                                              \
+      (valrc((r), (c)) ? ((ScrAttr)(attribute) & scrmap[(r)][(c)])                                                           \
+                       : (quit(1, ERROR_FMT "onrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), \
+                          not_reached(), 0))
 
 /*
  * if_onrc (attribute,r,c) - test if a screen map location has certain attribute bit(s) set - no ERROR
@@ -482,11 +482,11 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define on(attribute)                                                                                                          \
-      (valrc((atrow), (atcol))                                                                                                   \
-           ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)])                                                                            \
-           : (quit(1, ERROR_FMT "on(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), not_reached(), \
-              0))
+#  define on(attribute)                                                                                                     \
+      (valrc((atrow), (atcol))                                                                                              \
+           ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)])                                                              \
+           : (quit(1, ERROR_FMT "on(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
+              not_reached(), 0))
 
 /*
  * if_on (attribute) - test if current screen map location has certain attribute bit(s) set - no ERROR
@@ -559,10 +559,10 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define setrc(attribute, r, c)                                                                                           \
-      (valrc((r), (c))                                                                                                     \
-           ? (scrmap[r][c] |= (ScrAttr)(attribute))                                                                                 \
-           : (quit(1, ERROR_FMT "seerc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
+#  define setrc(attribute, r, c)                                                                                              \
+      (valrc((r), (c)) ? (scrmap[r][c] |= (ScrAttr)(attribute))                                                               \
+                       : (quit(1, ERROR_FMT "seerc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), \
+                          not_reached(), 0))
 
 /*
  * if_setrc (attribute,r,c) - set attribute bit(s) at a given screen map location - no ERROR
@@ -584,11 +584,11 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define set(attribute)                                                                                                          \
-      (valrc((atrow), (atcol))                                                                                                    \
-           ? (scrmap[atrow][atcol] |= (ScrAttr)(attribute))                                                                                \
-           : (quit(1, ERROR_FMT "set(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), not_reached(), \
-              0))
+#  define set(attribute)                                                                                                     \
+      (valrc((atrow), (atcol))                                                                                               \
+           ? (scrmap[atrow][atcol] |= (ScrAttr)(attribute))                                                                  \
+           : (quit(1, ERROR_FMT "set(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
+              not_reached(), 0))
 
 /*
  * if_set (attribute) - set attribute bit(s) at the current screen map location - no ERROR
@@ -610,10 +610,10 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define unsetrc(attribute, r, c)                                                                                           \
-      (valrc((r), (c))                                                                                                       \
-           ? (scrmap[(r)][(c)] &= ~(ScrAttr)(attribute))                                                                              \
-           : (quit(1, ERROR_FMT "unsetrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
+#  define unsetrc(attribute, r, c)                                                                                              \
+      (valrc((r), (c)) ? (scrmap[(r)][(c)] &= ~(ScrAttr)(attribute))                                                            \
+                       : (quit(1, ERROR_FMT "unsetrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), \
+                          not_reached(), 0))
 
 /*
  * if_unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location - no ERROR
@@ -635,9 +635,9 @@ typedef unsigned long ScrAttr;
  * else:
  *      quit with ERROR message
  */
-#  define unset(attribute)                                                                                             \
-      (valrc((atrow), (atcol))                                                                                         \
-           ? (scrmap[(atrow)][(atcol)] &= ~(ScrAttr)(attribute))                                                                \
+#  define unset(attribute)                                                                                                       \
+      (valrc((atrow), (atcol))                                                                                                   \
+           ? (scrmap[(atrow)][(atcol)] &= ~(ScrAttr)(attribute))                                                                 \
            : (quit(1, ERROR_FMT "unsetrc(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
               not_reached(), 0))
 
