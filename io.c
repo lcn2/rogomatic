@@ -1527,8 +1527,7 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
 	switch (errno) {
 	case EINVAL:
-	    quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options,
-		 strerror(errno));
+	    quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options, strerror(errno));
 	    not_reached();
 	    break;
 

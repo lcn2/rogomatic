@@ -462,8 +462,7 @@ main(int argc, char *argv[])
     if (argc > 2) {
 	rogpid = atoi(argv[2]);
 	if (errno != 0) {
-	    fprintf(stderr, ERROR_FMT "argv[2]: %s cannot be converted into an int: %s\n", ERROR_ARGS, argv[2],
-		    strerror(errno));
+	    fprintf(stderr, ERROR_FMT "argv[2]: %s cannot be converted into an int: %s\n", ERROR_ARGS, argv[2], strerror(errno));
 	    exit(1);
 	}
 	if (rogpid < 0) {
