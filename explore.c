@@ -159,8 +159,7 @@ gotovalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *av
 {
     /* firewall */
     if (val == NULL || avd == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p\n", ERROR_ARGS,
-	     (void *)val, (void *)avd);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p\n", ERROR_ARGS, (void *)val, (void *)avd);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -197,8 +196,7 @@ sleepvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *a
 {
     /* firewall */
     if (val == NULL || avd == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p\n", ERROR_ARGS,
-	     (void *)val, (void *)avd);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p\n", ERROR_ARGS, (void *)val, (void *)avd);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -425,8 +423,7 @@ downvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *av
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -479,8 +476,7 @@ exprunvalue(int r, int c, int depth, int *val, int *avd, int *cont)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -529,8 +525,7 @@ expunpinvalue(int r, int c, int depth, int *val, int *avd, int *cont)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -584,8 +579,7 @@ runvalue(int r, int c, int depth, int *val, int *avd, int *cont)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -682,8 +676,7 @@ rundoorvalue(int r, int c, int depth, int *val, int *avd, int *cont)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -763,8 +756,7 @@ expvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd
 
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -889,8 +881,7 @@ zigzagvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *
 
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -975,8 +966,7 @@ secretvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *
 
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -1331,8 +1321,7 @@ safevalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *av
 
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -1512,8 +1501,7 @@ archeryvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int 
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
@@ -1605,8 +1593,7 @@ restvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *av
 
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
-	quit(1, ERROR_FMT "%u NULL arg(s): val: %p avd: %p cont: %p\n",
-		ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
+	quit(1, ERROR_FMT "NULL arg(s): val: %p avd: %p cont: %p\n", ERROR_ARGS, (void *)val, (void *)avd, (void *)cont);
 	not_reached();
     }
     if (!valrc(r, c)) {
