@@ -106,7 +106,7 @@ add_score(char *new_line, char *vers)
  * dumpscore: Print out the scoreboard.
  */
 
-void
+_Noreturn void
 dumpscore(char *vers)
 {
     char *scrfil = NULL;    /* rogomatic score file path */
@@ -116,11 +116,11 @@ dumpscore(char *vers)
     char cmd[BIGBUF + PAD]; /* shell command buffer, +1 for paranoia */
     FILE *scoref;           /* score file stream */
     FILE *deltaf;           /* delta file stream */
-    int oldmask;            /* original umask */
+    mode_t oldmask;         /* original umask */
     int lock_fd;            /* lock file descriptor */
     int code = 0;           /* command exit code */
     int ret;                /* link(2) return code */
-    char ch;
+    int ch;
 
     /* zeroize arrays */
     memset(cmd, 0, sizeof(cmd)); /* paranoia */
