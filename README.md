@@ -61,6 +61,49 @@ Linux with X11 and `xterm(1)`:
 ./mrerun_rogo -W xterm 0-7
 ```
 
+## Running parallel rogomatic sessions in the background
+
+To run a number of rogomatic sessions in the background, while
+minimizing delays, and system resources used:
+
+```bash
+make clobber all
+sudo make install
+nice -n 19 ./mrerun_rogo.sh -H -U 0 -a 4.5 -v 1 -Z -W bg -q 0-7
+```
+
+In the above command:
+
+```
+nice                run at a nicer to system activity priorty
+-n 19               lowest scheduler priority
+./mrerun_rogo.sh    tool to launch multiple player-rogue sessons
+-H                  disable so-called rogomatic halftime show
+-U 0                set sleep time between actions to 0
+-a 4.5              set timeout timer to 4.5 seconds
+-v 1                low verbosity level
+-Z                  use installed run_rogo, rogomatic, player, rogue
+-W bg               run the session in the background
+-q                  quiet mode: do not output rogue game play
+0-7                 launch 8 player-rogue sessions under /var/tmp/mrogo/rogo.ID
+                        where ID is a number from 0 thru 7
+```
+
+To review the stats for the above 8 IDs:
+
+```bash
+./minfo_rogo.sh 0-7
+```
+
+If you want the sessions to stop after the current rogue dies (or wins):
+
+```bash
+./mstop_rogo.sh -v 1 0-7
+```
+
+After about a minute or so, the stop file will take effect.
+The `rerun_rogo.sh` tool will exit after the current rogue session ends.
+
 ## IMPORTANT: Use with rogue 5.4.5
 
 This rogomatic code is designed to be used with **rogue version
