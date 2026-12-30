@@ -34,6 +34,18 @@
 #include "types.h"
 #include "globals.h"
 
+/***
+ *** Clang throws a lot of -Wunsafe-buffer-usage warnings for
+ *** -Weverything, which appear tied to C++, despite using -std=gnu17
+ *** for just C.
+ ***/
+#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
+
+/***
+ *** Redundant semicolons, eg. after swap() macro.
+ ***/
+#pragma clang diagnostic ignored "-Wextra-semi-stmt"
+
 /* static declarations */
 static int hitbonus(int strength);
 static int damagebonus(int strength);
@@ -76,7 +88,7 @@ havearmor(int k, int print, int rustproof)
 
     if (print) {
         mvprintw(1, 0, "Current %sArmor Rankings", rustproof ? "Rustproof " : "");
-
+	assert(sizeof(armval) == sizeof(armind) && 0 <= n && (size_t)n < sizeof(armval) / sizeof(*armval));
         for (i = 0; i < n; i++) {
             mvprintw(i + 3, 8, "%2d: %3d %s", i + 1, armval[i], itemstr(armind[i]));
         }
@@ -287,7 +299,7 @@ havering(int k, int print)
 
     if (print) {
         mvaddstr(1, 0, "Current Ring Rankings");
-
+	assert(sizeof(ringval) == sizeof(ringind) && 0 <= n && (size_t)n < sizeof(ringval) / sizeof(*ringval));
         for (i = 0; i < n; i++) {
             mvprintw(i + 3, 8, "%2d: %5d  %s", i + 1, ringval[i], itemstr(ringind[i]));
         }

@@ -56,7 +56,7 @@ struct {
     char realname[NAMSIZ];
 } dbase[TABLESIZE];
 
-int datalen = 0;
+static int datalen = 0;
 
 /* static declarations */
 static int findfake(char *string, stuff item_type);
