@@ -489,7 +489,6 @@ typedef unsigned long ScrAttr;
            ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)])                                                              \
            : (quit(1, ERROR_FMT "on(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
               not_reached(), 0))
-
 /*
  * if_on (attribute) - test if current screen map location has certain attribute bit(s) set - no ERROR
  *
