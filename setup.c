@@ -113,8 +113,8 @@ static const char *const usage =
     "%s version: %s\n";
 // clang-format on
 
-static int frogue = -1; /* from rogue(6) read pipe file descriptor */
-static int trogue = -1; /* to rogue(6) write pipe file descriptor */
+static int from_rogue = -1; /* from rogue(6) read pipe file descriptor */
+static int to_rogue = -1; /* to rogue(6) write pipe file descriptor */
 
 int
 main(int argc, char *argv[])
@@ -521,7 +521,7 @@ main(int argc, char *argv[])
             /*
              * replaylog: Given a log file name and an options string, exec the player
              * process to replay the game.  No Rogue process is needed (since we are
-             * replaying an old game), so the frogue and trogue file descriptors are
+             * replaying an old game), so the from_rogue and to_rogue file descriptors are
              * given the fake value 'Z'.
              *
              * ZZ is the an indicator that player does NOT have a pipe pair to use
@@ -546,8 +546,8 @@ main(int argc, char *argv[])
         fprintf(stderr, ERROR_FMT "Cannot get pipes!\n", ERROR_ARGS);
         exit(1);
     }
-    trogue = ptc[WRITE];
-    frogue = ctp[READ];
+    to_rogue = ptc[WRITE];
+    from_rogue = ctp[READ];
 
     /*
      * fork rogue child
@@ -643,8 +643,8 @@ main(int argc, char *argv[])
         memset(rp, 0, sizeof(rp)); /* paranoia */
 
         /* let player know the file descriptors that contain the pipes to the rogue program */
-        ft[0] = 'a' + frogue;
-        ft[1] = 'a' + trogue;
+        ft[0] = 'a' + from_rogue;
+        ft[1] = 'a' + to_rogue;
         ft[2] = '\0';
 
         /* Pass the process ID of the Rogue process as an ASCII string */
