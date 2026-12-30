@@ -44,7 +44,7 @@
 #include "install.h"
 
 /* static declarations */
-static bool nosave = false;	  /* True ==> dont write ltm back out */
+static bool nosave = false;       /* True ==> dont write ltm back out */
 static char ltmnam[TY_BUF + PAD]; /* Long term memory file name, +1 for paranoia */
 
 static void readltm(void);
@@ -62,15 +62,15 @@ mapcharacter(char ch, char *str)
 
     /* Ancient versions of Rogue had no wands or staves */
     if (ch == '/' && stlmatch(str, "unknown")) {
-	version = RV36A;
+        version = RV36A;
 
-	/* Dont map any unknown character */
+        /* Dont map any unknown character */
     } else if (stlmatch(str, "unknown")) {
-	;
+        ;
 
-	/* If it is a monster, set its array index */
+        /* If it is a monster, set its array index */
     } else if (ch >= 'a' && ch <= 'z') {
-	monindex[ch - 'a' + 1] = addmonhist(str);
+        monindex[ch - 'a' + 1] = addmonhist(str);
     }
 }
 
@@ -86,17 +86,17 @@ addmonhist(char *monster)
 
     /* Search for the monsters entry in the table */
     for (m = 0; m < nextmon; m++) {
-	if (streq(monster, monhist[m].m_name)) {
-	    return (m);
-	}
+        if (streq(monster, monhist[m].m_name)) {
+            return (m);
+        }
     }
 
     if (nextmon >= MAXMON) { /* Check for overflow */
-	dwait(D_FATAL, __func__, "Overflowed monster array");
+        dwait(D_FATAL, __func__, "Overflowed monster array");
     }
 
     strlcpy(monhist[nextmon].m_name, monster, sizeof(monhist[nextmon].m_name)); /* Copy in the name */
-    return (nextmon++);								/* Return the index */
+    return (nextmon++);                                                         /* Return the index */
 }
 
 /*
@@ -111,9 +111,9 @@ findmonster(char *monster)
 
     /* Search for the monsters entry in the table */
     for (m = 0; m < nextmon; m++) {
-	if (streq(monster, monhist[m].m_name)) {
-	    return (m);
-	}
+        if (streq(monster, monhist[m].m_name)) {
+            return (m);
+        }
     }
 
     return (-1);
@@ -133,7 +133,7 @@ saveltm(int score)
     int lock_fd;
 
     if (nextmon < 1 || nosave) {
-	return;
+        return;
     }
 
     dwait(D_CONTROL, __func__, "writing file: %s", ltmnam);
@@ -146,34 +146,34 @@ saveltm(int score)
 
     /* Only write out the new results if we can get write access */
     if ((ltmfil = wopen(ltmnam, "w")) == NULL) {
-	dwait(D_WARNING, __func__, "Can't write long term memory file: %s", ltmnam);
+        dwait(D_WARNING, __func__, "Can't write long term memory file: %s", ltmnam);
     } else {
-	/* Write the ltm file header */
-	fprintf(ltmfil, "Count %d, sum %d, start %d, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score, ltm.inittime,
-		ltm.timeswritten + 1);
+        /* Write the ltm file header */
+        fprintf(ltmfil, "Count %d, sum %d, start %d, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score, ltm.inittime,
+                ltm.timeswritten + 1);
 
-	/* Now write a line for each monster */
-	for (m = 0; m < nextmon; m++) {
-	    fprintf(ltmfil, "%s|", monhist[m].m_name);
-	    writeprob(ltmfil, &monhist[m].wehit);
-	    fprintf(ltmfil, "|");
-	    writeprob(ltmfil, &monhist[m].theyhit);
-	    fprintf(ltmfil, "|");
-	    writeprob(ltmfil, &monhist[m].arrowhit);
-	    fprintf(ltmfil, "|");
-	    writestat(ltmfil, &monhist[m].htokill);
-	    fprintf(ltmfil, "|");
-	    writestat(ltmfil, &monhist[m].damage);
-	    fprintf(ltmfil, "|");
-	    writestat(ltmfil, &monhist[m].atokill);
-	    fprintf(ltmfil, "|\n");
-	}
+        /* Now write a line for each monster */
+        for (m = 0; m < nextmon; m++) {
+            fprintf(ltmfil, "%s|", monhist[m].m_name);
+            writeprob(ltmfil, &monhist[m].wehit);
+            fprintf(ltmfil, "|");
+            writeprob(ltmfil, &monhist[m].theyhit);
+            fprintf(ltmfil, "|");
+            writeprob(ltmfil, &monhist[m].arrowhit);
+            fprintf(ltmfil, "|");
+            writestat(ltmfil, &monhist[m].htokill);
+            fprintf(ltmfil, "|");
+            writestat(ltmfil, &monhist[m].damage);
+            fprintf(ltmfil, "|");
+            writestat(ltmfil, &monhist[m].atokill);
+            fprintf(ltmfil, "|\n");
+        }
 
-	/* Close the file and unlock it */
-	fclose(ltmfil);
+        /* Close the file and unlock it */
+        fclose(ltmfil);
 
-	/* unlock */
-	unlock_file(__func__, lock_fd);
+        /* unlock */
+        unlock_file(__func__, lock_fd);
     }
 
     /* Re-enable interrupts */
@@ -193,8 +193,8 @@ restoreltm(void)
     snprintf(ltmnam, sizeof(ltmnam) - 1, "%s/ltm%d", rgmdir, version);
     dwait(D_CONTROL, __func__, "reading file: %s", ltmnam);
 
-    clearltm(monhist);		    /* Clear the original sums */
-    nextmon = 0;		    /* Zero the list of monsters */
+    clearltm(monhist);              /* Clear the original sums */
+    nextmon = 0;                    /* Zero the list of monsters */
     monindex[0] = addmonhist("it"); /* Monster 0 is "it" */
 
     /* Disable interrupts and open the file for reading */
@@ -205,11 +205,11 @@ restoreltm(void)
 
     /* Only read the long term memory if we can get access */
     if (fexists(ltmnam)) {
-	readltm();
+        readltm();
     } else {
-	dwait(D_CONTROL | D_SAY, __func__, "Starting long term memory file: %s", ltmnam);
-	ltm.gamecnt = ltm.gamesum = ltm.timeswritten = 0;
-	ltm.inittime = time(0);
+        dwait(D_CONTROL | D_SAY, __func__, "Starting long term memory file: %s", ltmnam);
+        ltm.gamecnt = ltm.gamesum = ltm.timeswritten = 0;
+        ltm.inittime = time(0);
     }
 
     /* unlock */
@@ -230,20 +230,20 @@ readltm(void)
     FILE *ltmfil;
 
     if ((ltmfil = fopen(ltmnam, "r")) == NULL) {
-	nosave = true;
-	dwait(D_WARNING | D_SAY, __func__, "Could not read long term memory file: %s", ltmnam);
+        nosave = true;
+        dwait(D_WARNING | D_SAY, __func__, "Could not read long term memory file: %s", ltmnam);
     } else {
-	/* Read the ltm file header */
-	if (fgets(buf, BUFSIZ, ltmfil)) {
-	    sscanf(buf, "Count %d, sum %d, start %d, saved %d", &ltm.gamecnt, &ltm.gamesum, &ltm.inittime, &ltm.timeswritten);
-	}
+        /* Read the ltm file header */
+        if (fgets(buf, BUFSIZ, ltmfil)) {
+            sscanf(buf, "Count %d, sum %d, start %d, saved %d", &ltm.gamecnt, &ltm.gamesum, &ltm.inittime, &ltm.timeswritten);
+        }
 
-	/* Read each monster line */
-	while (fgets(buf, BUFSIZ, ltmfil)) {
-	    parsemonster(buf);
-	}
+        /* Read each monster line */
+        while (fgets(buf, BUFSIZ, ltmfil)) {
+            parsemonster(buf);
+        }
 
-	fclose(ltmfil);
+        fclose(ltmfil);
     }
 }
 
@@ -259,7 +259,7 @@ parsemonster(char *monster)
 
     /* Separate the monster name from the attributes */
     if ((attrs = index(monster, '|')) == NULL) {
-	return;
+        return;
     }
 
     *attrs++ = '\0';
@@ -292,13 +292,13 @@ clearltm(ltmrec *ltmarr)
     int i;
 
     for (i = 0; i < MAXMON; i++) {
-	ltmarr[i].m_name[0] = '\0';
-	clearprob(&ltmarr[i].wehit);
-	clearprob(&ltmarr[i].theyhit);
-	clearprob(&ltmarr[i].arrowhit);
-	clearstat(&ltmarr[i].htokill);
-	clearstat(&ltmarr[i].damage);
-	clearstat(&ltmarr[i].atokill);
+        ltmarr[i].m_name[0] = '\0';
+        clearprob(&ltmarr[i].wehit);
+        clearprob(&ltmarr[i].theyhit);
+        clearprob(&ltmarr[i].arrowhit);
+        clearstat(&ltmarr[i].htokill);
+        clearstat(&ltmarr[i].damage);
+        clearstat(&ltmarr[i].atokill);
     }
 }
 
@@ -317,23 +317,23 @@ dumpmonstertable(void)
     analyzeltm();
 
     for (m = 0, monc = 'A'; m < 26; m++, monc++) {
-	if (m < 13) {
-	    at(m + 2, 0);
-	} else {
-	    at(m - 11, 40);
-	}
+        if (m < 13) {
+            at(m + 2, 0);
+        } else {
+            at(m - 11, 40);
+        }
 
-	printw("%c: %s", monc, monname(monc));
+        printw("%c: %s", monc, monname(monc));
 
-	if (monhist[monindex[m + 1]].damage.count > 0) {
-	    printw(" (%d,%d)", monatt[m].expdam, monatt[m].maxdam);
-	} else {
-	    printw(" <%d>", monatt[m].maxdam);
-	}
+        if (monhist[monindex[m + 1]].damage.count > 0) {
+            printw(" (%d,%d)", monatt[m].expdam, monatt[m].maxdam);
+        } else {
+            printw(" <%d>", monatt[m].maxdam);
+        }
 
-	if (monhist[monindex[m + 1]].atokill.count > 0) {
-	    printw(" [%d]", monatt[m].mtokill);
-	}
+        if (monhist[monindex[m + 1]].atokill.count > 0) {
+            printw(" [%d]", monatt[m].mtokill);
+        }
     }
 
     pauserogue();
@@ -352,35 +352,35 @@ analyzeltm(void)
 
     /* Loop through each monster in this game (not whole ltm file) */
     for (i = 0; i < 26; i++) {
-	m = monindex[i + 1];
+        m = monindex[i + 1];
 
-	/* Calculate expected and maximum damage done by monster */
-	if (monhist[m].damage.count > 3) {
-	    mean_dam = mean(&monhist[m].damage);
-	    stdev_dam = stdev(&monhist[m].damage);
-	    max_dam = monhist[m].damage.high;
+        /* Calculate expected and maximum damage done by monster */
+        if (monhist[m].damage.count > 3) {
+            mean_dam = mean(&monhist[m].damage);
+            stdev_dam = stdev(&monhist[m].damage);
+            max_dam = monhist[m].damage.high;
 
-	    avg_dam = mean_dam * prob(&monhist[m].theyhit);
-	    three_dev = mean_dam + 3 * stdev_dam;
+            avg_dam = mean_dam * prob(&monhist[m].theyhit);
+            three_dev = mean_dam + 3 * stdev_dam;
 
-	    if (max_dam > three_dev && monhist[m].damage.count > 10) {
-		max_dam = mean_dam + stdev_dam;
-		monhist[m].damage.high = max_dam;
-	    }
-	} else if (monhist[m].damage.high > 0.0) {
-	    max_dam = monhist[m].damage.high;
-	}
+            if (max_dam > three_dev && monhist[m].damage.count > 10) {
+                max_dam = mean_dam + stdev_dam;
+                monhist[m].damage.high = max_dam;
+            }
+        } else if (monhist[m].damage.high > 0.0) {
+            max_dam = monhist[m].damage.high;
+        }
 
-	/* Calculate average arrows fired to killed monster */
-	if (monhist[m].atokill.count > 2) {
-	    phit = prob(&monhist[m].arrowhit);
-	    phit = max(phit, 0.1);
-	    avg_arr = mean(&monhist[m].atokill) / phit;
-	}
+        /* Calculate average arrows fired to killed monster */
+        if (monhist[m].atokill.count > 2) {
+            phit = prob(&monhist[m].arrowhit);
+            phit = max(phit, 0.1);
+            avg_arr = mean(&monhist[m].atokill) / phit;
+        }
 
-	/* Now store the information in the monster tables */
-	monatt[i].expdam = ceil(avg_dam * 10);
-	monatt[i].maxdam = ceil(max_dam);
-	monatt[i].mtokill = ceil(avg_arr);
+        /* Now store the information in the monster tables */
+        monatt[i].expdam = ceil(avg_dam * 10);
+        monatt[i].maxdam = ceil(max_dam);
+        monatt[i].mtokill = ceil(avg_arr);
     }
 }

@@ -30,20 +30,20 @@
  *
  *    A probability is a simple count of Bernoulli trials.
  *
- *	clearprob:	Clear a probability.
- *	addprob:	Add success/failure to a probability.
- *	prob:		Calculate p(success) of a statistic.
- *	parseprob:	Parse a probability from a string.
- *	writeprob:	Write a probability to a file.
+ *      clearprob:      Clear a probability.
+ *      addprob:        Add success/failure to a probability.
+ *      prob:           Calculate p(success) of a statistic.
+ *      parseprob:      Parse a probability from a string.
+ *      writeprob:      Write a probability to a file.
  *
  *    A statistic is a random variable with a mean and stdev.
  *
- *	clearstat:	Clear a statistic.
- *	addstat:	Add a data point to a statistic.
- *	mean:		Calculate the mean of a statistic.
- *	stdev:		Calculate the std. dev. of a statistic.
- *	parsestat:	Parse a statistic from a string.
- *	writestat:	Write a statistic to a file.
+ *      clearstat:      Clear a statistic.
+ *      addstat:        Add a data point to a statistic.
+ *      mean:           Calculate the mean of a statistic.
+ *      stdev:          Calculate the std. dev. of a statistic.
+ *      parsestat:      Parse a statistic from a string.
+ *      writestat:      Write a statistic to a file.
  */
 
 #include <stdio.h>
@@ -69,9 +69,9 @@ void
 addprob(probability *p, int success)
 {
     if (success) {
-	p->win++;
+        p->win++;
     } else {
-	p->fail++;
+        p->fail++;
     }
 }
 
@@ -85,9 +85,9 @@ prob(probability *p)
     int trials = p->fail + p->win;
 
     if (trials < 1) {
-	return (0.0);
+        return (0.0);
     } else {
-	return ((double)p->win / trials);
+        return ((double)p->win / trials);
     }
 }
 
@@ -137,11 +137,11 @@ addstat(statistic *s, int datum)
     s->sumsq += d * d;
 
     if (s->count < 2) {
-	s->low = s->high = d;
+        s->low = s->high = d;
     } else if (d < s->low) {
-	s->low = d;
+        s->low = d;
     } else if (d > s->high) {
-	s->high = d;
+        s->high = d;
     }
 }
 
@@ -153,9 +153,9 @@ double
 mean(statistic *s)
 {
     if (s->count < 1) {
-	return (0.0);
+        return (0.0);
     } else {
-	return (s->sum / s->count);
+        return (s->sum / s->count);
     }
 }
 
@@ -169,9 +169,9 @@ stdev(statistic *s)
     int n = s->count;
 
     if (n < 2) {
-	return (0.0);
+        return (0.0);
     } else {
-	return (sqrt((n * s->sumsq - s->sum * s->sum) / (n * (n - 1))));
+        return (sqrt((n * s->sumsq - s->sum * s->sum) / (n * (n - 1))));
     }
 }
 

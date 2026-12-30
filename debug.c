@@ -57,58 +57,58 @@ msgtype_str(int msgtype)
 {
     switch (msgtype & D_ALL) {
     case D_FATAL:
-	return "FATAL";
-	break;
+        return "FATAL";
+        break;
     case D_ERROR:
-	return "ERROR";
-	break;
+        return "ERROR";
+        break;
     case (D_WARNING | D_SAY):
-	return "Warn-say";
-	break;
+        return "Warn-say";
+        break;
     case D_WARNING:
-	return "Warning";
-	break;
+        return "Warning";
+        break;
     case D_INFORM:
-	return "info";
-	break;
+        return "info";
+        break;
     case (D_CONTROL | D_SAY):
-	return "ctrl-say";
-	break;
+        return "ctrl-say";
+        break;
     case (D_CONTROL | D_SEARCH):
-	return "ctrl-srch";
-	break;
+        return "ctrl-srch";
+        break;
     case D_SEARCH:
-	return "search";
-	break;
+        return "search";
+        break;
     case (D_BATTLE | D_MONSTER):
-	return "bat-monst";
-	break;
+        return "bat-monst";
+        break;
     case (D_BATTLE | D_SEARCH):
-	return "bat-srch";
-	break;
+        return "bat-srch";
+        break;
     case D_BATTLE:
-	return "battle";
-	break;
+        return "battle";
+        break;
     case D_MESSAGE:
-	return "msg";
-	break;
+        return "msg";
+        break;
     case D_PACK:
-	return "pack";
-	break;
+        return "pack";
+        break;
     case D_CONTROL:
-	return "ctrl";
-	break;
+        return "ctrl";
+        break;
     case D_SCREEN:
-	return "screen";
-	break;
+        return "screen";
+        break;
     case D_MONSTER:
-	return "monster";
-	break;
+        return "monster";
+        break;
     case D_SAY:
-	return "say";
-	break;
+        return "say";
+        break;
     default:
-	break;
+        break;
     }
     return "other";
 }
@@ -124,7 +124,7 @@ int
 dwait(int msgtype, const char *from, char *f, ...)
 {
     char msg[MU_BUF + PAD]; /* message buffer, +1 for paranoia */
-    int from_len;	    /* length of function name by colon (:) space */
+    int from_len;           /* length of function name by colon (:) space */
     int r, c;
     va_list ap;
 
@@ -142,128 +142,128 @@ dwait(int msgtype, const char *from, char *f, ...)
 
     /* Log the message if the error is severe enough */
     if (!replaying && (msgtype & (D_FATAL | D_ERROR | D_WARNING))) {
-	char *path; /* error filename */
-	FILE *errfil;
+        char *path; /* error filename */
+        FILE *errfil;
 
-	/* form error filename */
-	path = form_prefix_path(rgmdir, "error", versionstr);
+        /* form error filename */
+        path = form_prefix_path(rgmdir, "error", versionstr);
 
-	/* append an error message to the error filename */
-	if ((errfil = wopen(path, "a")) != NULL) {
-	    fprintf(errfil, "User %s: error type %d (%s): %s\n\n", getname(), msgtype, msgtype_str(msgtype), msg);
+        /* append an error message to the error filename */
+        if ((errfil = wopen(path, "a")) != NULL) {
+            fprintf(errfil, "User %s: error type %d (%s): %s\n\n", getname(), msgtype, msgtype_str(msgtype), msg);
 
-	    if (msgtype & (D_FATAL | D_ERROR)) {
-		printsnap(errfil);
-		summary(errfil, NEWLINE);
-		fprintf(errfil, "\f\n");
-	    }
+            if (msgtype & (D_FATAL | D_ERROR)) {
+                printsnap(errfil);
+                summary(errfil, NEWLINE);
+                fprintf(errfil, "\f\n");
+            }
 
-	    fclose(errfil);
-	}
+            fclose(errfil);
+        }
 
-	/* free error filename */
-	if (path != NULL) {
-	    free(path);
-	    path = NULL;
-	}
+        /* free error filename */
+        if (path != NULL) {
+            free(path);
+            path = NULL;
+        }
     }
 
     if (msgtype & D_FATAL) {
-	extern jmp_buf commandtop; /* From play */
-	saynow("%s", msg);
-	playing = false;
-	quitrogue(msg, Gold, SAVED);
+        extern jmp_buf commandtop; /* From play */
+        saynow("%s", msg);
+        playing = false;
+        quitrogue(msg, Gold, SAVED);
 
-	/*
-	 * record the final state to the end of the level log
-	 */
-	levellog_append(msg);
-	longjmp(commandtop, 0);
+        /*
+         * record the final state to the end of the level log
+         */
+        levellog_append(msg);
+        longjmp(commandtop, 0);
     }
 
     if (!debug(msgtype | D_INFORM)) { /* If debugoff */
-	if (msgtype & D_SAY)	      /* Echo? */
-	{
-	    saynow("%s", msg);
-	    va_end(ap);
-	    return (1);
-	} /* Yes => win */
+        if (msgtype & D_SAY)          /* Echo? */
+        {
+            saynow("%s", msg);
+            va_end(ap);
+            return (1);
+        } /* Yes => win */
 
-	return (0); /* No => lose */
+        return (0); /* No => lose */
     }
 
     if (*msg) {
-	mvaddstr(0, 0, msg);
-	clrtoeol();
+        mvaddstr(0, 0, msg);
+        clrtoeol();
     } /* Write msg */
 
     if (noterm) {
-	va_end(ap);
-	return (1);
+        va_end(ap);
+        return (1);
     } /* Exit if no user */
 
     /* Debugging loop, accept debugging commands from user */
     while (1) {
-	if (!quiet) {
-	    refresh();
-	}
+        if (!quiet) {
+            refresh();
+        }
 
-	switch (fgetc(stdin)) {
-	case '?':
-	    say("i=inv, d=debug !=stf, @=mon, #=wls, $=id, ^=flg, &=chr");
-	    break;
-	case 'i':
-	    at(1, 0);
-	    dumpinv((FILE *)NULL);
-	    at(row, col);
-	    break;
-	case 'd':
-	    toggledebug();
-	    break;
-	case 't':
-	    transparent = true;
-	    break;
-	case '!':
-	    dumpstuff();
-	    break;
-	case '@':
-	    dumpmonster();
-	    break;
-	case '#':
-	    dumpwalls();
-	    break;
-	case '^':
-	    promptforflags();
-	    break;
-	case '&':
+        switch (fgetc(stdin)) {
+        case '?':
+            say("i=inv, d=debug !=stf, @=mon, #=wls, $=id, ^=flg, &=chr");
+            break;
+        case 'i':
+            at(1, 0);
+            dumpinv((FILE *)NULL);
+            at(row, col);
+            break;
+        case 'd':
+            toggledebug();
+            break;
+        case 't':
+            transparent = true;
+            break;
+        case '!':
+            dumpstuff();
+            break;
+        case '@':
+            dumpmonster();
+            break;
+        case '#':
+            dumpwalls();
+            break;
+        case '^':
+            promptforflags();
+            break;
+        case '&':
 
-	    if (getscrpos("char", &r, &c)) {
-		if (valrc(r, c)) {
-		    saynow("Char at %d,%d '%c'", r, c, screen[r][c]);
-		}
-	    }
+            if (getscrpos("char", &r, &c)) {
+                if (valrc(r, c)) {
+                    saynow("Char at %d,%d '%c'", r, c, screen[r][c]);
+                }
+            }
 
-	    break;
-	case '(':
-	    dumpdatabase();
-	    at(row, col);
-	    break;
-	case ')':
-	    new_mark = true;
-	    markcycles(DOPRINT);
-	    at(row, col);
-	    break;
-	case '~':
-	    saynow("Version %d", version);
-	    break;
-	case '/':
-	    dosnapshot();
-	    break;
-	default:
-	    at(row, col);
-	    va_end(ap);
-	    return (1);
-	}
+            break;
+        case '(':
+            dumpdatabase();
+            at(row, col);
+            break;
+        case ')':
+            new_mark = true;
+            markcycles(DOPRINT);
+            at(row, col);
+            break;
+        case '~':
+            saynow("Version %d", version);
+            break;
+        case '/':
+            dosnapshot();
+            break;
+        default:
+            at(row, col);
+            va_end(ap);
+            return (1);
+        }
     }
 }
 
@@ -277,10 +277,10 @@ promptforflags(void)
     int r, c;
 
     if (getscrpos("flags", &r, &c)) {
-	mvprintw(0, 0, "Flags for %d,%d ", r, c);
-	dumpflags(r, c);
-	clrtoeol();
-	at(row, col);
+        mvprintw(0, 0, "Flags for %d,%d ", r, c);
+        dumpflags(r, c);
+        clrtoeol();
+        at(row, col);
     }
 }
 
@@ -290,9 +290,9 @@ promptforflags(void)
  *            various flags defined in "types.h".
  */
 
-static char *fnames[] = {"been",    "cango", "door",	"hall",	   "psd",     "room",	 "safe",     "seen",	"deadend",
-			 "stuff",   "trap",  "arrow",	"trapdor", "teltrap", "gastrap", "beartrap", "dartrap", "waterap",
-			 "monster", "wall",  "useless", "scarem",  "stairs",  "runok",	 "boundry",  "sleeper", "everclr"};
+static char *fnames[] = {"been",    "cango", "door",    "hall",    "psd",     "room",    "safe",     "seen",    "deadend",
+                         "stuff",   "trap",  "arrow",   "trapdor", "teltrap", "gastrap", "beartrap", "dartrap", "waterap",
+                         "monster", "wall",  "useless", "scarem",  "stairs",  "runok",   "boundry",  "sleeper", "everclr"};
 
 static void
 dumpflags(int r, int c)
@@ -303,9 +303,9 @@ dumpflags(int r, int c)
     printw(":");
 
     for (f = fnames, b = 1; b <= EVERCLR; b = b * 2, f++) {
-	if (scrmap[r][c] & b) {
-	    printw("%s:", *f);
-	}
+        if (scrmap[r][c] & b) {
+            printw("%s:", *f);
+        }
     }
 }
 
@@ -328,21 +328,21 @@ timehistory(FILE *f, char sep)
     snprintf(s, BUFSIZ, "Time Analysis: %s%c%c", "othr hand fght rest move expl rung grop srch door total", sep, sep);
 
     for (i = 1; i <= MaxLevel; i++) {
-	memset(s2, 0, sizeof(s2)); /* paranoia */
-	snprintf(s2, MU_BUF, "level %2d:     ", i);
-	strlcat(s, s2, sizeof(s));
-	for (j = T_OTHER; j < T_LISTLEN; j++) {
-	    snprintf(s2, MU_BUF, "%5d", timespent[i].activity[j]);
-	    strlcat(s, s2, sizeof(s));
-	}
-	snprintf(s2, MU_BUF, "%6d%c", timespent[i].timestamp - timespent[i - 1].timestamp, sep);
-	strlcat(s, s2, sizeof(s));
+        memset(s2, 0, sizeof(s2)); /* paranoia */
+        snprintf(s2, MU_BUF, "level %2d:     ", i);
+        strlcat(s, s2, sizeof(s));
+        for (j = T_OTHER; j < T_LISTLEN; j++) {
+            snprintf(s2, MU_BUF, "%5d", timespent[i].activity[j]);
+            strlcat(s, s2, sizeof(s));
+        }
+        snprintf(s2, MU_BUF, "%6d%c", timespent[i].timestamp - timespent[i - 1].timestamp, sep);
+        strlcat(s, s2, sizeof(s));
     }
 
     if (f == NULL) {
-	addstr(s);
+        addstr(s);
     } else {
-	fprintf(f, "%s", s);
+        fprintf(f, "%s", s);
     }
 }
 
@@ -360,73 +360,73 @@ toggledebug(void)
     memset(debugstr, 0, sizeof(debugstr));
 
     if (debugging == D_ALL) {
-	debugging = D_NORMAL;
+        debugging = D_NORMAL;
     } else if (debugging == D_NORMAL) {
-	debugging = D_NORMAL | D_SEARCH;
+        debugging = D_NORMAL | D_SEARCH;
     } else if (type == D_SEARCH) {
-	debugging = D_NORMAL | D_BATTLE;
+        debugging = D_NORMAL | D_BATTLE;
     } else if (type == D_BATTLE) {
-	debugging = D_NORMAL | D_MESSAGE;
+        debugging = D_NORMAL | D_MESSAGE;
     } else if (type == D_MESSAGE) {
-	debugging = D_NORMAL | D_PACK;
+        debugging = D_NORMAL | D_PACK;
     } else if (type == D_PACK) {
-	debugging = D_NORMAL | D_MONSTER;
+        debugging = D_NORMAL | D_MONSTER;
     } else if (type == D_MONSTER) {
-	debugging = D_NORMAL | D_CONTROL;
+        debugging = D_NORMAL | D_CONTROL;
     } else if (type == D_CONTROL) {
-	debugging = D_NORMAL | D_SCREEN;
+        debugging = D_NORMAL | D_SCREEN;
     } else if (type == D_SCREEN) {
-	debugging = D_NORMAL | D_WARNING;
+        debugging = D_NORMAL | D_WARNING;
     } else if (!debug(D_INFORM)) {
-	debugging = D_NORMAL | D_WARNING | D_INFORM;
+        debugging = D_NORMAL | D_WARNING | D_INFORM;
     } else {
-	debugging = D_ALL;
+        debugging = D_ALL;
     }
 
     strlcpy(debugstr, "Debugging :", sizeof(debugstr));
 
     if (debug(D_FATAL)) {
-	strlcat(debugstr, "fatal:", sizeof(debugstr));
+        strlcat(debugstr, "fatal:", sizeof(debugstr));
     }
 
     if (debug(D_ERROR)) {
-	strlcat(debugstr, "error:", sizeof(debugstr));
+        strlcat(debugstr, "error:", sizeof(debugstr));
     }
 
     if (debug(D_WARNING)) {
-	strlcat(debugstr, "warn:", sizeof(debugstr));
+        strlcat(debugstr, "warn:", sizeof(debugstr));
     }
 
     if (debug(D_INFORM)) {
-	strlcat(debugstr, "info:", sizeof(debugstr));
+        strlcat(debugstr, "info:", sizeof(debugstr));
     }
 
     if (debug(D_SEARCH)) {
-	strlcat(debugstr, "search:", sizeof(debugstr));
+        strlcat(debugstr, "search:", sizeof(debugstr));
     }
 
     if (debug(D_BATTLE)) {
-	strlcat(debugstr, "battle:", sizeof(debugstr));
+        strlcat(debugstr, "battle:", sizeof(debugstr));
     }
 
     if (debug(D_MESSAGE)) {
-	strlcat(debugstr, "msg:", sizeof(debugstr));
+        strlcat(debugstr, "msg:", sizeof(debugstr));
     }
 
     if (debug(D_PACK)) {
-	strlcat(debugstr, "pack:", sizeof(debugstr));
+        strlcat(debugstr, "pack:", sizeof(debugstr));
     }
 
     if (debug(D_CONTROL)) {
-	strlcat(debugstr, "ctrl:", sizeof(debugstr));
+        strlcat(debugstr, "ctrl:", sizeof(debugstr));
     }
 
     if (debug(D_SCREEN)) {
-	strlcat(debugstr, "screen:", sizeof(debugstr));
+        strlcat(debugstr, "screen:", sizeof(debugstr));
     }
 
     if (debug(D_MONSTER)) {
-	strlcat(debugstr, "monster:", sizeof(debugstr));
+        strlcat(debugstr, "monster:", sizeof(debugstr));
     }
 
     saynow("%s", debugstr);
@@ -444,13 +444,13 @@ getscrpos(char *msg, int *r, int *c)
     saynow("At %d,%d: enter 'row,col' for %s: ", atrow, atcol, msg);
 
     if (fgets(buf, 256, stdin)) {
-	sscanf(buf, "%d,%d", r, c);
+        sscanf(buf, "%d,%d", r, c);
 
-	if (*r >= 1 && *r < 23 && *c >= 0 && *c <= 79) {
-	    return (1);
-	} else {
-	    say("%d,%d is not on the screen!", *r, *c);
-	}
+        if (*r >= 1 && *r < 23 && *c >= 0 && *c <= 79) {
+            return (1);
+        } else {
+            say("%d,%d is not on the screen!", *r, *c);
+        }
     }
 
     at(row, col);

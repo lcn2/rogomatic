@@ -66,9 +66,9 @@ void
 fmove(int d)
 {
     if (version < RV53A) {
-	command(T_MOVING, "f%c", keydir[d]);
+        command(T_MOVING, "f%c", keydir[d]);
     } else {
-	command(T_MOVING, "%c", ctrl(keydir[d]));
+        command(T_MOVING, "%c", ctrl(keydir[d]));
     }
 }
 
@@ -111,60 +111,60 @@ command(int tmode, char *f, ...)
 
     /* Echo the command if in transparent mode */
     if (transparent) {
-	showcommand(cmd);
+        showcommand(cmd);
     } else if (cmdonscreen) {
-	clearcommand();
+        clearcommand();
     }
 
     /* Figure out whether and in which direction we are moving */
     switch ((functionchar(cmd) & 037) | 0100) {
     case 'L':
-	movedir = 0;
-	wakemonster(movedir);
-	break;
+        movedir = 0;
+        wakemonster(movedir);
+        break;
     case 'U':
-	movedir = 1;
-	wakemonster(movedir);
-	break;
+        movedir = 1;
+        wakemonster(movedir);
+        break;
     case 'K':
-	movedir = 2;
-	wakemonster(movedir);
-	break;
+        movedir = 2;
+        wakemonster(movedir);
+        break;
     case 'Y':
-	movedir = 3;
-	wakemonster(movedir);
-	break;
+        movedir = 3;
+        wakemonster(movedir);
+        break;
     case 'H':
-	movedir = 4;
-	wakemonster(movedir);
-	break;
+        movedir = 4;
+        wakemonster(movedir);
+        break;
     case 'B':
-	movedir = 5;
-	wakemonster(movedir);
-	break;
+        movedir = 5;
+        wakemonster(movedir);
+        break;
     case 'J':
-	movedir = 6;
-	wakemonster(movedir);
-	break;
+        movedir = 6;
+        wakemonster(movedir);
+        break;
     case 'N':
-	movedir = 7;
-	wakemonster(movedir);
-	break;
+        movedir = 7;
+        wakemonster(movedir);
+        break;
     default:
-	movedir = NOTAMOVE;
+        movedir = NOTAMOVE;
     }
 
     /* If command takes time to execute, mark monsters as sleeping */
     /* If they move, wakemonsters will mark them as awake */
     if (tmode != T_OTHER) {
-	sleepmonster();
+        sleepmonster();
     }
 
     /* Do time accounting */
     times = commandcount(cmd);
 
     if (tmode < T_OTHER || tmode >= T_LISTLEN) {
-	tmode = T_OTHER;
+        tmode = T_OTHER;
     }
 
     turns += times;
@@ -173,14 +173,14 @@ command(int tmode, char *f, ...)
 
     /* Do the inventory stuff */
     if (movedir == NOTAMOVE) {
-	adjustpack(cmd);
+        adjustpack(cmd);
     } else {
-	diddrop = false;
+        diddrop = false;
     }
 
     /* If we have a ring of searching, take that into account */
     if (wearing("searching") != NONE) {
-	bumpsearchcount();
+        bumpsearchcount();
     }
 
     rogo_send("%s", cmd);
@@ -209,7 +209,7 @@ functionchar(char *cmd)
     char *s = cmd;
 
     while (ISDIGIT(*s) || *s == 'f') {
-	s++;
+        s++;
     }
 
     return (*s);
@@ -226,7 +226,7 @@ functionesc(char *cmd)
     char *s = cmd;
 
     while (ISDIGIT(*s) || *s == 'f') {
-	s++;
+        s++;
     }
 
     s++;
@@ -243,7 +243,7 @@ commandarg(char *cmd, int n)
     char *s = cmd;
 
     while (ISDIGIT(*s) || *s == 'f') {
-	s++;
+        s++;
     }
 
     return (s[n]);
@@ -260,160 +260,160 @@ adjustpack(char *cmd)
 
     switch (functionchar(cmd)) {
     case 'd':
-	if (!diddrop) {
-	    setrc(STUFF | USELESS, atrow, atcol);
-	    deleteinv(OBJECT(commandarg(cmd, 1)));
-	}
-	break;
+        if (!diddrop) {
+            setrc(STUFF | USELESS, atrow, atcol);
+            deleteinv(OBJECT(commandarg(cmd, 1)));
+        }
+        break;
 
     case 'e':
-	removeinv(OBJECT(commandarg(cmd, 1)));
-	Ms[0] = 'X';
-	newring = true;
-	lastate = turns;
-	break;
+        removeinv(OBJECT(commandarg(cmd, 1)));
+        Ms[0] = 'X';
+        newring = true;
+        lastate = turns;
+        break;
 
     case 'i':
-	doresetinv();
-	break;
+        doresetinv();
+        break;
 
     case 'q':
-	lastobj = OBJECT(commandarg(cmd, 1));
-	usemsg("Quaffing", lastobj);
-	strlcpy(lastname, inven[lastobj].str, sizeof(lastname));
-	useobj(inven[lastobj].str);
-	removeinv(lastobj);
-	break;
+        lastobj = OBJECT(commandarg(cmd, 1));
+        usemsg("Quaffing", lastobj);
+        strlcpy(lastname, inven[lastobj].str, sizeof(lastname));
+        useobj(inven[lastobj].str);
+        removeinv(lastobj);
+        break;
 
     case 'r':
-	lastobj = OBJECT(commandarg(cmd, 1));
-	usemsg("Reading", lastobj);
-	strlcpy(lastname, inven[lastobj].str, sizeof(lastname));
-	useobj(inven[lastobj].str);
-	removeinv(lastobj);
-	break;
+        lastobj = OBJECT(commandarg(cmd, 1));
+        usemsg("Reading", lastobj);
+        strlcpy(lastname, inven[lastobj].str, sizeof(lastname));
+        useobj(inven[lastobj].str);
+        removeinv(lastobj);
+        break;
 
     case 't':
-	removeinv(OBJECT(commandarg(cmd, 2)));
-	hitstokill -= 1; /* Don't blame weapon if arrow misses */
-	break;
+        removeinv(OBJECT(commandarg(cmd, 2)));
+        hitstokill -= 1; /* Don't blame weapon if arrow misses */
+        break;
 
     case 'w':
-	if (!functionesc(cmd)) {
-	    if (currentweapon != NONE) {
-		forget(currentweapon, INUSE);
-	    }
+        if (!functionesc(cmd)) {
+            if (currentweapon != NONE) {
+                forget(currentweapon, INUSE);
+            }
 
-	    neww = OBJECT(commandarg(cmd, 1));
-	    usemsg("About to wield", neww);
+            neww = OBJECT(commandarg(cmd, 1));
+            usemsg("About to wield", neww);
 
-	    if (commandarg(cmd, 2) == 'w') {
-		lastdrop = currentweapon = neww;
-	    } else {
-		lastdrop = currentweapon;
-		currentweapon = neww;
-	    }
+            if (commandarg(cmd, 2) == 'w') {
+                lastdrop = currentweapon = neww;
+            } else {
+                lastdrop = currentweapon;
+                currentweapon = neww;
+            }
 
-	    remember(currentweapon, INUSE);
+            remember(currentweapon, INUSE);
 
-	    usingarrow = (inven[currentweapon].type == missile);
-	    goodweapon = (weaponclass(currentweapon) >= 100);
+            usingarrow = (inven[currentweapon].type == missile);
+            goodweapon = (weaponclass(currentweapon) >= 100);
 
-	    badarrow = false;
-	    goodarrow = false;
-	    poorarrow = false;
-	    hitstokill = false;
-	    newweapon = true;
-	    setbonuses();
-	}
-	break;
+            badarrow = false;
+            goodarrow = false;
+            poorarrow = false;
+            hitstokill = false;
+            newweapon = true;
+            setbonuses();
+        }
+        break;
 
     case 'p':
     case 'z':
-	lastwand = OBJECT(commandarg(cmd, 2));
-	usemsg("Pointing", lastwand);
-	strlcpy(lastname, inven[lastwand].str, sizeof(lastname));
-	useobj(inven[lastwand].str);
+        lastwand = OBJECT(commandarg(cmd, 2));
+        usemsg("Pointing", lastwand);
+        strlcpy(lastname, inven[lastwand].str, sizeof(lastname));
+        useobj(inven[lastwand].str);
 
-	/* Update number of charges */
-	if (inven[lastwand].charges > 0) {
-	    if (version >= RV52A && stlmatch(inven[lastwand].str, "striking")) {
-		inven[lastwand].charges -= 2;
-	    } else {
-		inven[lastwand].charges--;
-	    }
-	}
+        /* Update number of charges */
+        if (inven[lastwand].charges > 0) {
+            if (version >= RV52A && stlmatch(inven[lastwand].str, "striking")) {
+                inven[lastwand].charges -= 2;
+            } else {
+                inven[lastwand].charges--;
+            }
+        }
 
-	hitstokill -= 1; /* Don't blame weapon if wand misses */
-	break;
+        hitstokill -= 1; /* Don't blame weapon if wand misses */
+        break;
 
     case 's':
-	bumpsearchcount();
-	break;
+        bumpsearchcount();
+        break;
 
     case 'P':
-	obj = OBJECT(commandarg(cmd, 1));
-	usemsg("Putting on", obj);
+        obj = OBJECT(commandarg(cmd, 1));
+        usemsg("Putting on", obj);
 
-	if (commandarg(cmd, 2) == 'l') {
-	    leftring = obj;
-	} else if (commandarg(cmd, 2) == 'r') {
-	    rightring = obj;
-	} else if (leftring == NONE) {
-	    leftring = obj;
-	} else {
-	    rightring = obj;
-	}
+        if (commandarg(cmd, 2) == 'l') {
+            leftring = obj;
+        } else if (commandarg(cmd, 2) == 'r') {
+            rightring = obj;
+        } else if (leftring == NONE) {
+            leftring = obj;
+        } else {
+            rightring = obj;
+        }
 
-	/* Check for putting on see invisible */
-	if (streq(inven[obj].str, "see invisible")) {
-	    beingstalked = 0;
-	    putonseeinv = turns;
-	}
+        /* Check for putting on see invisible */
+        if (streq(inven[obj].str, "see invisible")) {
+            beingstalked = 0;
+            putonseeinv = turns;
+        }
 
-	remember(obj, INUSE);
-	setbonuses();
-	newarmor = true;
+        remember(obj, INUSE);
+        setbonuses();
+        newarmor = true;
 
-	break;
+        break;
 
     case 'R':
-	if (commandarg(cmd, 1) == 'l') {
-	    lastdrop = leftring;
-	    leftring = NONE;
-	} else if (commandarg(cmd, 1) == 'r') {
-	    lastdrop = rightring;
-	    rightring = NONE;
-	} else if (leftring != NONE) {
-	    lastdrop = leftring;
-	    leftring = NONE;
-	} else {
-	    lastdrop = rightring;
-	    rightring = NONE;
-	}
+        if (commandarg(cmd, 1) == 'l') {
+            lastdrop = leftring;
+            leftring = NONE;
+        } else if (commandarg(cmd, 1) == 'r') {
+            lastdrop = rightring;
+            rightring = NONE;
+        } else if (leftring != NONE) {
+            lastdrop = leftring;
+            leftring = NONE;
+        } else {
+            lastdrop = rightring;
+            rightring = NONE;
+        }
 
-	usemsg("Taking off", lastdrop);
+        usemsg("Taking off", lastdrop);
 
-	forget(lastdrop, INUSE);
-	setbonuses();
-	newarmor = true;
+        forget(lastdrop, INUSE);
+        setbonuses();
+        newarmor = true;
 
-	break;
+        break;
 
     case 'T':
-	lastdrop = currentarmor;
-	usemsg("About to take off", currentarmor);
-	forget(currentarmor, INUSE);
-	currentarmor = NONE;
-	newarmor = true;
-	break;
+        lastdrop = currentarmor;
+        usemsg("About to take off", currentarmor);
+        forget(currentarmor, INUSE);
+        currentarmor = NONE;
+        newarmor = true;
+        break;
 
     case 'W':
-	currentarmor = OBJECT(commandarg(cmd, 1));
-	usemsg("About to wear", currentarmor);
-	remember(currentarmor, INUSE);
-	newarmor = true;
-	break;
+        currentarmor = OBJECT(commandarg(cmd, 1));
+        usemsg("About to wear", currentarmor);
+        remember(currentarmor, INUSE);
+        newarmor = true;
+        break;
     }
 }
 
@@ -427,9 +427,9 @@ bumpsearchcount(void)
     int dr, dc;
 
     for (dr = -1; dr <= 1; dr++) {
-	for (dc = -1; dc <= 1; dc++) {
-	    timessearched[atrow + dr][atcol + dc]++;
-	}
+        for (dc = -1; dc <= 1; dc++) {
+            timessearched[atrow + dr][atcol + dc]++;
+        }
     }
 }
 
@@ -448,8 +448,8 @@ replaycommand(void)
 }
 
 /*
- * showcommand:		Echo a string in the lower right hand corner.
- * clearcommand:	Remove the command we showed.
+ * showcommand:         Echo a string in the lower right hand corner.
+ * clearcommand:        Remove the command we showed.
  */
 
 void
@@ -463,10 +463,10 @@ showcommand(char *cmd)
     printw(" ");
 
     for (s = cmd; *s; s++) {
-	if ((i + strlen(unctrl(*s))) < 78) {
-	    printw("%s", unctrl(*s));
-	}
-	i += strlen(unctrl(*s));
+        if ((i + strlen(unctrl(*s))) < 78) {
+            printw("%s", unctrl(*s));
+        }
+        i += strlen(unctrl(*s));
     }
 
     printw(" ");
@@ -474,7 +474,7 @@ showcommand(char *cmd)
     clrtoeol();
     at(row, col);
     if (!quiet) {
-	refresh();
+        refresh();
     }
     cmdonscreen = true;
 }
@@ -496,6 +496,6 @@ static void
 usemsg(char *str, int obj)
 {
     if (!dwait(D_INFORM, __func__, "%s (%s", str, itemstr(obj))) {
-	saynow("%s (%s", str, itemstr(obj));
+        saynow("%s (%s", str, itemstr(obj));
     }
 }

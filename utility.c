@@ -58,7 +58,7 @@ static void (*tstat)(int) = NULL;
 static bool final_newline = false; /* True is endwin_and_ncurses_cleanup() has been called */
 
 extern unsigned int dnum; /* rogue dungeon number */
-extern bool quiet;	  /* True ==> quiet mode */
+extern bool quiet;        /* True ==> quiet mode */
 
 /*
  * rogo_baudrate: Determine the baud rate of the terminal
@@ -84,7 +84,7 @@ getname(void)
      * do not modify name if it was already set
      */
     if (name[0] != '\0') {
-	return name;
+        return name;
     }
 
     /*
@@ -105,9 +105,9 @@ getname(void)
      * if the username is a non-empty string
      */
     if (pw != NULL && pw->pw_name != NULL && pw->pw_name[0] != '\0') {
-	strlcat(name, pw->pw_name, sizeof(name));
+        strlcat(name, pw->pw_name, sizeof(name));
     } else {
-	strlcat(name, "nobody", sizeof(name));
+        strlcat(name, "nobody", sizeof(name));
     }
 
     return (name);
@@ -152,9 +152,9 @@ filelength(char *f)
     struct stat sbuf;
 
     if (stat(f, &sbuf) == 0) {
-	return (sbuf.st_size);
+        return (sbuf.st_size);
     } else {
-	return (-1);
+        return (-1);
     }
 }
 
@@ -185,26 +185,26 @@ endwin_and_ncurses_cleanup(void)
      */
     if (stdscr != NULL && !isendwin()) {
 
-	/*
-	 * move to corner of window
-	 */
-	mvcur(0, C - 1, R - 1, 0);
+        /*
+         * move to corner of window
+         */
+        mvcur(0, C - 1, R - 1, 0);
 
-	/*
-	 * turn on echo and turn off raw
-	 */
-	if (!quiet) {
-	    echo();	/* turn on input echo mode */
-	    nocbreak(); /* turn off cbreak mode - input processing only after newline */
-	}
+        /*
+         * turn on echo and turn off raw
+         */
+        if (!quiet) {
+            echo();     /* turn on input echo mode */
+            nocbreak(); /* turn off cbreak mode - input processing only after newline */
+        }
 
-	/*
-	 * clean up and delete curses
-	 */
-	if (!quiet) {
-	    endwin(); /* end curses terminal processing */
-	}
-	ncurses_delete(); /* free up ncurses state space */
+        /*
+         * clean up and delete curses
+         */
+        if (!quiet) {
+            endwin(); /* end curses terminal processing */
+        }
+        ncurses_delete(); /* free up ncurses state space */
     }
 
     /*
@@ -216,11 +216,11 @@ endwin_and_ncurses_cleanup(void)
      * output newline only once, even if this function is called several times
      *
      * NOTE: This function might be called via the atexit(3) facility, or as
-     *	     a result of a signal handler, or both.  As a result we have
-     *	     to guard against multiple calls to this function.
+     *       a result of a signal handler, or both.  As a result we have
+     *       to guard against multiple calls to this function.
      */
     if (!final_newline && !quiet) {
-	putchar('\n');
+        putchar('\n');
     }
     final_newline = true;
     fflush(stdout);
@@ -257,35 +257,35 @@ void
 uncritical(void)
 {
     if (hstat != NULL) {
-	signal(SIGHUP, hstat);
+        signal(SIGHUP, hstat);
     } else {
-	signal(SIGHUP, SIG_DFL);
+        signal(SIGHUP, SIG_DFL);
     }
 
     if (istat != NULL) {
-	signal(SIGINT, istat);
+        signal(SIGINT, istat);
     } else {
-	signal(SIGINT, SIG_DFL);
+        signal(SIGINT, SIG_DFL);
     }
 
     if (pstat != NULL) {
-	signal(SIGPIPE, pstat);
+        signal(SIGPIPE, pstat);
     } else {
-	signal(SIGPIPE, SIG_DFL);
+        signal(SIGPIPE, SIG_DFL);
     }
 
     if (qstat != NULL) {
-	signal(SIGQUIT, qstat);
+        signal(SIGQUIT, qstat);
     } else {
-	signal(SIGQUIT, SIG_DFL);
+        signal(SIGQUIT, SIG_DFL);
     }
 
     enable_alarm_use(); /* enable SIGALRM if timeout timer is > 0.0 seconds */
 
     if (tstat != NULL) {
-	signal(SIGTERM, tstat);
+        signal(SIGTERM, tstat);
     } else {
-	signal(SIGTERM, SIG_DFL);
+        signal(SIGTERM, SIG_DFL);
     }
 }
 
@@ -312,27 +312,27 @@ void
 int_exit(void (*exitproc)(int))
 {
     if (signal(SIGHUP, SIG_IGN) != SIG_IGN) {
-	signal(SIGHUP, exitproc);
+        signal(SIGHUP, exitproc);
     }
 
     if (signal(SIGINT, SIG_IGN) != SIG_IGN) {
-	signal(SIGINT, exitproc);
+        signal(SIGINT, exitproc);
     }
 
     if (signal(SIGPIPE, SIG_IGN) != SIG_IGN) {
-	signal(SIGPIPE, exitproc);
+        signal(SIGPIPE, exitproc);
     }
 
     if (signal(SIGQUIT, SIG_IGN) != SIG_IGN) {
-	signal(SIGQUIT, exitproc);
+        signal(SIGQUIT, exitproc);
     }
 
     if (signal(SIGALRM, SIG_IGN) != SIG_IGN) {
-	signal(SIGALRM, exitproc);
+        signal(SIGALRM, exitproc);
     }
 
     if (signal(SIGTERM, SIG_IGN) != SIG_IGN) {
-	signal(SIGTERM, exitproc);
+        signal(SIGTERM, exitproc);
     }
 }
 
@@ -353,45 +353,45 @@ char *
 form_path(const char *dir, const char *file)
 {
     char *path; /* path to open */
-    int len;	/* length of path */
+    int len;    /* length of path */
 
     /* firewall */
     /* dir can be NULL */
     if (file == NULL) {
-	quit(1, ERROR_FMT "file is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "file is NULL\n", ERROR_ARGS);
+        not_reached();
     }
 
     /* form path */
     if (dir != NULL) {
 
-	/*
-	 * empty dir string becomes RGMDIR
-	 */
-	if (dir[0] == '\0') {
-	    dir = RGMDIR;
-	}
+        /*
+         * empty dir string becomes RGMDIR
+         */
+        if (dir[0] == '\0') {
+            dir = RGMDIR;
+        }
 
-	/* form full path */
-	len = strlen(dir) + 1 + strlen(file);
-	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
-	if (path == NULL) {
-	    quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
-	    not_reached();
-	}
-	snprintf(path, len + 1, "%s/%s", dir, file); /* +1 for NUL */
+        /* form full path */
+        len = strlen(dir) + 1 + strlen(file);
+        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        if (path == NULL) {
+            quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
+            not_reached();
+        }
+        snprintf(path, len + 1, "%s/%s", dir, file); /* +1 for NUL */
 
-	/* form file as a path */
+        /* form file as a path */
     } else {
 
-	/* form path */
-	len = strlen(file);
-	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
-	if (path == NULL) {
-	    quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
-	    not_reached();
-	}
-	strlcpy(path, file, len + 1);
+        /* form path */
+        len = strlen(file);
+        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        if (path == NULL) {
+            quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
+            not_reached();
+        }
+        strlcpy(path, file, len + 1);
     }
 
     return path;
@@ -412,42 +412,42 @@ char *
 form_prefix_path(const char *dir, const char *prefix, const char *file)
 {
     char *path; /* path to open */
-    int len;	/* length of path */
+    int len;    /* length of path */
 
     /* firewall */
     /* dir can be NULL */
     if (prefix == NULL) {
-	quit(1, ERROR_FMT "prefix is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "prefix is NULL\n", ERROR_ARGS);
+        not_reached();
     }
     if (file == NULL) {
-	quit(1, ERROR_FMT "file is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "file is NULL\n", ERROR_ARGS);
+        not_reached();
     }
 
     /* form path */
     if (dir != NULL) {
 
-	/* form full path */
-	len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
-	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
-	if (path == NULL) {
-	    quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
-	    not_reached();
-	}
-	snprintf(path, len + 1, "%s/%s%s", dir, prefix, file); /* +1 for NUL */
+        /* form full path */
+        len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
+        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        if (path == NULL) {
+            quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
+            not_reached();
+        }
+        snprintf(path, len + 1, "%s/%s%s", dir, prefix, file); /* +1 for NUL */
 
-	/* form file as a path */
+        /* form file as a path */
     } else {
 
-	/* form path */
-	len = strlen(prefix) + strlen(file);
-	path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
-	if (path == NULL) {
-	    quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
-	    not_reached();
-	}
-	snprintf(path, len + 1, "%s%s", prefix, file); /* +1 for NUL */
+        /* form path */
+        len = strlen(prefix) + strlen(file);
+        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        if (path == NULL) {
+            quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
+            not_reached();
+        }
+        snprintf(path, len + 1, "%s%s", prefix, file); /* +1 for NUL */
     }
 
     return path;
@@ -457,30 +457,30 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
  * lock_file: lock a file using flock(2)
  *
  * given:
- *	caller	    - name of calling function
- *	dir	    - directory containing the lock file, or NULL ==> lokfil is the path
- *	lokfil	    - path within dir if dir != NULL, else path of lock file
+ *      caller      - name of calling function
+ *      dir         - directory containing the lock file, or NULL ==> lokfil is the path
+ *      lokfil      - path within dir if dir != NULL, else path of lock file
  *
  * NOTE: This function will not return if unable to obtain the lock.
- *	 See test_lock_file () below to lock without quitting.
+ *       See test_lock_file () below to lock without quitting.
  */
 
 int
 lock_file(const char *caller, const char *dir, const char *lokfil)
 {
-    char *path;	 /* path to open */
-    int ret;	 /* flock return */
+    char *path;  /* path to open */
+    int ret;     /* flock return */
     int lock_fd; /* opened locked file descriptor */
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
+        not_reached();
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-	quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
-	not_reached();
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        not_reached();
     }
 
     /*
@@ -493,9 +493,9 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
      */
     lock_fd = open(path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); /* mode 0644 */
     if (lock_fd < 0) {
-	/* failed to open and/or create the lock file */
-	quit(1, ERROR_FMT "failed to open lock file: %s: %s\n", caller, __FILE__, __LINE__, dnum, path, strerror(errno));
-	not_reached();
+        /* failed to open and/or create the lock file */
+        quit(1, ERROR_FMT "failed to open lock file: %s: %s\n", caller, __FILE__, __LINE__, dnum, path, strerror(errno));
+        not_reached();
     }
 
     /*
@@ -503,15 +503,15 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
      */
     ret = flock(lock_fd, LOCK_EX);
     if (ret < 0) {
-	/* failed to lock */
-	quit(1, ERROR_FMT "failed to lock: %s: %s\n", caller, __FILE__, __LINE__, dnum, path, strerror(errno));
-	not_reached();
+        /* failed to lock */
+        quit(1, ERROR_FMT "failed to lock: %s: %s\n", caller, __FILE__, __LINE__, dnum, path, strerror(errno));
+        not_reached();
     }
 
     /* free memory */
     if (path != NULL) {
-	free(path);
-	path = NULL;
+        free(path);
+        path = NULL;
     }
 
     /*
@@ -524,31 +524,31 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
  * test_lock_file: attempt to lock a file flock(2)
  *
  * given:
- *	caller	    - name of calling function
- *	dir	    - directory containing the lock file, or NULL ==> lokfil is the path
- *	lokfil	    - path within dir if dir != NULL, else path of lock file
+ *      caller      - name of calling function
+ *      dir         - directory containing the lock file, or NULL ==> lokfil is the path
+ *      lokfil      - path within dir if dir != NULL, else path of lock file
  *
  * returns:
- *	<0 ==> failed to open lock file, or failed to lock open file
- *	>= 0 ==> opened locked file descriptor (lock successful)
+ *      <0 ==> failed to open lock file, or failed to lock open file
+ *      >= 0 ==> opened locked file descriptor (lock successful)
  */
 
 int
 test_lock_file(const char *caller, const char *dir, const char *lokfil)
 {
-    char *path;	 /* path to open */
-    int ret;	 /* flock return */
+    char *path;  /* path to open */
+    int ret;     /* flock return */
     int lock_fd; /* opened locked file descriptor */
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
+        not_reached();
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-	quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
-	not_reached();
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        not_reached();
     }
 
     /*
@@ -561,13 +561,13 @@ test_lock_file(const char *caller, const char *dir, const char *lokfil)
      */
     lock_fd = open(path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); /* mode 0644 */
     if (lock_fd < 0) {
-	/* free memory */
-	if (path != NULL) {
-	    free(path);
-	    path = NULL;
-	}
-	/* return lock failure */
-	return lock_fd;
+        /* free memory */
+        if (path != NULL) {
+            free(path);
+            path = NULL;
+        }
+        /* return lock failure */
+        return lock_fd;
     }
 
     /*
@@ -575,21 +575,21 @@ test_lock_file(const char *caller, const char *dir, const char *lokfil)
      */
     ret = flock(lock_fd, LOCK_EX | LOCK_NB);
     if (ret < 0) {
-	/* free memory */
-	if (path != NULL) {
-	    free(path);
-	    path = NULL;
-	}
-	/* close lock file */
-	close(lock_fd);
-	/* return lock failure */
-	return ret;
+        /* free memory */
+        if (path != NULL) {
+            free(path);
+            path = NULL;
+        }
+        /* close lock file */
+        close(lock_fd);
+        /* return lock failure */
+        return ret;
     }
 
     /* free memory */
     if (path != NULL) {
-	free(path);
-	path = NULL;
+        free(path);
+        path = NULL;
     }
 
     /*
@@ -609,16 +609,16 @@ unlock_file(const char *caller, int lock_fd)
 
     /* firewall */
     if (caller == NULL) {
-	quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
-	not_reached();
+        quit(1, ERROR_FMT "caller is NULL\n", ERROR_ARGS);
+        not_reached();
     }
 
     /*
      * do nothing is lock file is not open
      */
     if (lock_fd < 0) {
-	/* not open for unlocking */
-	return;
+        /* not open for unlocking */
+        return;
     }
 
     /*
@@ -626,9 +626,9 @@ unlock_file(const char *caller, int lock_fd)
      */
     ret = flock(lock_fd, LOCK_UN);
     if (ret < 0) {
-	/* failed to lock */
-	quit(1, ERROR_FMT "failed to unlock\n", caller, __FILE__, __LINE__, dnum);
-	not_reached();
+        /* failed to lock */
+        quit(1, ERROR_FMT "failed to unlock\n", caller, __FILE__, __LINE__, dnum);
+        not_reached();
     }
 
     /*
@@ -672,8 +672,8 @@ quit(int code, char *fmt, ...)
  * stlmatch  --  match leftmost part of string
  *
  *  Usage:  i = stlmatch (big,small)
- *	int i;
- *	char *small, *big;
+ *      int i;
+ *      char *small, *big;
  *
  *  Returns 1 iff initial characters of big match small exactly;
  *  else 0.
@@ -682,7 +682,7 @@ quit(int code, char *fmt, ...)
  * 18-May-82 Michael Mauldin (mlm) at Carnegie-Mellon University
  *      Ripped out of CMU lib for Rog-O-Matic portability
  * 20-Nov-79  Steven Shafer (sas) at Carnegie-Mellon University
- *	Rewritten for VAX from Ken Greer's routine.
+ *      Rewritten for VAX from Ken Greer's routine.
  *
  *  Originally from klg (Ken Greer) on IUS/SUS UNIX
  */
@@ -695,9 +695,9 @@ stlmatch(char *big, char *small)
     b = big;
 
     do {
-	if (*s == '\0') {
-	    return (1);
-	}
+        if (*s == '\0') {
+            return (1);
+        }
     } while (*s++ == *b++);
 
     return (0);

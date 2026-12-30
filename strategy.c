@@ -87,51 +87,51 @@ strategize(void)
 
     /* If replaying, instead of making an action, return the old one */
     if (replaying) {
-	return (replaycommand());
+        return (replaycommand());
     }
 
     /* Clear any messages we printed last turn */
     if (msgonscreen) {
-	at(0, 0);
-	clrtoeol();
-	msgonscreen = false;
-	at(row, col);
+        at(0, 0);
+        clrtoeol();
+        msgonscreen = false;
+        at(row, col);
     }
 
     /* ----------------------- Production Rules --------------------------- */
 
     if (callitpending()) { /* We have this to do */
-	return (1);
+        return (1);
     }
 
     if (fightmonster()) { /* We are under attack! */
-	return (1);
+        return (1);
     }
 
     if (fightinvisible()) { /* Claude Raines! */
-	return (1);
+        return (1);
     }
 
     if (tomonster()) { /* Go play with the pretty monster */
-	return (1);
+        return (1);
     }
 
     if (shootindark()) { /* Shoot arrows in dark rooms */
-	return (1);
+        return (1);
     }
 
     if (handleweapon()) /* Play with the nice sword */
     {
-	dwait(D_BATTLE, __func__, "Switching to 1st sword");
-	return (1);
+        dwait(D_BATTLE, __func__, "Switching to 1st sword");
+        return (1);
     }
 
     if (light()) {  /* Fiat lux! Especially if we lost */
-	return (1); /* a monster from view.		   */
+        return (1); /* a monster from view.                */
     }
 
     if (dinnertime()) { /* Soups on! */
-	return (1);
+        return (1);
     }
 
     /*
@@ -143,95 +143,95 @@ strategize(void)
     lyinginwait = false; /* No more monsters to wait for */
 
     if (foughtmonster) {
-	foughtmonster--; /* Turns since fought monster */
+        foughtmonster--; /* Turns since fought monster */
     }
 
     if (slowed) {
-	slowed--; /* Turns since we slowed a monster */
+        slowed--; /* Turns since we slowed a monster */
     }
 
     if (cancelled) {
-	cancelled--; /* Turns since we zapped 'cancel' */
+        cancelled--; /* Turns since we zapped 'cancel' */
     }
 
     if (beingheld) {
-	beingheld--; /* Turns since held by a fungus */
+        beingheld--; /* Turns since held by a fungus */
     }
 
     /* ---- End of short term memory modification ---- */
 
     if (goupstairs(NOTRUNNING)) { /* Up we go! Make sure that we get */
-	return (1);		  /* a better rank on the board. */
+        return (1);               /* a better rank on the board. */
     }
 
     if (dropjunk()) { /* Send it back */
-	return (1);
+        return (1);
     }
 
     if (readscroll()) { /* Get out the reading glasses */
-	return (1);	/* Must come before handlearmor() */
+        return (1);     /* Must come before handlearmor() */
     }
 
     if (handlearmor()) { /* Play dressup */
-	return (1);
+        return (1);
     }
 
     if (quaffpotion()) { /* Glug glug glug ... */
-	return (1);	 /* Must come before handlering() */
+        return (1);      /* Must come before handlering() */
     }
 
     if (handlering()) { /* We are engaged! */
-	return (1);
+        return (1);
     }
 
     if (blinded && grope(50)) /* Who turned out the lights */
     {
-	display("Blinded, groping...");
-	return (1);
+        display("Blinded, groping...");
+        return (1);
     }
 
     if (aftermelee()) { /* Wait for lingering monsters */
-	return (1);
+        return (1);
     }
 
     if (tostuff()) { /* Pick up the play pretty */
-	return (1);
+        return (1);
     }
 
     if (restup()) { /* Yawn! */
-	return (1);
+        return (1);
     }
 
     if (trywand()) { /* Try to use a wand */
-	return (1);
+        return (1);
     }
 
     if (gotowardsgoal()) { /* Keep on trucking */
-	return (1);
+        return (1);
     }
 
     if (exploreroom()) { /* Search the room */
-	return (1);
+        return (1);
     }
 
     if (archery()) { /* Try to position for fight */
-	return (1);
+        return (1);
     }
 
     if (pickupafter()) { /* Look for stuff dropped by arched mon */
-	return (1);
+        return (1);
     }
 
     if (plunge()) { /* Plunge mode */
-	return (1);
+        return (1);
     }
 
     if (findarrow()) { /* Do we have an uninitialized arrow? */
-	return (1);
+        return (1);
     }
 
     if (findroom()) { /* Look for another room */
-	return (1);
+        return (1);
     }
 
     /*
@@ -244,20 +244,20 @@ strategize(void)
      */
 
     if (attempt > 4 && makemove(ATTACKSLEEP, genericinit, sleepvalue, REUSE)) {
-	display("No stairs, attacking sleeping monster...");
-	return (1);
+        display("No stairs, attacking sleeping monster...");
+        return (1);
     }
 
     if (Level > 1 && larder > 0 && doorexplore()) { /* Grub around */
-	return (1);
+        return (1);
     }
 
     if (godownstairs(NOTRUNNING)) { /* Down we go! */
-	return (1);
+        return (1);
     }
 
     if ((Level < 2 || larder < 1) && doorexplore()) { /* Grub around anyway */
-	return (1);
+        return (1);
     }
 
     /*
@@ -266,9 +266,9 @@ strategize(void)
      */
 
     if (on(STAIRS) && (atrow != stairrow || atcol != staircol)) {
-	dwait(D_ERROR, __func__, "Stairs moved");
-	findstairs(NONE, NONE);
-	return (1);
+        dwait(D_ERROR, __func__, "Stairs moved");
+        findstairs(NONE, NONE);
+        return (1);
     }
 
     /*
@@ -277,12 +277,12 @@ strategize(void)
      */
 
     while (attempt++ < MAXATTEMPTS) {
-	timestosearch += max(3, k_door / 5);
-	foundnew();
+        timestosearch += max(3, k_door / 5);
+        foundnew();
 
-	if (doorexplore()) {
-	    return (1);
-	}
+        if (doorexplore()) {
+            return (1);
+        }
     }
 
     /*
@@ -306,10 +306,10 @@ callitpending(void)
 {
 
     if (pending_call_letter != ' ') {
-	command(T_OTHER, "c%c%s\n", pending_call_letter, pending_call_name);
-	pending_call_letter = ' ';
-	memset(pending_call_name, '\0', sizeof(pending_call_name));
-	return (1);
+        command(T_OTHER, "c%c%s\n", pending_call_letter, pending_call_name);
+        pending_call_letter = ' ';
+        memset(pending_call_name, '\0', sizeof(pending_call_name));
+        return (1);
     }
     return (0);
 }
@@ -330,67 +330,67 @@ fightmonster(void)
 
     /* Check for adjacent monsters */
     for (i = 0; i < mlistlen; i++) {
-	rr = mlist[i].mrow;
-	cc = mlist[i].mcol;
+        rr = mlist[i].mrow;
+        cc = mlist[i].mcol;
 
-	if (max(abs(atrow - rr), abs(atcol - cc)) == 1) {
-	    if (mlist[i].q != ASLEEP) {
-		if (mlist[i].q != HELD || Hp >= Hpmax || !havefood(1)) {
-		    melee = 1;
+        if (max(abs(atrow - rr), abs(atcol - cc)) == 1) {
+            if (mlist[i].q != ASLEEP) {
+                if (mlist[i].q != HELD || Hp >= Hpmax || !havefood(1)) {
+                    melee = 1;
 
-		    if (mlist[i].q == AWAKE) {
-			alertmonster = 1;
-		    }
-		}
-	    }
-	}
+                    if (mlist[i].q == AWAKE) {
+                        alertmonster = 1;
+                    }
+                }
+            }
+        }
     }
 
     if (!melee || monc == ':') {
-	return (0); /* No one to fight */
+        return (0); /* No one to fight */
     }
 
     /* Loop to find worst monster and tally danger & number adjacent */
     for (i = 0; i < mlistlen; i++) {
-	rr = mlist[i].mrow;
-	cc = mlist[i].mcol; /* Monster position */
+        rr = mlist[i].mrow;
+        cc = mlist[i].mcol; /* Monster position */
 
-	/*
-	 * If the monster is adjacent and is either awake or
-	 * we don't know yet whether he is asleep, but we havent
-	 * see any alert monsters yet.
-	 */
+        /*
+         * If the monster is adjacent and is either awake or
+         * we don't know yet whether he is asleep, but we havent
+         * see any alert monsters yet.
+         */
 
-	if (max(abs(atrow - rr), abs(atcol - cc)) == 1 &&
-	    (alertmonster ? mlist[i].q == AWAKE : mlist[i].q != ASLEEP)) { /* DR Utexas 26 Jan 84 */
-	    mon = mlist[i].chr;						   /* Record the monster type */
-	    monster = monname(mon);					   /* Record the monster name */
-	    danger += maxhitchar(mon);					   /* Add to the danger */
+        if (max(abs(atrow - rr), abs(atcol - cc)) == 1 &&
+            (alertmonster ? mlist[i].q == AWAKE : mlist[i].q != ASLEEP)) { /* DR Utexas 26 Jan 84 */
+            mon = mlist[i].chr;                                            /* Record the monster type */
+            monster = monname(mon);                                        /* Record the monster name */
+            danger += maxhitchar(mon);                                     /* Add to the danger */
 
-	    /* If he is adjacent, add to the adj count */
-	    if (onrc(CANGO, rr, atcol) && onrc(CANGO, atrow, cc)) {
-		adjacent++;
-		howmean = isholder(monster) ? 10000 : avghit(i);
+            /* If he is adjacent, add to the adj count */
+            if (onrc(CANGO, rr, atcol) && onrc(CANGO, atrow, cc)) {
+                adjacent++;
+                howmean = isholder(monster) ? 10000 : avghit(i);
 
-		/* If he is adjacent and the worst monster yet, save him */
-		if (howmean > mbad) {
-		    wanddir = mdir = direc(rr - atrow, cc - atcol);
-		    monc = mon;
-		    m = i;
-		    mbad = howmean;
-		}
+                /* If he is adjacent and the worst monster yet, save him */
+                if (howmean > mbad) {
+                    wanddir = mdir = direc(rr - atrow, cc - atcol);
+                    monc = mon;
+                    m = i;
+                    mbad = howmean;
+                }
 
-		/* If we haven't yet a line of sight, check this guy out */
-	    } else if (wanddir == NONE) {
-		wanddir = direc(rr - atrow, cc - atcol);
-	    }
+                /* If we haven't yet a line of sight, check this guy out */
+            } else if (wanddir == NONE) {
+                wanddir = direc(rr - atrow, cc - atcol);
+            }
 
-	    /* Debugging breakpoint */
-	    if (valrc(rr, cc)) {
-		dwait(D_BATTLE, __func__, "%c: (%d,%d) danger: %d worst %c: (%d,%d) total: %d", screen[rr][cc], rr - atrow,
-		      cc - atcol, danger, monc, mdir, mbad, adjacent);
-	    }
-	}
+            /* Debugging breakpoint */
+            if (valrc(rr, cc)) {
+                dwait(D_BATTLE, __func__, "%c: (%d,%d) danger: %d worst %c: (%d,%d) total: %d", screen[rr][cc], rr - atrow,
+                      cc - atcol, danger, monc, mdir, mbad, adjacent);
+            }
+        }
     }
 
     /*
@@ -410,8 +410,8 @@ fightmonster(void)
     monster = monname(monc);
 
     if (battlestations(m, monster, mbad, danger, adjacent ? mdir : wanddir, adjacent ? 1 : 2, alertmonster, max(1, adjacent))) {
-	foughtmonster = DIDFIGHT;
-	return (1);
+        foughtmonster = DIDFIGHT;
+        return (1);
     }
 
     /*
@@ -420,22 +420,22 @@ fightmonster(void)
      */
 
     if (!lyinginwait && !adjacent) {
-	command(T_FIGHTING, "s");
-	dwait(D_BATTLE, __func__, "Lying in wait");
-	lyinginwait = true;
-	foughtmonster = DIDFIGHT;
-	return (1);
+        command(T_FIGHTING, "s");
+        dwait(D_BATTLE, __func__, "Lying in wait");
+        lyinginwait = true;
+        foughtmonster = DIDFIGHT;
+        return (1);
     }
 
     /* If we are here but have no direction, there was a bug somewhere */
     if (mdir < 0) {
-	dwait(D_BATTLE, __func__, "Adjacent, but no direction known");
-	return (0);
+        dwait(D_BATTLE, __func__, "Adjacent, but no direction known");
+        return (0);
     }
 
     /* If we could die this round, tell the user about it */
     if (danger >= Hp) {
-	display("In trouble...");
+        display("In trouble...");
     }
 
     /* Well, nothing better than to hit the beast! Tell dwait about it */
@@ -468,7 +468,7 @@ tomonster(void)
 
     /* If no monsters, fail */
     if (mlistlen == 0) {
-	return (0);
+        return (0);
     }
 
     /*
@@ -477,48 +477,48 @@ tomonster(void)
      */
 
     for (i = 0, which = NONE, closest = 999; i < mlistlen; i++) {
-	dist = max(abs(mlist[i].mrow - atrow), abs(mlist[i].mcol - atcol));
-	monchar = mlist[i].chr;
+        dist = max(abs(mlist[i].mrow - atrow), abs(mlist[i].mcol - atcol));
+        monchar = mlist[i].chr;
 
-	/*
-	 * IF   we are not using a magic arrow OR
-	 *      we want to wake this monster up AND we can beat him OR
-	 *      he is standing near something we want and we will have to
-	 *        fight him anywhay
-	 * THEN consider fighting the monster.
-	 *
-	 * Don't pick fights with sleepers if cosmic.  DR UTexas 25 Jan 84
-	 */
+        /*
+         * IF   we are not using a magic arrow OR
+         *      we want to wake this monster up AND we can beat him OR
+         *      he is standing near something we want and we will have to
+         *        fight him anywhay
+         * THEN consider fighting the monster.
+         *
+         * Don't pick fights with sleepers if cosmic.  DR UTexas 25 Jan 84
+         */
 
-	if (usingarrow || mlist[i].q == AWAKE ||
-	    (!cosmic && wanttowake(monchar) && (avghit(i) <= 50 || (maxhit(i) + 50 - k_wake) < Hp)) ||
-	    (mlist[i].q == HELD && Hp >= Hpmax)) {
-	    danger += maxhit(i); /* track total danger */
-	    adj++;		 /* count number of monsters */
+        if (usingarrow || mlist[i].q == AWAKE ||
+            (!cosmic && wanttowake(monchar) && (avghit(i) <= 50 || (maxhit(i) + 50 - k_wake) < Hp)) ||
+            (mlist[i].q == HELD && Hp >= Hpmax)) {
+            danger += maxhit(i); /* track total danger */
+            adj++;               /* count number of monsters */
 
-	    /* If he is the closest monster, save his index and distance */
-	    if (dist < closest) {
-		closest = dist;
-		which = i;
-		monc = mlist[i].chr;
-		mbad = avghit(i);
+            /* If he is the closest monster, save his index and distance */
+            if (dist < closest) {
+                closest = dist;
+                which = i;
+                monc = mlist[i].chr;
+                mbad = avghit(i);
 
-		/* Or if he is meaner than another equally close monster, save him */
-	    } else if (dist == closest && avghit(i) > avghit(which)) {
-		dwait(D_BATTLE, __func__, "Chasing %c: %d rather than %c: %d at distance: %d", mlist[i].chr, avghit(i),
-		      mlist[which].chr, avghit(which), dist);
+                /* Or if he is meaner than another equally close monster, save him */
+            } else if (dist == closest && avghit(i) > avghit(which)) {
+                dwait(D_BATTLE, __func__, "Chasing %c: %d rather than %c: %d at distance: %d", mlist[i].chr, avghit(i),
+                      mlist[which].chr, avghit(which), dist);
 
-		closest = dist;
-		which = i;
-		monc = mlist[i].chr;
-		mbad = avghit(i);
-	    }
-	}
+                closest = dist;
+                which = i;
+                monc = mlist[i].chr;
+                mbad = avghit(i);
+            }
+        }
     }
 
     /* No monsters worth bothering, return failure */
     if (which < 0) {
-	return (0);
+        return (0);
     }
 
     /* Save the monsters location in registers */
@@ -536,23 +536,23 @@ tomonster(void)
 
     /* If 'battlestations' has an action, use that action */
     if (battlestations(which, monster, mbad, danger, mdir, closest, alert, adj)) {
-	return (1);
+        return (1);
     }
 
     /* If he is an odd number of squares away, lie in wait for him */
     if ((closest & 1) == 0 && !lyinginwait) {
-	command(T_FIGHTING, "s");
-	dwait(D_BATTLE, __func__, "Waiting for monster an odd number of squares away");
-	lyinginwait = true;
-	return (1);
+        command(T_FIGHTING, "s");
+        dwait(D_BATTLE, __func__, "Waiting for monster an odd number of squares away");
+        lyinginwait = true;
+        return (1);
     }
 
     /* "We have him! Move toward him!" */
     if (gotowards(mlist[which].mrow, mlist[which].mcol, 0)) {
-	goalr = mlist[which].mrow;
-	goalc = mlist[which].mcol;
-	lyinginwait = false;
-	return (1);
+        goalr = mlist[which].mrow;
+        goalc = mlist[which].mcol;
+        lyinginwait = false;
+        return (1);
     }
 
     /* Could not find a path to the monster, record failure */
@@ -571,7 +571,7 @@ wanttowake(char c)
     char *monster = monname(c);
 
     if (missedstairs) {
-	return (1);
+        return (1);
     }
 
     /*
@@ -580,38 +580,38 @@ wanttowake(char c)
      */
 
     if (streq(monster, "centaur") || streq(monster, "dragon") || streq(monster, "floating eye") || streq(monster, "ice monster") ||
-	streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "wraith") || streq(monster, "jabberwock") ||
-	streq(monster, "purple worm")) {
-	return (0);
+        streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "wraith") || streq(monster, "jabberwock") ||
+        streq(monster, "purple worm")) {
+        return (0);
     }
 
     return (1);
 }
 
 /*
- * aftermelee:	called when we have just fought a monster, assures
- *		that it wasn't just a confused monster that backed
- *		away and might get a hit on us if we move. Now only
- *		used when we lost a monster from view.
+ * aftermelee:  called when we have just fought a monster, assures
+ *              that it wasn't just a confused monster that backed
+ *              away and might get a hit on us if we move. Now only
+ *              used when we lost a monster from view.
  *
- *		Also rest if we are critically weak and have some food.
+ *              Also rest if we are critically weak and have some food.
  */
 
 static int
 aftermelee(void)
 {
     if (foughtmonster > 0) {
-	lyinginwait = true;
-	command(T_RESTING, "s");
-	dwait(D_BATTLE, __func__, "waiting for %d rounds", foughtmonster);
-	return (1);
+        lyinginwait = true;
+        command(T_RESTING, "s");
+        dwait(D_BATTLE, __func__, "waiting for %d rounds", foughtmonster);
+        return (1);
     }
 
     /* If critically weak, rest up so traps won't kill us.  DR Utexas */
     if (Hp < 6 && larder > 0) {
-	command(T_RESTING, "s");
-	display("Recovering from severe beating...");
-	return (1);
+        command(T_RESTING, "s");
+        display("Recovering from severe beating...");
+        return (1);
     }
 
     return (foughtmonster = 0);
@@ -643,7 +643,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
 
     /* Ascertain whether we have a clear path to this monster */
     if (mdir != NONE && !checkcango(mdir, mdist)) {
-	mdir = NONE;
+        mdir = NONE;
     }
 
     /* Number of turns is one less than distance (modified if we are hasted) */
@@ -651,10 +651,10 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
 
     /* No point in wasting resources when we are invulnerable */
     if (on(SCAREM) && (turns > 0 || confused) && !streq(monster, "dragon") && (Hp < percent(Hpmax, 95))) {
-	command(T_RESTING, "s");
-	display("Resting on scare monster");
-	dwait(D_BATTLE, __func__, "resting, on scaremonster");
-	return (1);
+        command(T_RESTING, "s");
+        display("Resting on scare monster");
+        dwait(D_BATTLE, __func__, "resting, on scaremonster");
+        return (1);
     }
 
     /*
@@ -663,8 +663,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (beingstalked > INVPRES) {
-	turns = 0;
-	danger += INVDAM;
+        turns = 0;
+        danger += INVDAM;
     }
 
     /* Debugging breakpoint */
@@ -675,8 +675,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (live_for(1) && turns < 2 && wielding(thrower) && handleweapon()) {
-	dwait(D_BATTLE, __func__, "Switching to 2nd sword");
-	return (1);
+        dwait(D_BATTLE, __func__, "Switching to 2nd sword");
+        return (1);
     }
 
     /*
@@ -684,8 +684,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (on(SCAREM) && !streq(monster, "dragon")) {
-	dwait(D_BATTLE, __func__, "hitting from scaremonster");
-	return (0);
+        dwait(D_BATTLE, __func__, "hitting from scaremonster");
+        return (0);
     }
 
     /*
@@ -698,16 +698,16 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (on(STAIRS) && ((Level > PLUNGE_LVL && Level < 26) || exploredlevel) && !floating &&
-	(die_in(5) ||
-	 ((seeawakemonster("rattlesnake") || seeawakemonster("giant ant")) && (havenamed(ring, "sustain strength") < 0)) ||
-	 ((seeawakemonster("aquator") || seeawakemonster("rust monster")) && turns < 2 && willrust(currentarmor) &&
-	  wearing("maintain armor") == NONE) ||
-	 seeawakemonster("medusa") || seeawakemonster("umber hulk") || seeawakemonster("dragon") || seeawakemonster("wraith") ||
-	 seeawakemonster("vampire") || seeawakemonster("nymph") || seeawakemonster("ice monster") ||
-	 seeawakemonster("leprechaun"))) {
-	if (goupstairs(RUNNING) || godownstairs(RUNNING)) {
-	    return (1);
-	}
+        (die_in(5) ||
+         ((seeawakemonster("rattlesnake") || seeawakemonster("giant ant")) && (havenamed(ring, "sustain strength") < 0)) ||
+         ((seeawakemonster("aquator") || seeawakemonster("rust monster")) && turns < 2 && willrust(currentarmor) &&
+          wearing("maintain armor") == NONE) ||
+         seeawakemonster("medusa") || seeawakemonster("umber hulk") || seeawakemonster("dragon") || seeawakemonster("wraith") ||
+         seeawakemonster("vampire") || seeawakemonster("nymph") || seeawakemonster("ice monster") ||
+         seeawakemonster("leprechaun"))) {
+        if (goupstairs(RUNNING) || godownstairs(RUNNING)) {
+            return (1);
+        }
     }
 
     /*
@@ -715,8 +715,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(1) && Hpmax - Hp > 10 && turns > 0 &&
-	((obj = havenamed(potion, "extra healing")) != NONE || (obj = havenamed(potion, "healing")) != NONE)) {
-	return (quaff(obj));
+        ((obj = havenamed(potion, "extra healing")) != NONE || (obj = havenamed(potion, "healing")) != NONE)) {
+        return (quaff(obj));
     }
 
     /*
@@ -729,11 +729,11 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!confused && !beingheld && (!on(DOOR) || turns < 1) && (!streq(monster, "dragon") || cosmic) && Hp + Explev < Hpmax &&
-	((die_in(1) || Hp <= danger + between(Level - 10, 0, 10)) || chicken) && runaway()) {
-	display("Run away! Run away!");
-	darkdir = NONE;
-	darkturns = 0;
-	return (1);
+        ((die_in(1) || Hp <= danger + between(Level - 10, 0, 10)) || chicken) && runaway()) {
+        display("Run away! Run away!");
+        darkdir = NONE;
+        darkturns = 0;
+        return (1);
     }
 
     /*
@@ -741,7 +741,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (adj > 1 && !confused && !beingheld && !on(STAIRS | DOOR) && backtodoor(turns)) {
-	return (1);
+        return (1);
     }
 
     /*
@@ -749,19 +749,19 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!alert && !beingheld && !stepback && mdir != NONE && turns == 0 && !on(DOOR | STAIRS)) {
-	int rdir = (mdir + 4) % DNUM;
-	int new_r = atdrow(rdir);
-	int new_c = atdcol(rdir);
+        int rdir = (mdir + 4) % DNUM;
+        int new_r = atdrow(rdir);
+        int new_c = atdcol(rdir);
 
-	if (if_onrc(CANGO | TRAP, new_r, new_c) == CANGO) {
-	    move1(rdir);
-	    stepback = 7;
-	    return (1);
-	}
+        if (if_onrc(CANGO | TRAP, new_r, new_c) == CANGO) {
+            move1(rdir);
+            stepback = 7;
+            return (1);
+        }
     }
 
     if (stepback) {
-	stepback--; /* Decrement turns until step back again */
+        stepback--; /* Decrement turns until step back again */
     }
 
     /*
@@ -769,14 +769,14 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (live_for(1) && currentarmor != NONE && (leftring == NONE || rightring == NONE) &&
-	(seemonster("aquator") || seemonster("rust monster")) && willrust(currentarmor) && wearing("maintain armor") == NONE &&
-	(obj = havenamed(ring, "maintain armor")) != NONE && puton(obj)) {
-	return (1);
+        (seemonster("aquator") || seemonster("rust monster")) && willrust(currentarmor) && wearing("maintain armor") == NONE &&
+        (obj = havenamed(ring, "maintain armor")) != NONE && puton(obj)) {
+        return (1);
     }
 
     if (turns > 1 && live_for(2) && leftring != NONE && rightring != NONE &&
-	(seemonster("aquator") || seemonster("rust monster")) && wearing("maintain armor") < 0 && findring("maintain armor")) {
-	return (1);
+        (seemonster("aquator") || seemonster("rust monster")) && wearing("maintain armor") < 0 && findring("maintain armor")) {
+        return (1);
     }
 
     /*
@@ -784,15 +784,15 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if ((live_for(1) || turns > 0) && (leftring == NONE || rightring == NONE) &&
-	(seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
-	(obj = havenamed(ring, "sustain strength")) != NONE && puton(obj)) {
-	return (1);
+        (seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
+        (obj = havenamed(ring, "sustain strength")) != NONE && puton(obj)) {
+        return (1);
     }
 
     if ((live_for(2) || turns > 1) && leftring != NONE && rightring != NONE &&
-	(seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
-	findring("sustain strength")) {
-	return (1);
+        (seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
+        findring("sustain strength")) {
+        return (1);
     }
 
     /*
@@ -803,15 +803,15 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
 
     /* Have a ring and a free hand, one turn */
     if (die_in(4) && (live_for(1) || turns > 0) && (leftring == NONE || rightring == NONE) &&
-	!(turns == 0 && (streq(monster, "rattlesnake") || streq(monster, "giant ant"))) && wearing("regeneration") < 0 &&
-	(obj = havenamed(ring, "regeneration")) != NONE && puton(obj)) {
-	return (1);
+        !(turns == 0 && (streq(monster, "rattlesnake") || streq(monster, "giant ant"))) && wearing("regeneration") < 0 &&
+        (obj = havenamed(ring, "regeneration")) != NONE && puton(obj)) {
+        return (1);
     }
 
     /* Have a ring and both hands are full, takes two turns */
     if (die_in(4) && (live_for(2) || turns > 1) && leftring != NONE && rightring != NONE && wearing("regeneration") < 0 &&
-	findring("regeneration")) {
-	return (1);
+        findring("regeneration")) {
+        return (1);
     }
 
     /*
@@ -819,8 +819,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!hasted && version > RV36B && (turns > 0 || live_for(1)) && die_in(2) && (obj = havenamed(potion, "haste self")) != NONE &&
-	quaff(obj)) {
-	return (1);
+        quaff(obj)) {
+        return (1);
     }
 
     /*
@@ -828,7 +828,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(2) && turns > 0 && !redhands && ((obj = havenamed(Scroll, "monster confusion")) != NONE)) {
-	return (reads(obj));
+        return (reads(obj));
     }
 
     /*
@@ -840,8 +840,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(1) && (obj = havenamed(Scroll, "hold monster")) != NONE && reads(obj)) {
-	holdmonsters();
-	return (1);
+        holdmonsters();
+        return (1);
     }
 
     /*
@@ -849,9 +849,9 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(1) && !streq(monster, "dragon") && (obj = havenamed(Scroll, "scare monster")) != NONE && drop(obj)) {
-	set(SCAREM);
-	droppedscare++;
-	return (1);
+        set(SCAREM);
+        droppedscare++;
+        return (1);
     }
 
     /*
@@ -859,16 +859,16 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(1) && mdir != NONE && turns == 0 && (obj = havewand("teleport away")) != NONE && !(itemis(obj, WORTHLESS)) &&
-	point(obj, mdir)) {
-	if (streq(monster, "violet fungi")) {
-	    beingheld = false;
-	}
+        point(obj, mdir)) {
+        if (streq(monster, "violet fungi")) {
+            beingheld = false;
+        }
 
-	if (streq(monster, "venus flytrap")) {
-	    beingheld = false;
-	}
+        if (streq(monster, "venus flytrap")) {
+            beingheld = false;
+        }
 
-	return (1);
+        return (1);
     }
 
     /*
@@ -876,8 +876,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(1) && turns == 0 && (obj = havenamed(Scroll, "teleportation")) != NONE) {
-	beingheld = false;
-	return (reads(obj));
+        beingheld = false;
+        return (reads(obj));
     }
 
     /*
@@ -885,7 +885,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!confused && creative && usingarrow && goodarrow > 10 && turns == 0) {
-	return (0);
+        return (0);
     }
 
     /*
@@ -893,9 +893,9 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!cursedarmor && currentarmor != NONE && (seeawakemonster("rust monster") || seeawakemonster("aquator")) && live_for(1) &&
-	!(cosmic && Level < 8) && /* DR UTexas 25 Jan 84 */
-	willrust(currentarmor) && wearing("maintain armor") == NONE && takeoff()) {
-	return (1);
+        !(cosmic && Level < 8) && /* DR UTexas 25 Jan 84 */
+        willrust(currentarmor) && wearing("maintain armor") == NONE && takeoff()) {
+        return (1);
     }
 
     /*
@@ -903,16 +903,16 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (die_in(2) && Hp > 40 && turns < 3 && !(streq(monster, "purple worm") || streq(monster, "jabberwock")) &&
-	(obj = havewand("drain life")) != NONE && !(itemis(obj, WORTHLESS))) {
-	return (point(obj, 0));
+        (obj = havewand("drain life")) != NONE && !(itemis(obj, WORTHLESS))) {
+        return (point(obj, 0));
     }
 
     if (mdir != NONE && die_in(2) && (!cosmic || Level > 18) && /* DR UTexas 31 Jan 84 */
-	(streq(monster, "dragon") || streq(monster, "purple worm") || streq(monster, "jabberwock") || streq(monster, "medusa") ||
-	 streq(monster, "xorn") || streq(monster, "violet fungi") || streq(monster, "griffin") ||
-	 streq(monster, "venus flytrap") || streq(monster, "umber hulk") || streq(monster, "black unicorn")) &&
-	(obj = havewand("polymorph")) != NONE && !(itemis(obj, WORTHLESS))) {
-	return (point(obj, mdir));
+        (streq(monster, "dragon") || streq(monster, "purple worm") || streq(monster, "jabberwock") || streq(monster, "medusa") ||
+         streq(monster, "xorn") || streq(monster, "violet fungi") || streq(monster, "griffin") ||
+         streq(monster, "venus flytrap") || streq(monster, "umber hulk") || streq(monster, "black unicorn")) &&
+        (obj = havewand("polymorph")) != NONE && !(itemis(obj, WORTHLESS))) {
+        return (point(obj, mdir));
     }
 
     /*
@@ -920,36 +920,36 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if ((die_in(1) || (turns == 0 && streq(monster, "floating eye")) || (turns == 0 && streq(monster, "ice monster"))) &&
-	mdir != NONE && mdist < 6 && !on(DOOR) &&
-	(((obj = havewand("fire")) != NONE && !streq(monster, "dragon")) || (obj = havewand("cold")) != NONE ||
-	 (obj = havewand("lightning")) != NONE) &&
-	!(itemis(obj, WORTHLESS))) {
-	return (point(obj, mdir));
+        mdir != NONE && mdist < 6 && !on(DOOR) &&
+        (((obj = havewand("fire")) != NONE && !streq(monster, "dragon")) || (obj = havewand("cold")) != NONE ||
+         (obj = havewand("lightning")) != NONE) &&
+        !(itemis(obj, WORTHLESS))) {
+        return (point(obj, mdir));
     }
 
     if (die_in(2) && mdir != NONE && !slowed && (turns > 0 || live_for(2)) && (obj = havewand("slow monster")) != NONE &&
-	(slowed = 5) && !(itemis(obj, WORTHLESS))) {
-	return (point(obj, mdir));
+        (slowed = 5) && !(itemis(obj, WORTHLESS))) {
+        return (point(obj, mdir));
     }
 
     if (mdir != NONE && !cancelled && turns == 0 &&
-	(streq(monster, "wraith") || streq(monster, "vampire") || streq(monster, "floating eye") ||
-	 streq(monster, "ice monster") || streq(monster, "leprechaun") || streq(monster, "violet fungi") ||
-	 streq(monster, "venus flytrap")) &&
-	(obj = havewand("cancellation")) != NONE && (cancelled = 10) && !(itemis(obj, WORTHLESS))) {
-	if (streq(monster, "violet fungi") || streq(monster, "venus flytrap")) {
-	    beingheld = false;
-	}
+        (streq(monster, "wraith") || streq(monster, "vampire") || streq(monster, "floating eye") ||
+         streq(monster, "ice monster") || streq(monster, "leprechaun") || streq(monster, "violet fungi") ||
+         streq(monster, "venus flytrap")) &&
+        (obj = havewand("cancellation")) != NONE && (cancelled = 10) && !(itemis(obj, WORTHLESS))) {
+        if (streq(monster, "violet fungi") || streq(monster, "venus flytrap")) {
+            beingheld = false;
+        }
 
-	return (point(obj, mdir));
+        return (point(obj, mdir));
     }
 
     if (((die_in(3) && live_for(1)) || (turns == 0 && streq(monster, "floating eye")) ||
-	 (turns == 0 && streq(monster, "ice monster"))) &&
-	mdir != NONE &&
-	(((obj = havewand("magic missile")) != NONE && turns > 0) || ((obj = havewand("striking")) != NONE && turns == 0)) &&
-	!(itemis(obj, WORTHLESS))) {
-	return (point(obj, mdir));
+         (turns == 0 && streq(monster, "ice monster"))) &&
+        mdir != NONE &&
+        (((obj = havewand("magic missile")) != NONE && turns > 0) || ((obj = havewand("striking")) != NONE && turns == 0)) &&
+        !(itemis(obj, WORTHLESS))) {
+        return (point(obj, mdir));
     }
 
     /*
@@ -959,9 +959,9 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (confused && !beingheld && (!on(DOOR) || turns < 1) && !streq(monster, "dragon") &&
-	((die_in(1) && Hp + Explev / 2 + 3 < Hpmax) || chicken) && runaway()) {
-	display("Run away! Run away!");
-	return (1);
+        ((die_in(1) && Hp + Explev / 2 + 3 < Hpmax) || chicken) && runaway()) {
+        display("Run away! Run away!");
+        return (1);
     }
 
     /*
@@ -971,9 +971,9 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!confused && !beingheld && !streq(monster, "dragon") && (mdir < 0 || turns < 5) &&
-	(((adj > 1 || live_for(1)) && die_in(4) && !canrun())) && unpin()) {
-	display("Unpinning!!!");
-	return (1);
+        (((adj > 1 || live_for(1)) && die_in(4) && !canrun())) && unpin()) {
+        display("Unpinning!!!");
+        return (1);
     }
 
     /*
@@ -981,7 +981,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (turns > 0 && die_in(3) && lightroom()) {
-	return (1);
+        return (1);
     }
 
     /*
@@ -989,7 +989,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if ((live_for(5) || turns > 1) && shootindark()) {
-	return (1);
+        return (1);
     }
 
     /*
@@ -998,10 +998,10 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (live_for(2) && (Level > 8 || streq(monster, "rattlesnake") || streq(monster, "giant ant")) && mdir != NONE && on(ROOM) &&
-	mdist < 6 && ((obj = unknown(wand)) != NONE) && (!used(inven[obj].str)) && !(itemis(obj, WORTHLESS))) {
-	point(obj, mdir);
-	usesynch = false;
-	return (1);
+        mdist < 6 && ((obj = unknown(wand)) != NONE) && (!used(inven[obj].str)) && !(itemis(obj, WORTHLESS))) {
+        point(obj, mdir);
+        usesynch = false;
+        return (1);
     }
 
     /*
@@ -1009,10 +1009,10 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!alert && !lyinginwait && turns > 0) {
-	command(T_FIGHTING, "s");
-	dwait(D_BATTLE, __func__, "Waiting to see if he is awake");
-	lyinginwait = true;
-	return (1);
+        command(T_FIGHTING, "s");
+        dwait(D_BATTLE, __func__, "Waiting to see if he is awake");
+        lyinginwait = true;
+        return (1);
     }
 
     /*
@@ -1021,28 +1021,28 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if ((streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "floating eye") ||
-	 streq(monster, "ice monster") || streq(monster, "giant ant") || streq(monster, "rattlesnake") ||
-	 streq(monster, "wraith") || streq(monster, "vampire") || streq(monster, "centaur") || /* DR UTexas 21 Jan 84 */
-	 die_in(1 + k_arch / 20) || ammo > SAVEARROWS + 5 - k_arch / 10) &&
-	(obj = havemissile()) != NONE) {
-	/* Move into position */
-	if ((!alert || mdir < 0) && turns > 0 && archmonster(m, 1)) {
-	    return (1);
-	}
+         streq(monster, "ice monster") || streq(monster, "giant ant") || streq(monster, "rattlesnake") ||
+         streq(monster, "wraith") || streq(monster, "vampire") || streq(monster, "centaur") || /* DR UTexas 21 Jan 84 */
+         die_in(1 + k_arch / 20) || ammo > SAVEARROWS + 5 - k_arch / 10) &&
+        (obj = havemissile()) != NONE) {
+        /* Move into position */
+        if ((!alert || mdir < 0) && turns > 0 && archmonster(m, 1)) {
+            return (1);
+        }
 
-	/* If in position */
-	if (!on(HALL) && mdir != NONE && turns > 0) {
-	    int bow;
+        /* If in position */
+        if (!on(HALL) && mdir != NONE && turns > 0) {
+            int bow;
 
-	    /* Wield the bow if we have time */
-	    if (!cursedweapon && !wielding(thrower) && turns > 4 && (bow = havebow(1, NOPRINT)) != NONE && wield(bow)) {
-		return (1);
-	    }
+            /* Wield the bow if we have time */
+            if (!cursedweapon && !wielding(thrower) && turns > 4 && (bow = havebow(1, NOPRINT)) != NONE && wield(bow)) {
+                return (1);
+            }
 
-	    /* And shoot! */
-	    throw(obj, mdir);
-	    return (1);
-	}
+            /* And shoot! */
+            throw(obj, mdir);
+            return (1);
+        }
     }
 
     /*
@@ -1050,8 +1050,8 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (!cursedweapon && wielding(thrower) && handleweapon()) {
-	dwait(D_BATTLE, __func__, "Switching to 3rd sword");
-	return (1);
+        dwait(D_BATTLE, __func__, "Switching to 3rd sword");
+        return (1);
     }
 
     /*
@@ -1075,7 +1075,7 @@ tostuff(void)
 
     /* If we don't see anything (or don't care), return failure */
     if (slistlen == 0 || (Level == 1 && have(amulet) != NONE)) {
-	return (0);
+        return (0);
     }
 
     /*
@@ -1091,33 +1091,33 @@ tostuff(void)
      */
 
     for (i = 0, which = NONE, closest = 999; i < slistlen; i++) {
-	if (!onrc(USELESS, slist[i].srow, slist[i].scol) ||
-	    (droppedscare && objcount < maxobj && !onrc(SCAREM, slist[i].srow, slist[i].scol))) {
-	    dist = max(abs(slist[i].srow - atrow), abs(slist[i].scol - atcol));
+        if (!onrc(USELESS, slist[i].srow, slist[i].scol) ||
+            (droppedscare && objcount < maxobj && !onrc(SCAREM, slist[i].srow, slist[i].scol))) {
+            dist = max(abs(slist[i].srow - atrow), abs(slist[i].scol - atcol));
 
-	    /* Ignore Junk */
-	    if (onrc(USELESS, slist[i].srow, slist[i].scol) && (!onrc(SCAREM, slist[i].srow, slist[i].scol))) {
-		dist = ROGINFINITY;
-	    }
+            /* Ignore Junk */
+            if (onrc(USELESS, slist[i].srow, slist[i].scol) && (!onrc(SCAREM, slist[i].srow, slist[i].scol))) {
+                dist = ROGINFINITY;
+            }
 
-	    /* make scaremonster infinity when we don't need it */
-	    if (onrc(SCAREM, slist[i].srow, slist[i].scol)) {
-		if (Hp > percent(Hpmax, 80)) {
-		    dist = ROGINFINITY;
-		}
-	    }
+            /* make scaremonster infinity when we don't need it */
+            if (onrc(SCAREM, slist[i].srow, slist[i].scol)) {
+                if (Hp > percent(Hpmax, 80)) {
+                    dist = ROGINFINITY;
+                }
+            }
 
-	    /* If this is the closest item, save its distance and index */
-	    if (dist < closest) {
-		closest = dist;
-		which = i;
-	    }
-	}
+            /* If this is the closest item, save its distance and index */
+            if (dist < closest) {
+                closest = dist;
+                which = i;
+            }
+        }
     }
 
     /* Could not find anything worth picking up, return failure */
     if (which < 0) {
-	return (0);
+        return (0);
     }
 
     /* Found something, save its location and type in registers */
@@ -1127,35 +1127,35 @@ tostuff(void)
 
     /* We can always pick up more gold */
     if (what == gold) {
-	return (gotowards(wrow, wcol, 0));
+        return (gotowards(wrow, wcol, 0));
     }
 
     /* Have space in our pack, go get it */
     if (objcount < maxobj) {
-	return (gotowards(wrow, wcol, 0));
+        return (gotowards(wrow, wcol, 0));
     }
 
     /* No space in pack and we cannot drop something here, fail */
     if (on(STUFF | DOOR | TRAP | STAIRS)) {
-	return (0);
+        return (0);
     }
 
     /* Must drop something, pick least valuable item to drop */
     for (worst = NONE, worstval = 9999, i = 0; i < invcount; i++) {
-	if (inven[i].count && !itemis(i, INUSE) && (w = worth(i)) < worstval) {
-	    worst = i;
-	    worstval = w;
-	}
+        if (inven[i].count && !itemis(i, INUSE) && (w = worth(i)) < worstval) {
+            worst = i;
+            worstval = w;
+        }
 
-	/* Once we have found a totally useless item, stop looking */
-	if (worstval == 0) {
-	    break;
-	}
+        /* Once we have found a totally useless item, stop looking */
+        if (worstval == 0) {
+            break;
+        }
     }
 
     /* Found an item, drop it */
     if (worst != NONE) {
-	return (drop(worst));
+        return (drop(worst));
     }
 
     /* Pack is full and we can't find something to drop, fail */
@@ -1173,36 +1173,36 @@ fightinvisible(void)
 
     /* Count down the time since we were last hit by a stalker */
     if (--beingstalked < 0) {
-	return (beingstalked = 0);
+        return (beingstalked = 0);
     }
 
     /* Can we teleport out of here? */
     if (Hp < INVDAM && beingstalked > INVPRES && (obj = havenamed(Scroll, "teleport")) != NONE && reads(obj)) {
-	beingstalked = INVPRES - 1;
-	return (1);
+        beingstalked = INVPRES - 1;
+        return (1);
     }
 
     /* Can we quaff a potion of see invisible? */
     if ((obj = havenamed(potion, "see invisible")) != NONE && quaff(obj)) {
-	beingstalked = 0;
-	return (1);
+        beingstalked = 0;
+        return (1);
     }
 
     /* If we have some time, try putting on a ring of see invisible */
     if (Hp > (INVDAM * 3 / 2) && beingstalked > INVLURK && findring("see invisible")) {
-	return (1);
+        return (1);
     }
 
     /* If we can bail out to the next level, do so */
     if (((beingstalked < INVPRES && Hp < (INVDAM * 2)) || (beingstalked >= INVPRES && Hp < (INVDAM * 3))) &&
-	godownstairs(RUNNING)) {
-	display("Running like hell from an invisible stalker...");
-	return (1);
+        godownstairs(RUNNING)) {
+        display("Running like hell from an invisible stalker...");
+        return (1);
     }
 
     /* Nothing worth doing, but he is around somewhere */
     if (beingstalked <= INVPRES) {
-	return (0);
+        return (0);
     }
 
     /* Must fight him 'mano a mano', tell the user (who cant see him either) */
@@ -1210,42 +1210,42 @@ fightinvisible(void)
 
     /* Record the monster type (for didhit and didmiss, see mess.c) */
     if (version < RV53A) {
-	lastmonster = ('I' - 'A' + 1);
+        lastmonster = ('I' - 'A' + 1);
     } else {
-	lastmonster = ('P' - 'A' + 1);
+        lastmonster = ('P' - 'A' + 1);
     }
 
     /* Count how many orthogonal moves we can make */
     for (dir = 0; dir < 8; dir++) {
-	if (atdrow(dir) > 0 && atdrow(dir) < R - 1 && if_onrc(CANGO, atdrow(dir), atdcol(dir)) &&
-	    if_onrc(CANGO, atdrow(dir), atcol) && if_onrc(CANGO, atrow, atdcol(dir))) {
-	    liberties++;
-	    lastdir = dir;
-	}
+        if (atdrow(dir) > 0 && atdrow(dir) < R - 1 && if_onrc(CANGO, atdrow(dir), atdcol(dir)) &&
+            if_onrc(CANGO, atdrow(dir), atcol) && if_onrc(CANGO, atrow, atdcol(dir))) {
+            liberties++;
+            lastdir = dir;
+        }
     }
 
     /* If can only go two ways, then go back and forth (will hit) */
     if (liberties == 1 || liberties == 2) {
-	command(T_FIGHTING, "%c%c", keydir[lastdir], keydir[(lastdir + 4) & 7]);
-	return (1);
+        command(T_FIGHTING, "%c%c", keydir[lastdir], keydir[(lastdir + 4) & 7]);
+        return (1);
 
-	/* Try to get away, usually gets to a square with only 2 liberties */
+        /* Try to get away, usually gets to a square with only 2 liberties */
     } else if (runaway()) {
-	return (1);
+        return (1);
     }
 
     /* Else run two and then double back on him. If that will */
     /* not work, run in a circle (will hit one out of 4)      */
     for (dir = 0; dir < 8; dir += 2) {
-	if ((if_onrc(CANGO, atdrow(dir), atdcol(dir))) && (if_onrc(CANGO, atrow + 2 * deltr[dir], atcol + 2 * deltc[dir]))) {
-	    break;
-	}
+        if ((if_onrc(CANGO, atdrow(dir), atdcol(dir))) && (if_onrc(CANGO, atrow + 2 * deltr[dir], atcol + 2 * deltc[dir]))) {
+            break;
+        }
     }
 
     if (dir > 7) {
-	command(T_FIGHTING, "hjlk");
+        command(T_FIGHTING, "hjlk");
     } else {
-	command(T_FIGHTING, "%c%c%c", keydir[dir], keydir[dir], keydir[(dir + 4) & 7]);
+        command(T_FIGHTING, "%c%c%c", keydir[dir], keydir[dir], keydir[(dir + 4) & 7]);
     }
 
     return (1);
@@ -1268,32 +1268,32 @@ archery(void)
     char *monster;
 
     for (m = 0; m < mlistlen; m++) { /* Find a sleeping monster */
-	monster = monname(mlist[m].chr);
+        monster = monname(mlist[m].chr);
 
-	/*
-	 * If he is not awake and either
-	 *   we are much stronger than he is or
-	 *   he is a known target for archery and
-	 * we have enough arrows to wipe this dude out and
-	 * we have food or he is a leprechaun and we arent hungry yet
-	 *
-	 * Then try calling archmonster to move to the right place.
-	 */
+        /*
+         * If he is not awake and either
+         *   we are much stronger than he is or
+         *   he is a known target for archery and
+         * we have enough arrows to wipe this dude out and
+         * we have food or he is a leprechaun and we arent hungry yet
+         *
+         * Then try calling archmonster to move to the right place.
+         */
 
-	if (mlist[m].q != AWAKE && gplushit != NONE && !(mlist[m].q == HELD && Hp < Hpmax) && /* DR UTexas 26 Jan 84 */
-	    (maxhit(m) > Hp / 3 || streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "floating eye") ||
-	     streq(monster, "giant ant") || streq(monster, "rattlesnake") || streq(monster, "centaur") ||
-	     streq(monster, "ice monster")) &&
-	    (ammo >= (mtk = monatt[mlist[m].chr - 'A'].mtokill - gplushit)) &&
-	    (larder > 0 || ((streq(monster, "leprechaun") && !hungry()) || streq(monster, "nymph")))) {
-	    dwait(D_BATTLE, __func__, "Arching at %c at (%d,%d)", mlist[m].chr, mlist[m].mrow, mlist[m].mcol);
+        if (mlist[m].q != AWAKE && gplushit != NONE && !(mlist[m].q == HELD && Hp < Hpmax) && /* DR UTexas 26 Jan 84 */
+            (maxhit(m) > Hp / 3 || streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "floating eye") ||
+             streq(monster, "giant ant") || streq(monster, "rattlesnake") || streq(monster, "centaur") ||
+             streq(monster, "ice monster")) &&
+            (ammo >= (mtk = monatt[mlist[m].chr - 'A'].mtokill - gplushit)) &&
+            (larder > 0 || ((streq(monster, "leprechaun") && !hungry()) || streq(monster, "nymph")))) {
+            dwait(D_BATTLE, __func__, "Arching at %c at (%d,%d)", mlist[m].chr, mlist[m].mrow, mlist[m].mcol);
 
-	    if (archmonster(m, mtk)) {
-		return (1);
-	    }
+            if (archmonster(m, mtk)) {
+                return (1);
+            }
 
-	    dwait(D_BATTLE, __func__, "Archmonster failed in archery");
-	}
+            dwait(D_BATTLE, __func__, "Archmonster failed in archery");
+        }
     }
 
     return (0);
@@ -1302,9 +1302,9 @@ archery(void)
 /*
  * pickupafter: Go stand on square where the monster used to be.
  *              If (s)he left something behind (evens just arrows
- *		that missed) we will find it and pick it up.
+ *              that missed) we will find it and pick it up.
  *
- * Bug:		Sometimes goes the long way around and doesnt see things.
+ * Bug:         Sometimes goes the long way around and doesnt see things.
  */
 
 static int
@@ -1312,13 +1312,13 @@ pickupafter(void)
 {
     /* If no goal */
     if (agoalr < 0 || agoalc < 0) {
-	return (0);
+        return (0);
     }
 
     /* If on goal */
     if (atrow == agoalr && atcol == agoalc) {
-	agoalr = agoalc = NONE;
-	return (0);
+        agoalr = agoalc = NONE;
+        return (0);
     }
 
     /* Else go for it */
@@ -1338,7 +1338,7 @@ dropjunk(void)
     int obj;
 
     if ((obj = haveuseless()) != NONE && (gotocorner() || throw(obj, 7))) {
-	return (1);
+        return (1);
     }
 
     return (0);

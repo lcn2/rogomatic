@@ -113,9 +113,9 @@ typedef enum { false = 0, true = 1 } bool;
 #      define PAD (0)
 #    else
 #      if defined(KILOPAD)
-#	define PAD (1024)
+#        define PAD (1024)
 #      else
-#	define PAD (1)
+#        define PAD (1)
 #      endif
 #    endif
 #  endif
@@ -372,7 +372,7 @@ typedef enum { false = 0, true = 1 } bool;
 #  define percent(v, p) (((v) * (p)) / 100)
 #  define SKIPARG        \
       while (*++(*argv)) \
-	  ;              \
+          ;              \
       --(*argv)
 #  define SKIPDIG(s)        \
       while (ISDIGIT(*(s))) \
@@ -382,10 +382,10 @@ typedef enum { false = 0, true = 1 } bool;
       (s)++
 #  define SKIPTO(c, s)                \
       {                               \
-	  while (*(s) && *(s) != (c)) \
-	      (s)++;                  \
-	  if (*(s) == (c))            \
-	      (s)++;                  \
+          while (*(s) && *(s) != (c)) \
+              (s)++;                  \
+          if (*(s) == (c))            \
+              (s)++;                  \
       }
 
 /*
@@ -415,10 +415,10 @@ typedef enum { false = 0, true = 1 } bool;
  * The column c, must be in 1/2 open interval: [0, C)
  *
  * For a valid r and c location:
- *	true
+ *      true
  *
  * else:
- *	false
+ *      false
  */
 #  define valrc(r, c) (((r) >= 0) && ((r) < R) && ((c) >= 0) && ((c) < C))
 
@@ -428,10 +428,10 @@ typedef enum { false = 0, true = 1 } bool;
  * The linear r_c, must be in 1/2 open interval: [0, R_C)
  *
  * For a valid r_c location:
- *	true
+ *      true
  *
  * else:
- *	false
+ *      false
  */
 #  define valr_c(r_c) (((r_c) >= 0) && ((r_c) < R_C))
 
@@ -439,24 +439,24 @@ typedef enum { false = 0, true = 1 } bool;
  * onrc (attribute,r,c) - test if a screen map location has certain attribute bit(s) set
  *
  * For a valid r and c location:
- *	screen map at a given location, scrmap[r][c], masked with attribute
+ *      screen map at a given location, scrmap[r][c], masked with attribute
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define onrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                    \
-	   ? ((attribute) & scrmap[(r)][(c)])                                                                             \
-	   : (quit(1, ERROR_FMT "onrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? ((attribute) & scrmap[(r)][(c)])                                                                             \
+           : (quit(1, ERROR_FMT "onrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_onrc (attribute,r,c) - test if a screen map location has certain attribute bit(s) set - no ERROR
  *
  * For a valid r and c location:
- *	screen map at a given location, scrmap[r][c], masked with attribute
+ *      screen map at a given location, scrmap[r][c], masked with attribute
  *
  * else:
- *	0
+ *      0
  */
 #  define if_onrc(attribute, r, c) (valrc((r), (c)) ? ((attribute) & scrmap[(r)][(c)]) : 0)
 
@@ -464,25 +464,25 @@ typedef enum { false = 0, true = 1 } bool;
  * on (attribute) - test if current screen map location has certain attribute bit(s) set
  *
  * For a valid current position:
- *	current screen map location, scrmap[atlow][atcol], masked with attribute
+ *      current screen map location, scrmap[atlow][atcol], masked with attribute
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define on(attribute)                                                                                                          \
       (valrc((atrow), (atcol))                                                                                                   \
-	   ? ((attribute) & scrmap[(atrow)][(atcol)])                                                                            \
-	   : (quit(1, ERROR_FMT "on(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
-	      0))
+           ? ((attribute) & scrmap[(atrow)][(atcol)])                                                                            \
+           : (quit(1, ERROR_FMT "on(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
+              0))
 
 /*
  * if_on (attribute) - test if current screen map location has certain attribute bit(s) set - no ERROR
  *
  * For a valid current position:
- *	current screen map location, scrmap[atlow][atcol], masked with attribute
+ *      current screen map location, scrmap[atlow][atcol], masked with attribute
  *
  * else:
- *	0
+ *      0
  */
 #  define if_on(attribute) (valrc((atrow), (atcol)) ? ((attribute) & scrmap[(atrow)][(atcol)]) : 0)
 
@@ -490,24 +490,24 @@ typedef enum { false = 0, true = 1 } bool;
  * seerc (character,r,c) - test if a given screen location is a given character
  *
  * For a valid r and c location:
- *	test if a given character is at a given screen[r][c] location
+ *      test if a given character is at a given screen[r][c] location
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define seerc(character, r, c)                                                                                               \
       (valrc((r), (c))                                                                                                         \
-	   ? ((character) == screen[(r)][(c)])                                                                                 \
-	   : (quit(1, ERROR_FMT "seerc('%c',%d,%d) out of range\n", ERROR_ARGS, (character), (r), (c)), not_reached(), false))
+           ? ((character) == screen[(r)][(c)])                                                                                 \
+           : (quit(1, ERROR_FMT "seerc('%c',%d,%d) out of range\n", ERROR_ARGS, (character), (r), (c)), not_reached(), false))
 
 /*
  * if_seerc (character,r,c) - test if a given screen location is a given character - no ERROR
  *
  * For a valid r and c location:
- *	test if a given character is at a given screen[r][c] location
+ *      test if a given character is at a given screen[r][c] location
  *
  * else:
- *	false
+ *      false
  */
 #  define if_seerc(character, r, c) (valrc((r), (c)) ? ((character) == screen[(r)][(c)]) : false)
 
@@ -515,25 +515,25 @@ typedef enum { false = 0, true = 1 } bool;
  * see (character) - test if the current screen location is a given character
  *
  * For a valid r and c location:
- *	test if a given character is at the current screen[atrow][atcol] position
+ *      test if a given character is at the current screen[atrow][atcol] position
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define see(character)                                                                                                          \
       (valrc((atrow), (atcol))                                                                                                    \
-	   ? ((character) == screen[(atrow)][(atcol)])                                                                            \
-	   : (quit(1, ERROR_FMT "see('%c') at (%d,%d) out of range\n", ERROR_ARGS, (character), (atrow), (atcol)), not_reached(), \
-	      false))
+           ? ((character) == screen[(atrow)][(atcol)])                                                                            \
+           : (quit(1, ERROR_FMT "see('%c') at (%d,%d) out of range\n", ERROR_ARGS, (character), (atrow), (atcol)), not_reached(), \
+              false))
 
 /*
  * if_see (character) - test if the current screen location is a given character - no ERROR
  *
  * For a valid r and c location:
- *	test if a given character is at the current screen[atrow][atcol] position
+ *      test if a given character is at the current screen[atrow][atcol] position
  *
  * else:
- *	false
+ *      false
  */
 #  define if_see(character) (valrc((atrow), (atcol)) ? ((character) == screen[(atrow)][(atcol)]) : false)
 
@@ -541,24 +541,24 @@ typedef enum { false = 0, true = 1 } bool;
  * setrc (attribute,r,c) - set attribute bit(s) at a given screen map location
  *
  * For a valid r and c location:
- *	set attribute bit(s) at a given screen map location, scrmap[r][c]
+ *      set attribute bit(s) at a given screen map location, scrmap[r][c]
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define setrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                     \
-	   ? (scrmap[r][c] |= (attribute))                                                                                 \
-	   : (quit(1, ERROR_FMT "seerc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? (scrmap[r][c] |= (attribute))                                                                                 \
+           : (quit(1, ERROR_FMT "seerc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_setrc (attribute,r,c) - set attribute bit(s) at a given screen map location - no ERROR
  *
  * For a valid r and c location:
- *	set attribute bit(s) at a given screen map location, scrmap[r][c]
+ *      set attribute bit(s) at a given screen map location, scrmap[r][c]
  *
  * else:
- *	0
+ *      0
  */
 #  define if_setrc(attribute, r, c) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (attribute)) : 0)
 
@@ -566,25 +566,25 @@ typedef enum { false = 0, true = 1 } bool;
  * set (attribute) - set attribute bit(s) at the current screen map location
  *
  * For a valid r and c location:
- *	set attribute bit(s) at the current screen map location, scrmap[atlow][atcol]
+ *      set attribute bit(s) at the current screen map location, scrmap[atlow][atcol]
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define set(attribute)                                                                                                          \
       (valrc((atrow), (atcol))                                                                                                    \
-	   ? (scrmap[atrow][atcol] |= (attribute))                                                                                \
-	   : (quit(1, ERROR_FMT "set(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
-	      0))
+           ? (scrmap[atrow][atcol] |= (attribute))                                                                                \
+           : (quit(1, ERROR_FMT "set(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
+              0))
 
 /*
  * if_set (attribute) - set attribute bit(s) at the current screen map location - no ERROR
  *
  * For a valid r and c location:
- *	set attribute bit(s) at the current screen map location, scrmap[atlow][atcol]
+ *      set attribute bit(s) at the current screen map location, scrmap[atlow][atcol]
  *
  * else:
- *	0
+ *      0
  */
 #  define if_set(attribute) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (attribute)) : 0)
 
@@ -592,24 +592,24 @@ typedef enum { false = 0, true = 1 } bool;
  * unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location
  *
  * For a valid r and c location:
- *	clear attribute bit(s) at a given screen map location, scrmap[r][c]
+ *      clear attribute bit(s) at a given screen map location, scrmap[r][c]
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define unsetrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                       \
-	   ? (scrmap[(r)][(c)] &= ~(attribute))                                                                              \
-	   : (quit(1, ERROR_FMT "unsetrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? (scrmap[(r)][(c)] &= ~(attribute))                                                                              \
+           : (quit(1, ERROR_FMT "unsetrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location - no ERROR
  *
  * For a valid r and c location:
- *	clear attribute bit(s) at a given screen map location, scrmap[r][c]
+ *      clear attribute bit(s) at a given screen map location, scrmap[r][c]
  *
  * else:
- *	0
+ *      0
  */
 #  define if_unsetrc(attribute, r, c) (valrc((r), (c)) ? (scrmap[(r)][(c)] &= ~(attribute)) : 0)
 
@@ -617,25 +617,25 @@ typedef enum { false = 0, true = 1 } bool;
  * unset (attribute) - clear attribute bit(s) at the current screen map location
  *
  * For a valid r and c location:
- *	clear attribute bit(s) at the current screen map location, scrmap[r][c]
+ *      clear attribute bit(s) at the current screen map location, scrmap[r][c]
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define unset(attribute)                                                                                             \
       (valrc((atrow), (atcol))                                                                                         \
-	   ? (scrmap[(atrow)][(atcol)] &= ~(attribute))                                                                \
-	   : (quit(1, ERROR_FMT "unsetrc(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), \
-	      not_reached(), 0))
+           ? (scrmap[(atrow)][(atcol)] &= ~(attribute))                                                                \
+           : (quit(1, ERROR_FMT "unsetrc(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), \
+              not_reached(), 0))
 
 /*
  * if_unset (attribute) - clear attribute bit(s) at the current screen map location - no ERROR
  *
  * For a valid r and c location:
- *	clear attribute bit(s) at the current screen map location, scrmap[r][c]
+ *      clear attribute bit(s) at the current screen map location, scrmap[r][c]
  *
  * else:
- *	0
+ *      0
  */
 #  define if_unset(attribute) (valrc((atrow), (atcol)) ? (scrmap[(atrow)][(atcol)] &= ~(attribute)) : 0)
 
@@ -650,10 +650,10 @@ typedef enum { false = 0, true = 1 } bool;
  * The direction, dir, must be in 1/2 open interval: [0, DNUM)
  *
  * For a valid direction:
- *	true
+ *      true
  *
  * else:
- *	false
+ *      false
  */
 #  define valdir(dir) (((dir) >= 0) && ((dir) < DNUM))
 
@@ -668,23 +668,23 @@ typedef enum { false = 0, true = 1 } bool;
  * atdrow (dir) - row number adjacent to the current location in a given direction
  *
  * For a valid direction:
- *	row number adjacent to the current location in a given direction
+ *      row number adjacent to the current location in a given direction
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define atdrow(dir)                                                                                         \
       (valdir((dir)) ? (atrow + deltr[(dir)])                                                                 \
-		     : (quit(1, ERROR_FMT "atdrow(%d) out of range\n", ERROR_ARGS, (dir)), not_reached(), 0))
+                     : (quit(1, ERROR_FMT "atdrow(%d) out of range\n", ERROR_ARGS, (dir)), not_reached(), 0))
 
 /*
  * is_atdrow (dir) - row number adjacent to the current location in a given direction - no ERROR
  *
  * For a valid direction:
- *	row number adjacent to the current location in a given direction
+ *      row number adjacent to the current location in a given direction
  *
  * else:
- *	0
+ *      0
  */
 #  define if_atdrow(dir) (valdir((dir)) ? (atrow + deltr[(dir)]) : 0)
 
@@ -692,23 +692,23 @@ typedef enum { false = 0, true = 1 } bool;
  * atdcol (dir) - column number adjacent to the current location in a given direction
  *
  * For a valid direction:
- *	column number adjacent to the current location in a given direction
+ *      column number adjacent to the current location in a given direction
  *
  * else:
- *	quit with ERROR message
+ *      quit with ERROR message
  */
 #  define atdcol(dir)                                                                                         \
       (valdir((dir)) ? (atcol + deltc[(dir)])                                                                 \
-		     : (quit(1, ERROR_FMT "atdcol(%d) out of range\n", ERROR_ARGS, (dir)), not_reached(), 0))
+                     : (quit(1, ERROR_FMT "atdcol(%d) out of range\n", ERROR_ARGS, (dir)), not_reached(), 0))
 
 /*
  * if_atdcol (dir) - column number adjacent to the current location in a given direction - no ERROR
  *
  * For a valid direction:
- *	column number adjacent to the current location in a given direction
+ *      column number adjacent to the current location in a given direction
  *
  * else:
- *	0
+ *      0
  */
 #  define if_atdcol(dir) (valdir((dir)) ? (atcol + deltc[(dir)]) : 0)
 
@@ -842,10 +842,10 @@ extern void levellog_append(char *reason);
 extern int genericinit(void);
 extern int gotowards(int r, int c, int running);
 extern int sleepvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd,
-		      int *cont __attribute__((__unused__)));
+                      int *cont __attribute__((__unused__)));
 extern int setpsd(int print);
 extern int downvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd,
-		     int *cont __attribute__((__unused__)));
+                     int *cont __attribute__((__unused__)));
 extern int expruninit(void);
 extern int exprunvalue(int r, int c, int depth, int *val, int *avd, int *cont);
 extern int expunpininit(void);

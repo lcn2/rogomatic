@@ -72,18 +72,18 @@ findfake(char *string, stuff item_type)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if (streq(dbase[i].fakename, string) && (dbase[i].item_type == item_type)) {
-	    return (i);
-	} else {
-	    if (dbase[i].pack_index != -1) {
-		if (inven[dbase[i].pack_index].type != dbase[i].item_type) {
-		    dbase[i].pack_index = -1;
-		} else if (!(streq(inven[dbase[i].pack_index].str, dbase[i].fakename) ||
-			     streq(inven[dbase[i].pack_index].str, dbase[i].realname))) {
-		    dbase[i].pack_index = -1;
-		}
-	    }
-	}
+        if (streq(dbase[i].fakename, string) && (dbase[i].item_type == item_type)) {
+            return (i);
+        } else {
+            if (dbase[i].pack_index != -1) {
+                if (inven[dbase[i].pack_index].type != dbase[i].item_type) {
+                    dbase[i].pack_index = -1;
+                } else if (!(streq(inven[dbase[i].pack_index].str, dbase[i].fakename) ||
+                             streq(inven[dbase[i].pack_index].str, dbase[i].realname))) {
+                    dbase[i].pack_index = -1;
+                }
+            }
+        }
     }
 
     return (NOTFOUND);
@@ -99,9 +99,9 @@ findentry(char *string)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string))) {
-	    return (i);
-	}
+        if (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string))) {
+            return (i);
+        }
     }
 
     return (NOTFOUND);
@@ -119,10 +119,10 @@ findentry_getfakename(char *string, stuff item_type)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if ((dbase[i].item_type == item_type) &&
-	    (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string)))) {
-	    return (dbase[i].fakename);
-	}
+        if ((dbase[i].item_type == item_type) &&
+            (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string)))) {
+            return (dbase[i].fakename);
+        }
     }
 
     return ("");
@@ -140,10 +140,10 @@ findentry_getrealname(char *string, stuff item_type)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if ((dbase[i].item_type == item_type) &&
-	    (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string)))) {
-	    return (dbase[i].realname);
-	}
+        if ((dbase[i].item_type == item_type) &&
+            (streq(dbase[i].fakename, string) || (*dbase[i].realname && streq(dbase[i].realname, string)))) {
+            return (dbase[i].realname);
+        }
     }
 
     return ("");
@@ -157,12 +157,12 @@ void
 addobj(char *codename, int pack_index, stuff item_type)
 {
     if (findfake(codename, item_type) == NOTFOUND) {
-	dbase[datalen].pack_index = pack_index;
-	dbase[datalen].item_type = item_type;
-	memset(dbase[datalen].fakename, 0, sizeof(dbase[datalen].fakename));
-	strlcpy(dbase[datalen].fakename, codename, sizeof(dbase[datalen].fakename));
-	memset(dbase[datalen].realname, 0, sizeof(dbase[datalen].realname));
-	datalen++;
+        dbase[datalen].pack_index = pack_index;
+        dbase[datalen].item_type = item_type;
+        memset(dbase[datalen].fakename, 0, sizeof(dbase[datalen].fakename));
+        strlcpy(dbase[datalen].fakename, codename, sizeof(dbase[datalen].fakename));
+        memset(dbase[datalen].realname, 0, sizeof(dbase[datalen].realname));
+        datalen++;
     }
 }
 
@@ -177,7 +177,7 @@ useobj(char *string)
     int i = findentry(string);
 
     if (i != NOTFOUND) {
-	dbase[i].used = true;
+        dbase[i].used = true;
     }
 }
 
@@ -195,21 +195,21 @@ infername(char *codename, char *name, stuff item_type)
     i = findfake(codename, item_type);
 
     if (i == NOTFOUND) {
-	dbase[datalen].item_type = item_type;
-	memset(dbase[datalen].fakename, 0, sizeof(dbase[datalen].fakename));
-	strlcpy(dbase[datalen].fakename, codename, sizeof(dbase[datalen].fakename));
-	memset(dbase[datalen].realname, 0, sizeof(dbase[datalen].realname));
-	strlcpy(dbase[datalen].realname, name, sizeof(dbase[datalen].realname));
-	datalen++;
+        dbase[datalen].item_type = item_type;
+        memset(dbase[datalen].fakename, 0, sizeof(dbase[datalen].fakename));
+        strlcpy(dbase[datalen].fakename, codename, sizeof(dbase[datalen].fakename));
+        memset(dbase[datalen].realname, 0, sizeof(dbase[datalen].realname));
+        strlcpy(dbase[datalen].realname, name, sizeof(dbase[datalen].realname));
+        datalen++;
     } else {
-	if (*dbase[i].realname && strcmp(dbase[i].realname, name)) {
-	    dwait(D_ERROR, __func__, "codename: %s dbase[%d].fakename: %s dbase[%d].realname: %s != name: %s",
-		  (codename == NULL ? "((NULL))" : codename), i, (dbase[i].fakename[0] == '\0' ? "((empty))" : dbase[i].fakename),
-		  i, (dbase[i].realname[0] == '\0' ? "((empty))" : dbase[i].realname), (name == NULL ? "((NULL))" : name));
-	} else {
-	    memset(dbase[i].realname, 0, sizeof(dbase[i].realname));
-	    strlcpy(dbase[i].realname, name, sizeof(dbase[i].realname));
-	}
+        if (*dbase[i].realname && strcmp(dbase[i].realname, name)) {
+            dwait(D_ERROR, __func__, "codename: %s dbase[%d].fakename: %s dbase[%d].realname: %s != name: %s",
+                  (codename == NULL ? "((NULL))" : codename), i, (dbase[i].fakename[0] == '\0' ? "((empty))" : dbase[i].fakename),
+                  i, (dbase[i].realname[0] == '\0' ? "((empty))" : dbase[i].realname), (name == NULL ? "((NULL))" : name));
+        } else {
+            memset(dbase[i].realname, 0, sizeof(dbase[i].realname));
+            strlcpy(dbase[i].realname, name, sizeof(dbase[i].realname));
+        }
     }
 }
 
@@ -223,9 +223,9 @@ used(char *codename)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if (streq(dbase[i].fakename, codename)) {
-	    return (dbase[i].used);
-	}
+        if (streq(dbase[i].fakename, codename)) {
+            return (dbase[i].used);
+        }
     }
     return false;
 }
@@ -240,9 +240,9 @@ know(char *name)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	if (*dbase[i].realname && streq(dbase[i].realname, name)) {
-	    return (true);
-	}
+        if (*dbase[i].realname && streq(dbase[i].realname, name)) {
+            return (true);
+        }
     }
 
     return (false);
@@ -258,8 +258,8 @@ dumpdatabase(void)
     int i;
 
     for (i = 0; i < datalen; i++) {
-	at(i + 1, 0);
-	printw("%02d %c|%01d|%01d %-32s %02d '%s'", i, (dbase[i].pack_index != -1) ? LETTER(dbase[i].pack_index) : ' ',
-	       dbase[i].item_type, dbase[i].used, dbase[i].realname, i, dbase[i].fakename);
+        at(i + 1, 0);
+        printw("%02d %c|%01d|%01d %-32s %02d '%s'", i, (dbase[i].pack_index != -1) ? LETTER(dbase[i].pack_index) : ' ',
+               dbase[i].item_type, dbase[i].used, dbase[i].realname, i, dbase[i].fakename);
     }
 }

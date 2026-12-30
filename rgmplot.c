@@ -90,30 +90,30 @@ main(int argc, char *argv[])
 
     /* Get the options */
     while (--argc > 0 && (*++argv)[0] == '-') {
-	while (*++(*argv)) {
-	    switch (**argv) {
-	    case 'c':
-		creative = true;
-		break; /* List creative games */
-	    case 'a':
-		doavg++;
-		break; /* Print average */
-	    default:
-		printf("Usage: rgmplot [-ac] [mininum]\n");
-		exit(1);
-	    }
-	}
+        while (*++(*argv)) {
+            switch (**argv) {
+            case 'c':
+                creative = true;
+                break; /* List creative games */
+            case 'a':
+                doavg++;
+                break; /* Print average */
+            default:
+                printf("Usage: rgmplot [-ac] [mininum]\n");
+                exit(1);
+            }
+        }
     }
 
     if (argc > 0) {
-	minscore = atoi(argv[0]);
+        minscore = atoi(argv[0]);
     }
 
     /*  Print out the header */
     printf("\t\t   Scatter Plot of Rog-O-Matic Scores versus time\n\n");
 
     if (minscore > 0) {
-	printf("\t\t              Scores greater than %d\n\n", minscore);
+        printf("\t\t              Scores greater than %d\n\n", minscore);
     }
 
     printf("\t\t0      2000      4000      6000      8000     10000\n");
@@ -124,79 +124,79 @@ main(int argc, char *argv[])
 
     /* While more scores do action for each score */
     while (getscore(&mm, &dd, &yy, player, &score, &creative) != EOF) {
-	/* Change days, overprint the average for day, rolling avg */
-	if ((dd != lastday || mm != lastmon || yy != lastyy) && lastday > 0) {
-	    if (doavg) {
-		rsum = *sum;
-		rnum = *num;
+        /* Change days, overprint the average for day, rolling avg */
+        if ((dd != lastday || mm != lastmon || yy != lastyy) && lastday > 0) {
+            if (doavg) {
+                rsum = *sum;
+                rnum = *num;
 
-		for (i = 1; i < AVLEN; i++) {
-		    rsum += sum[i];
-		    rnum += num[i];
-		}
+                for (i = 1; i < AVLEN; i++) {
+                    rsum += sum[i];
+                    rnum += num[i];
+                }
 
-		davg = SCALE((*num > 0) ? (*sum / *num) : 0);
-		ravg = SCALE((rnum > 0) ? (rsum / rnum) : 0);
+                davg = SCALE((*num > 0) ? (*sum / *num) : 0);
+                ravg = SCALE((rnum > 0) ? (rsum / rnum) : 0);
 
-		/* Roll the daily average statistics */
-		for (i = AVLEN - 1; i > 0; i--) {
-		    sum[i] = sum[i - 1];
-		    num[i] = num[i - 1];
-		}
+                /* Roll the daily average statistics */
+                for (i = AVLEN - 1; i > 0; i--) {
+                    sum[i] = sum[i - 1];
+                    num[i] = num[i - 1];
+                }
 
-		*sum = *num = 0;
+                *sum = *num = 0;
 
-		/* Print a '*' for the daily average */
-		if (davg > 0 && davg < WIDTH) {
-		    plot[davg] = '*';
-		}
+                /* Print a '*' for the daily average */
+                if (davg > 0 && davg < WIDTH) {
+                    plot[davg] = '*';
+                }
 
-		/* Print a '###' for the rolling average */
-		if (ravg > 0 && ravg < WIDTH - 1) {
-		    plot[ravg - 1] = plot[ravg] = plot[ravg + 1] = '#';
-		}
-	    }
+                /* Print a '###' for the rolling average */
+                if (ravg > 0 && ravg < WIDTH - 1) {
+                    plot[ravg - 1] = plot[ravg] = plot[ravg + 1] = '#';
+                }
+            }
 
-	    printf("%3s %2d %4d\t%s\n", month[lastmon - 1], lastday, lastyy, plot);
-	    strlcpy(plot, "|                                                 |", sizeof(plot));
-	}
+            printf("%3s %2d %4d\t%s\n", month[lastmon - 1], lastday, lastyy, plot);
+            strlcpy(plot, "|                                                 |", sizeof(plot));
+        }
 
-	if (score > EOF) {
-	    if ((h = SCALE(score)) >= WIDTH) {
-		snprintf(buf, MU_BUF, " %d", score);
-		strlcat(plot, buf, sizeof(plot));
-	    } else if (plot[h] == '9') {
-		;
-	    } else if (isdigit(plot[h])) {
-		plot[h]++;
-	    } else {
-		plot[h] = '1';
-	    }
+        if (score > EOF) {
+            if ((h = SCALE(score)) >= WIDTH) {
+                snprintf(buf, MU_BUF, " %d", score);
+                strlcat(plot, buf, sizeof(plot));
+            } else if (plot[h] == '9') {
+                ;
+            } else if (isdigit(plot[h])) {
+                plot[h]++;
+            } else {
+                plot[h] = '1';
+            }
 
-	    *sum += score;
-	    ++*num;
+            *sum += score;
+            ++*num;
 
-	    sumscores += score;
-	    ++numscores;
+            sumscores += score;
+            ++numscores;
 
-	    lastday = dd;
-	    lastmon = mm;
-	    lastyy = yy;
-	}
+            lastday = dd;
+            lastmon = mm;
+            lastyy = yy;
+        }
     }
 
     printf("\t\t|----+----|----+----|----+----|----+----|----+----|\n");
     printf("\t\t0      2000      4000      6000      8000     10000\n");
 
     if (numscores > 0) {
-	printf("\nAverage score %d, total games %d.\n\n", sumscores / numscores, numscores);
+        printf("\nAverage score %d, total games %d.\n\n", sumscores / numscores, numscores);
     }
 
     printf("1-9    Number of games in range.\n");
 
     if (doavg) {
-	printf(" *     Average of day's scores.\n");
-	printf("###    Rolling %d day average.\n", AVLEN);
+        printf(" *     Average of day's scores.\n");
+        printf("###    Rolling %d day average.\n", AVLEN);
     }
 }
 
@@ -207,19 +207,19 @@ getlin(char *s)
     static int endfile = 0;
 
     if (endfile) {
-	return (EOF);
+        return (EOF);
     }
 
     for (i = 0; (ch = getchar()) != EOF && ch != '\n'; i++) {
-	s[i] = ch;
+        s[i] = ch;
     }
 
     s[i] = '\0';
 
     if (ch == EOF) {
-	endfile = 1;
-	strlcpy(s, "-1 -1, -1 string -1 ", TY_BUF); /* sizeof(line) is TY_BUF + 1 chars */
-	return (20);
+        endfile = 1;
+        strlcpy(s, "-1 -1, -1 string -1 ", TY_BUF); /* sizeof(line) is TY_BUF + 1 chars */
+        return (20);
     }
 
     return (i);
@@ -236,14 +236,14 @@ getscore(int *mm, int *dd, int *yy, char *player, int *score, char *creativity)
     memset(reason, 0, sizeof(reason));
 
     while (getlin(line) != EOF) {
-	sscanf(line, "%d %d, %d %10s%d%c%17s", mm, dd, yy, player, score, creativity, reason);
+        sscanf(line, "%d %d, %d %10s%d%c%17s", mm, dd, yy, player, score, creativity, reason);
 
-	if ((*score >= minscore || *score < 0) &&
+        if ((*score >= minscore || *score < 0) &&
 #if defined(NOTE_CREATIVE_MODE)
-	    (*creativity != '*' || creative) &&
+            (*creativity != '*' || creative) &&
 #endif
-	    !stlmatch(reason, "saved") && (*score > 2000 || !stlmatch(reason, "user")))
-	    return (1);
+            !stlmatch(reason, "saved") && (*score > 2000 || !stlmatch(reason, "user")))
+            return (1);
     }
 
     return (EOF);

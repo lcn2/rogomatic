@@ -48,12 +48,12 @@ int
 wear(int obj)
 {
     if (currentarmor != NONE) {
-	dwait(D_FATAL, __func__, "Trying wear 2nd armor");
-	return (0);
+        dwait(D_FATAL, __func__, "Trying wear 2nd armor");
+        return (0);
     }
 
     if (cursedarmor) {
-	return (0);
+        return (0);
     }
 
     command(T_HANDLING, "W%c", LETTER(obj));
@@ -69,12 +69,12 @@ int
 takeoff(void)
 {
     if (currentarmor == NONE) {
-	dwait(D_ERROR, __func__, "No armor to remove");
-	return (0);
+        dwait(D_ERROR, __func__, "No armor to remove");
+        return (0);
     }
 
     if (cursedarmor) {
-	return (0);
+        return (0);
     }
 
     command(T_HANDLING, "T");
@@ -90,46 +90,46 @@ int
 wield(int obj)
 {
     if (cursedweapon) {
-	return (0);
+        return (0);
     }
 
     if (version >= RV54A) {
 
-	if (itemis(currentweapon, CURSED)) {
-	    cursedweapon = true;
-	    return (0);
-	} else if (currentweapon == NONE) {
-	    command(T_HANDLING, "w%c", LETTER(obj));
-	} else if (itemis(currentweapon, UNCURSED)) {
-	    cursedweapon = false;
-	    command(T_HANDLING, "w%c", LETTER(obj));
-	} else if (itemis(currentweapon, ENCHANTED)) {
-	    remember(currentweapon, UNCURSED);
-	    cursedweapon = false;
-	    command(T_HANDLING, "w%c", LETTER(obj));
-	} else {
+        if (itemis(currentweapon, CURSED)) {
+            cursedweapon = true;
+            return (0);
+        } else if (currentweapon == NONE) {
+            command(T_HANDLING, "w%c", LETTER(obj));
+        } else if (itemis(currentweapon, UNCURSED)) {
+            cursedweapon = false;
+            command(T_HANDLING, "w%c", LETTER(obj));
+        } else if (itemis(currentweapon, ENCHANTED)) {
+            remember(currentweapon, UNCURSED);
+            cursedweapon = false;
+            command(T_HANDLING, "w%c", LETTER(obj));
+        } else {
 
-	    /* current weapon might be cursed */
-	    if (currentweapon != NONE) {
-		lastdrop = currentweapon;
-		command(T_HANDLING, "w%c;", ESC);
-	    }
-	    return (0);
-	}
+            /* current weapon might be cursed */
+            if (currentweapon != NONE) {
+                lastdrop = currentweapon;
+                command(T_HANDLING, "w%c;", ESC);
+            }
+            return (0);
+        }
 
-	/* send 2 escapes because I needed to patch the new rogue to not hang
-	 * momentarily on the first escape
-	 */
+        /* send 2 escapes because I needed to patch the new rogue to not hang
+         * momentarily on the first escape
+         */
     } else if (version == RV53A) {
-	command(T_HANDLING, "w%cw%c%c", LETTER(obj), ESC, ctrl('p'));
+        command(T_HANDLING, "w%cw%c%c", LETTER(obj), ESC, ctrl('p'));
     } else if (version >= RV54A) {
-	/*
-	 * For rogue version RV54A or later, we issue ";" to
-	 * cause the "Illegal command ';'" sync message to be generated.
-	 */
-	command(T_HANDLING, "w%c;w%c;%c", LETTER(obj), ESC, ctrl('r'));
+        /*
+         * For rogue version RV54A or later, we issue ";" to
+         * cause the "Illegal command ';'" sync message to be generated.
+         */
+        command(T_HANDLING, "w%c;w%c;%c", LETTER(obj), ESC, ctrl('r'));
     } else {
-	command(T_HANDLING, "w%cw%c%c", LETTER(obj), ESC, ctrl('r'));
+        command(T_HANDLING, "w%cw%c%c", LETTER(obj), ESC, ctrl('r'));
     }
 
     return (1);
@@ -146,7 +146,7 @@ destroyjunk(int obj)
 {
 
     if ((obj != NONE) && (gotocorner() || throw(obj, 7))) {
-	return (1);
+        return (1);
     }
 
     return (0);
@@ -163,32 +163,32 @@ drop(int obj)
     /* Can't if not there, in use, or on something else or
        dropped something else already */
     if (inven[obj].count < 1 || itemis(obj, INUSE) || on(STUFF | TRAP | STAIRS | DOOR) || diddrop) {
-	return (0);
+        return (0);
     }
 
     if ((obj != NONE) && (inven[obj].type == wand)) {
-	return (destroyjunk(obj));
+        return (destroyjunk(obj));
     }
 
     /* read unknown scrolls or good scrolls rather than dropping them */
     if (inven[obj].type == Scroll &&
-	(!itemis(obj, KNOWN) || (stlmatch(inven[obj].str, "identify") && prepareident(pickident(), obj)) ||
-	 stlmatch(inven[obj].str, "enchant") || stlmatch(inven[obj].str, "genocide") ||
-	 stlmatch(inven[obj].str, "gold detection") || stlmatch(inven[obj].str, "hold monster") ||
-	 stlmatch(inven[obj].str, "light") || stlmatch(inven[obj].str, "magic mapping") ||
-	 stlmatch(inven[obj].str, "monster confusion") || stlmatch(inven[obj].str, "remove curse")) &&
-	reads(obj)) {
-	return (1);
+        (!itemis(obj, KNOWN) || (stlmatch(inven[obj].str, "identify") && prepareident(pickident(), obj)) ||
+         stlmatch(inven[obj].str, "enchant") || stlmatch(inven[obj].str, "genocide") ||
+         stlmatch(inven[obj].str, "gold detection") || stlmatch(inven[obj].str, "hold monster") ||
+         stlmatch(inven[obj].str, "light") || stlmatch(inven[obj].str, "magic mapping") ||
+         stlmatch(inven[obj].str, "monster confusion") || stlmatch(inven[obj].str, "remove curse")) &&
+        reads(obj)) {
+        return (1);
     }
 
     /* quaff unknown potions or good potions rather than dropping them */
     if (inven[obj].type == potion &&
-	(!itemis(obj, KNOWN) || stlmatch(inven[obj].str, "magic detection") || stlmatch(inven[obj].str, "monster detection") ||
-	 stlmatch(inven[obj].str, "raise level") || stlmatch(inven[obj].str, "healing") ||
-	 (stlmatch(inven[obj].str, "haste self") && !hasted) || stlmatch(inven[obj].str, "extra healing") ||
-	 stlmatch(inven[obj].str, "restore strength") || stlmatch(inven[obj].str, "gain strength")) &&
-	quaff(obj)) {
-	return (1);
+        (!itemis(obj, KNOWN) || stlmatch(inven[obj].str, "magic detection") || stlmatch(inven[obj].str, "monster detection") ||
+         stlmatch(inven[obj].str, "raise level") || stlmatch(inven[obj].str, "healing") ||
+         (stlmatch(inven[obj].str, "haste self") && !hasted) || stlmatch(inven[obj].str, "extra healing") ||
+         stlmatch(inven[obj].str, "restore strength") || stlmatch(inven[obj].str, "gain strength")) &&
+        quaff(obj)) {
+        return (1);
     }
 
     command(T_HANDLING, "d%c", LETTER(obj));
@@ -203,9 +203,9 @@ int
 quaff(int obj)
 {
     if (inven[obj].type != potion) {
-	dwait(D_ERROR, __func__, "Trying to quaff: %c", LETTER(obj));
-	usesynch = false;
-	return (0);
+        dwait(D_ERROR, __func__, "Trying to quaff: %c", LETTER(obj));
+        usesynch = false;
+        return (0);
     }
 
     command(T_HANDLING, "q%c", LETTER(obj));
@@ -220,9 +220,9 @@ int
 reads(int obj)
 {
     if (inven[obj].type != Scroll) {
-	dwait(D_ERROR, __func__, "Trying to read: %c", LETTER(obj));
-	usesynch = false;
-	return (0);
+        dwait(D_ERROR, __func__, "Trying to read: %c", LETTER(obj));
+        usesynch = false;
+        return (0);
     }
 
     command(T_HANDLING, "r%c", LETTER(obj));
@@ -237,16 +237,16 @@ int
 point(int obj, int dir)
 {
     if (inven[obj].type != wand) {
-	dwait(D_ERROR, __func__, "Trying to point: %c", LETTER(obj));
-	return (0);
+        dwait(D_ERROR, __func__, "Trying to point: %c", LETTER(obj));
+        return (0);
     }
 
     if (itemis(obj, USELESS)) {
-	return (0);
+        return (0);
     } else {
-	command(T_HANDLING, "%c%c%c", (version < RV52A) ? 'p' : 'z', /* R5.2 MLM */
-		keydir[dir], LETTER(obj));
-	return (1);
+        command(T_HANDLING, "%c%c%c", (version < RV52A) ? 'p' : 'z', /* R5.2 MLM */
+                keydir[dir], LETTER(obj));
+        return (1);
     }
 }
 
@@ -258,8 +258,8 @@ int
 throw(int obj, int dir)
 {
     if (obj < 0 || obj >= invcount) {
-	dwait(D_ERROR, __func__, "Trying to throw: %c", LETTER(obj));
-	return (0);
+        dwait(D_ERROR, __func__, "Trying to throw: %c", LETTER(obj));
+        return (0);
     }
 
     command(T_HANDLING, "t%c%c", keydir[dir], LETTER(obj));
@@ -274,13 +274,13 @@ int
 puton(int obj)
 {
     if (leftring == NONE && rightring == NONE) {
-	command(T_HANDLING, "P%cl", LETTER(obj));
-	return (1);
+        command(T_HANDLING, "P%cl", LETTER(obj));
+        return (1);
     }
 
     if (leftring == NONE || rightring == NONE) {
-	command(T_HANDLING, "P%c", LETTER(obj));
-	return (1);
+        command(T_HANDLING, "P%c", LETTER(obj));
+        return (1);
     }
 
     return (0);
@@ -294,18 +294,18 @@ int
 removering(int obj)
 {
     if (leftring != NONE && rightring != NONE && leftring == obj) {
-	command(T_HANDLING, "Rl");
-	return (1);
+        command(T_HANDLING, "Rl");
+        return (1);
     }
 
     if (leftring != NONE && rightring != NONE && rightring == obj) {
-	command(T_HANDLING, "Rr");
-	return (1);
+        command(T_HANDLING, "Rr");
+        return (1);
     }
 
     if (leftring == obj || rightring == obj) {
-	command(T_HANDLING, "R");
-	return (1);
+        command(T_HANDLING, "R");
+        return (1);
     }
 
     return (0);
@@ -330,7 +330,7 @@ addstuff(char ch, int row, int col)
 {
     /* if (seerc ('@', row, col)) return (0); */ /* Removed MLM 10/28/83 */
     if (onrc(STUFF, row, col)) {
-	deletestuff(row, col);
+        deletestuff(row, col);
     }
 
     slist[slistlen].what = translate[(int)ch];
@@ -338,7 +338,7 @@ addstuff(char ch, int row, int col)
     slist[slistlen].scol = col;
 
     if (++slistlen >= MAXSTUFF) {
-	dwait(D_FATAL, __func__, "Too much stuff");
+        dwait(D_FATAL, __func__, "Too much stuff");
     }
 
     setrc(STUFF, row, col);
@@ -355,10 +355,10 @@ deletestuff(int row, int col)
     unsetrc(STUFF, row, col);
 
     for (i = 0; i < slistlen; ++i) {
-	if (slist[i].scol == col && slist[i].srow == row) {
-	    slist[i] = slist[--slistlen];
-	    i--; /* MLM 10/23/82 */
-	}
+        if (slist[i].scol == col && slist[i].srow == row) {
+            slist[i] = slist[--slistlen];
+            i--; /* MLM 10/23/82 */
+        }
     }
 }
 
@@ -373,9 +373,9 @@ dumpstuff(void)
     at(1, 0);
 
     for (i = 0; i < slistlen; ++i) {
-	if (valrc(slist[i].srow, slist[i].scol)) {
-	    printw("%d at %d,%d (%c)\n", slist[i].what, slist[i].srow, slist[i].scol, screen[slist[i].srow][slist[i].scol]);
-	}
+        if (valrc(slist[i].srow, slist[i].scol)) {
+            printw("%d at %d,%d (%c)\n", slist[i].what, slist[i].srow, slist[i].scol, screen[slist[i].srow][slist[i].scol]);
+        }
     }
 
     printw("You are at %d,%d.", atrow, atcol);
@@ -417,21 +417,21 @@ pickident(void)
     int obj;
 
     if ((obj = unknown(ring)) != NONE) {
-	;
+        ;
     } else if ((obj = unidentified(wand)) != NONE) {
-	;
+        ;
     } else if ((obj = unidentified(Scroll)) != NONE) {
-	;
+        ;
     } else if ((obj = unidentified(potion)) != NONE) {
-	;
+        ;
     } else if ((obj = unknown(Scroll)) != NONE) {
-	;
+        ;
     } else if ((obj = unknown(potion)) != NONE) {
-	;
+        ;
     } else if ((obj = unknown(hitter)) != NONE) {
-	;
+        ;
     } else {
-	obj = 0;
+        obj = 0;
     }
 
     return (obj);
@@ -447,9 +447,9 @@ unknown(stuff otype)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0)) {
-	    return (i);
-	}
+        if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0)) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -465,9 +465,9 @@ unidentified(stuff otype)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0) && (used(inven[i].str))) {
-	    return (i);
-	}
+        if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0) && (used(inven[i].str))) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -484,9 +484,9 @@ haveother(stuff otype, int other)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0) && (i != other)) {
-	    return (i);
-	}
+        if (inven[i].count && (inven[i].type == otype) && (itemis(i, KNOWN) == 0) && (i != other)) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -502,9 +502,9 @@ have(stuff otype)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].type == otype) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].type == otype) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -521,9 +521,9 @@ havenamed(stuff otype, char *name)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].type == otype && (*name == 0 || streq(inven[i].str, name)) && !itemis(i, INUSE)) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].type == otype && (*name == 0 || streq(inven[i].str, name)) && !itemis(i, INUSE)) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -540,16 +540,16 @@ havewand(char *name)
 
     /* Find one with positive charges */
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].type == wand && (*name == 0 || streq(inven[i].str, name)) && (inven[i].charges > 0)) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].type == wand && (*name == 0 || streq(inven[i].str, name)) && (inven[i].charges > 0)) {
+            return (i);
+        }
     }
 
     /* Find one with unknown charges */
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].type == wand && (*name == 0 || streq(inven[i].str, name)) && inven[i].charges == UNKNOWN) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].type == wand && (*name == 0 || streq(inven[i].str, name)) && inven[i].charges == UNKNOWN) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -565,10 +565,10 @@ wearing(char *name)
     int result = NONE;
 
     if (leftring != NONE && itemis(leftring, INUSE) && streq(inven[leftring].str, name)) {
-	result = leftring;
+        result = leftring;
 
     } else if (rightring != NONE && itemis(rightring, INUSE) && streq(inven[rightring].str, name)) {
-	result = rightring;
+        result = rightring;
     }
 
     return (result);
@@ -586,10 +586,10 @@ havemult(stuff otype, char *name, int count)
     int i, num = count;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].type == otype && (*name == 0 || streq(inven[i].str, name)) &&
-	    (num -= inven[i].count) <= 0) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].type == otype && (*name == 0 || streq(inven[i].str, name)) &&
+            (num -= inven[i].count) <= 0) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -606,9 +606,9 @@ haveminus(void)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count && inven[i].phit != UNKNOWN && inven[i].phit < 0) {
-	    return (i);
-	}
+        if (inven[i].count && inven[i].phit != UNKNOWN && inven[i].phit < 0) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -637,40 +637,40 @@ haveuseless(void)
     int i;
 
     for (i = 0; i < invcount; ++i) {
-	if (inven[i].count > 0) {
-	    if ((inven[i].type == wand && inven[i].charges == 0) || stlmatch(inven[i].str, "teleport to") ||
-		stlmatch(inven[i].str, "haste monster") || (itemis(i, WORTHLESS) && streq(inven[i].str, "arrow"))) {
-		return (i);
-	    } else if (inven[i].type == potion &&
-		       (stlmatch(inven[i].str, "blindness") || stlmatch(inven[i].str, "poison") ||
-			stlmatch(inven[i].str, "confusion") || stlmatch(inven[i].str, "magic detection") ||
-			stlmatch(inven[i].str, "paralysis") || stlmatch(inven[i].str, "hallucination") ||
-			stlmatch(inven[i].str, "thirst") || stlmatch(inven[i].str, "food detection") ||
-			stlmatch(inven[i].str, "monster detection"))) {
-		return (i);
-	    } else if (inven[i].type == Scroll &&
-		       (stlmatch(inven[i].str, "sleep") || stlmatch(inven[i].str, "blank") ||
-			stlmatch(inven[i].str, "create monster") || stlmatch(inven[i].str, "gold detection") ||
-			stlmatch(inven[i].str, "aggravate monsters"))) {
-		return (i);
-	    } else if (!itemis(i, INUSE) && itemis(i, KNOWN) && (inven[i].type == missile) &&
-		       (((inven[i].phit != UNKNOWN) && (inven[i].phit < 0)) ||
-			((inven[i].pdam != UNKNOWN) && (inven[i].pdam < 0)))) {
-		return (i);
-	    } else if (inven[i].type == ring && (stlmatch(inven[i].str, "teleport") || stlmatch(inven[i].str, "adornment") ||
-						 stlmatch(inven[i].str, "aggravate monster"))) {
-		return (i);
-	    }
-	}
+        if (inven[i].count > 0) {
+            if ((inven[i].type == wand && inven[i].charges == 0) || stlmatch(inven[i].str, "teleport to") ||
+                stlmatch(inven[i].str, "haste monster") || (itemis(i, WORTHLESS) && streq(inven[i].str, "arrow"))) {
+                return (i);
+            } else if (inven[i].type == potion &&
+                       (stlmatch(inven[i].str, "blindness") || stlmatch(inven[i].str, "poison") ||
+                        stlmatch(inven[i].str, "confusion") || stlmatch(inven[i].str, "magic detection") ||
+                        stlmatch(inven[i].str, "paralysis") || stlmatch(inven[i].str, "hallucination") ||
+                        stlmatch(inven[i].str, "thirst") || stlmatch(inven[i].str, "food detection") ||
+                        stlmatch(inven[i].str, "monster detection"))) {
+                return (i);
+            } else if (inven[i].type == Scroll &&
+                       (stlmatch(inven[i].str, "sleep") || stlmatch(inven[i].str, "blank") ||
+                        stlmatch(inven[i].str, "create monster") || stlmatch(inven[i].str, "gold detection") ||
+                        stlmatch(inven[i].str, "aggravate monsters"))) {
+                return (i);
+            } else if (!itemis(i, INUSE) && itemis(i, KNOWN) && (inven[i].type == missile) &&
+                       (((inven[i].phit != UNKNOWN) && (inven[i].phit < 0)) ||
+                        ((inven[i].pdam != UNKNOWN) && (inven[i].pdam < 0)))) {
+                return (i);
+            } else if (inven[i].type == ring && (stlmatch(inven[i].str, "teleport") || stlmatch(inven[i].str, "adornment") ||
+                                                 stlmatch(inven[i].str, "aggravate monster"))) {
+                return (i);
+            }
+        }
     }
     if (Level > 14) {
-	if (((i = havearmor(3, NOPRINT, ANY)) != NONE) && (!itemis(i, INUSE))) {
-	    return (i);
-	} else if (((i = haveweapon(3, NOPRINT)) != NONE) && (!itemis(i, INUSE))) {
-	    return (i);
-	} else if (((i = havebow(3, NOPRINT)) != NONE) && (!itemis(i, INUSE))) {
-	    return (i);
-	}
+        if (((i = havearmor(3, NOPRINT, ANY)) != NONE) && (!itemis(i, INUSE))) {
+            return (i);
+        } else if (((i = haveweapon(3, NOPRINT)) != NONE) && (!itemis(i, INUSE))) {
+            return (i);
+        } else if (((i = havebow(3, NOPRINT)) != NONE) && (!itemis(i, INUSE))) {
+            return (i);
+        }
     }
 
     return (NONE);
@@ -684,7 +684,7 @@ int
 willrust(int obj)
 {
     return (!(protected || armorclass(obj) > 8 || armorclass(obj) < -5 || itemis(obj, PROTECTED) ||
-	      (stlmatch(inven[obj].str, "leather") && version > RV36B)));
+              (stlmatch(inven[obj].str, "leather") && version > RV36B)));
 }
 
 /*
@@ -739,13 +739,13 @@ havefood(int n)
     int remaining, foodest, desired;
 
     if (hungry() || weak() || fainting()) {
-	return (0);
+        return (0);
     }
 
     remaining = 800 - turns + lastate;
 
     if (remaining < 0) {
-	remaining = 0;
+        remaining = 0;
     }
 
     foodest = larder * 1000 + remaining;

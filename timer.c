@@ -48,10 +48,10 @@
 
 /* Single shot timeout timer and timer jump point */
 struct itimerval timer = {/* single shot timeout timer in seconds if > 0.0 seconds */
-			  .it_interval = {0, 0},
-			  .it_value = {ROGOTIMER_SEC, 0}};
+                          .it_interval = {0, 0},
+                          .it_value = {ROGOTIMER_SEC, 0}};
 bool jmp_point_ready = false; /* True if non-local jump point for SIGARLM signals has been setup */
-sigjmp_buf jmp_point;	      /* non-local jump point for SIGARLM signals if jmp_point_ready is true */
+sigjmp_buf jmp_point;         /* non-local jump point for SIGARLM signals if jmp_point_ready is true */
 
 /*
  * static declarations
@@ -83,8 +83,8 @@ alarm_handler(int sig __attribute__((__unused__)))
      * non-local jump back if the jmp_point is ready
      */
     if (jmp_point_ready) {
-	/* jump back to the saved point in the processing loop, restoring signal mask */
-	siglongjmp(jmp_point, 1);
+        /* jump back to the saved point in the processing loop, restoring signal mask */
+        siglongjmp(jmp_point, 1);
     }
 
     /* otherwise do nothing about the SIGALRM as the jmp_point is NOT ready */
@@ -103,7 +103,7 @@ enable_alarm_use(void)
      * do nothing unless timeout timer is > 0.0 seconds
      */
     if (!is_timer_active()) {
-	return;
+        return;
     }
 
     /*
@@ -119,8 +119,8 @@ enable_alarm_use(void)
      * setup special SIGALRM signal action
      */
     if (sigaction(SIGALRM, &sa, NULL) == -1) {
-	quit(1, ERROR_FMT "failed set sigaction for SIGALRM: %s\n", ERROR_ARGS, strerror(errno));
-	not_reached();
+        quit(1, ERROR_FMT "failed set sigaction for SIGALRM: %s\n", ERROR_ARGS, strerror(errno));
+        not_reached();
     }
 
     return;
@@ -148,8 +148,8 @@ disable_alarm_use(void)
      * special SIGALRM signal action is disabled
      */
     if (sigaction(SIGALRM, &sa, NULL) == -1) {
-	quit(1, ERROR_FMT "failed disable sigaction for SIGALRM: %s\n", ERROR_ARGS, strerror(errno));
-	not_reached();
+        quit(1, ERROR_FMT "failed disable sigaction for SIGALRM: %s\n", ERROR_ARGS, strerror(errno));
+        not_reached();
     }
 
     return;
@@ -169,24 +169,24 @@ set_alarm(void)
      * nothing do if the jmp_point is NOT ready
      */
     if (!jmp_point_ready) {
-	return;
+        return;
     }
 
     /*
      * set the single-shot SIGALRM alarm if timeout timer > 0.0 seconds
      */
     if (is_timer_active()) {
-	ret = setitimer(ITIMER_REAL, &timer, NULL);
-	if (ret < 0) {
-	    quit(1, ERROR_FMT "failed to set alarm: %s\n", ERROR_ARGS, strerror(errno));
-	    not_reached();
-	}
+        ret = setitimer(ITIMER_REAL, &timer, NULL);
+        if (ret < 0) {
+            quit(1, ERROR_FMT "failed to set alarm: %s\n", ERROR_ARGS, strerror(errno));
+            not_reached();
+        }
 
-	/*
-	 * clear the single-shot alarm if timer <= 0.0 seconds
-	 */
+        /*
+         * clear the single-shot alarm if timer <= 0.0 seconds
+         */
     } else {
-	clear_alarm();
+        clear_alarm();
     }
 
     return;
@@ -199,15 +199,15 @@ void
 clear_alarm(void)
 {
     struct itimerval disable_timer = {/* zero SIGARLM timer */
-				      .it_interval = {0, 0},
-				      .it_value = {0, 0}};
+                                      .it_interval = {0, 0},
+                                      .it_value = {0, 0}};
     int ret; /* setitimer return */
 
     /* clear the single-shot SIGALRM alarm */
     ret = setitimer(ITIMER_REAL, &disable_timer, NULL);
     if (ret < 0) {
-	quit(1, ERROR_FMT "failed disable alarm: %s\n", ERROR_ARGS, strerror(errno));
-	not_reached();
+        quit(1, ERROR_FMT "failed disable alarm: %s\n", ERROR_ARGS, strerror(errno));
+        not_reached();
     }
 
     return;

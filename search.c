@@ -48,30 +48,30 @@
 
 /* static declarations */
 
-static int moveavd[R][C + PAD];	  /* +1 for paranoia */
-static int moveval[R][C + PAD];	  /* +1 for paranoia */
+static int moveavd[R][C + PAD];   /* +1 for paranoia */
+static int moveval[R][C + PAD];   /* +1 for paranoia */
 static int movecont[R][C + PAD];  /* +1 for paranoia */
 static int movedepth[R][C + PAD]; /* +1 for paranoia */
-static char mvdir[R][C + PAD];	  /* +1 for paranoia */
+static char mvdir[R][C + PAD];    /* +1 for paranoia */
 static int mvtype = 0;
 static int didinit = 0;
 
 static int validatemap(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int *, int *, int *));
 static int searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow,
-		      int *tcol);
+                      int *tcol);
 static int searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow,
-		    int *tcol);
+                    int *tcol);
 
 /*
  * makemove: repeat move from here towards some sort of target.
- * Modified to use findmove.			5/13	MLM
+ * Modified to use findmove.                    5/13    MLM
  */
 
 int
 makemove(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int *, int *, int *), int reevaluate)
 {
     if (findmove(movetype, evalinit, evaluate, reevaluate)) {
-	return (followmap(movetype));
+        return (followmap(movetype));
     }
 
     return (0);
@@ -79,7 +79,7 @@ makemove(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int
 
 /*
  * findmove: search for a move of type movetype.  The move map is left in
- *           the correct state for validatemap or followmap to work.	MLM
+ *           the correct state for validatemap or followmap to work.    MLM
  */
 
 int
@@ -90,15 +90,15 @@ findmove(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int
     didinit = ontarget = 0;
 
     if (!reevaluate) { /* First try to reuse the movement map */
-	result = validatemap(movetype, evalinit, evaluate);
+        result = validatemap(movetype, evalinit, evaluate);
 
-	if (result == 1) {
-	    return (1); /* Success */
-	}
+        if (result == 1) {
+            return (1); /* Success */
+        }
 
-	if (result == 2) {
-	    return (0); /* Evalinit failed, no move */
-	}
+        if (result == 2) {
+            return (0); /* Evalinit failed, no move */
+        }
     }
 
     /* Must rebuild the movement map */
@@ -113,17 +113,17 @@ findmove(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int
 
     if (!(*evalinit)()) /* Compute evalinit from current location */
     {
-	dwait(D_SEARCH, __func__, "evalinit failed");
-	return (0);
+        dwait(D_SEARCH, __func__, "evalinit failed");
+        return (0);
     }
 
     if (!searchfrom(atrow, atcol, evaluate, mvdir, &targetrow, &targetcol)) {
-	return (0);
+        return (0);
     } /* move failed */
 
     if (targetrow == atrow && targetcol == atcol) {
-	ontarget = 1;
-	return (0);
+        ontarget = 1;
+        return (0);
     }
 
     /* <<copy the newly created map to save*[][]>> */
@@ -136,7 +136,7 @@ findmove(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, int
  * followmap: Assuming that the mvdir map is correct, send a movement
  *            command following the map (possibly searching first).
  *
- *	<<Must be changed to use the saved map, when that code is added>>
+ *      <<Must be changed to use the saved map, when that code is added>>
  *
  * May 13, MLM
  */
@@ -149,10 +149,10 @@ followmap(int movetype)
 
     dir = if_mvdir(atrow, atcol) - FROM;
     if (dir >= TARGET) {
-	dir = dir - TARGET;
+        dir = dir - TARGET;
     }
     if (!valdir(dir)) {
-	return (0); /* broken direction */
+        return (0); /* broken direction */
     }
     dr = deltr[dir];
     dc = deltc[dir];
@@ -162,26 +162,26 @@ followmap(int movetype)
 
     /* If exploring and are moving to a new hall square, use fmove */
     if (movetype == EXPLORE && if_onrc(HALL | BEEN, targetrow, targetcol) != (HALL | BEEN) && if_onrc(HALL, r, c) &&
-	!beingstalked) /* Feb 10, 1985 - mlm */
+        !beingstalked) /* Feb 10, 1985 - mlm */
     {
-	fmove(dir);
-	return (1);
+        fmove(dir);
+        return (1);
     }
 
     /* Timemode tells why we are moving this way, T_RUNNING ==> no search */
-    timemode = (movetype == GOTOMOVE)	   ? T_MOVING
-	       : (movetype == EXPLORE)	   ? T_EXPLORING
-	       : (movetype == EXPLOREROOM) ? T_EXPLORING
-	       : (movetype == FINDROOM)	   ? T_EXPLORING
-	       : (movetype == EXPLORERUN)  ? T_RUNNING
-	       : (movetype == RUNTODOOR)   ? T_RUNNING
-	       : (movetype == RUNAWAY)	   ? T_RUNNING
-	       : (movetype == UNPIN)	   ? T_RUNNING
-	       : (movetype == UNPINEXP)	   ? T_RUNNING
-	       : (movetype == RUNAWAY)	   ? T_RUNNING
-	       : (movetype == RUNDOWN)	   ? T_RUNNING
-	       : (movetype == ATTACKSLEEP) ? T_FIGHTING
-					   : T_MOVING;
+    timemode = (movetype == GOTOMOVE)      ? T_MOVING
+               : (movetype == EXPLORE)     ? T_EXPLORING
+               : (movetype == EXPLOREROOM) ? T_EXPLORING
+               : (movetype == FINDROOM)    ? T_EXPLORING
+               : (movetype == EXPLORERUN)  ? T_RUNNING
+               : (movetype == RUNTODOOR)   ? T_RUNNING
+               : (movetype == RUNAWAY)     ? T_RUNNING
+               : (movetype == UNPIN)       ? T_RUNNING
+               : (movetype == UNPINEXP)    ? T_RUNNING
+               : (movetype == RUNAWAY)     ? T_RUNNING
+               : (movetype == RUNDOWN)     ? T_RUNNING
+               : (movetype == ATTACKSLEEP) ? T_FIGHTING
+                                           : T_MOVING;
 
     /* How many times do we wish to search each square before moving? */
     /* Search up to k times if 2 or more foods and deeper than level 6 */
@@ -189,30 +189,30 @@ followmap(int movetype)
 
     /* Can we move more than one square at a time? Dont count scare monsters! */
     if (compression) {
-	while ((if_mvdir(r, c) - FROM) == dir && (if_onrc(SAFE | SCAREM, r += dr, c += dc) == SAFE || !searchit)) {
-	    count++;
-	}
+        while ((if_mvdir(r, c) - FROM) == dir && (if_onrc(SAFE | SCAREM, r += dr, c += dc) == SAFE || !searchit)) {
+            count++;
+        }
     }
 
     /* Maybe search unsafe square before moving onto it */
     if (valrc(atrow + dr, atcol + dc)) {
-	if (timemode != T_RUNNING && !onrc(SAFE, atrow + dr, atcol + dc) && timessearched[atrow + dr][atcol + dc] < searchit) {
-	    command(T_SEARCHING, "s");
-	    return (1);
-	}
+        if (timemode != T_RUNNING && !onrc(SAFE, atrow + dr, atcol + dc) && timessearched[atrow + dr][atcol + dc] < searchit) {
+            command(T_SEARCHING, "s");
+            return (1);
+        }
     }
 
     /* Maybe take armor off before stepping on rust trap */
     if (timemode != T_RUNNING && if_onrc(WATERAP, atrow + dr, atcol + dc) && currentarmor != NONE && willrust(currentarmor) &&
-	takeoff()) {
-	rmove(1, dir, timemode);
-	return (1);
+        takeoff()) {
+        rmove(1, dir, timemode);
+        return (1);
     }
 
     /* If we are about to step onto a scare monster scroll, use the 'm' cmd */
     if (version >= RV53A && if_onrc(SCAREM, atrow + dr, atcol + dc)) {
-	mmove(dir, timemode);
-	return (1);
+        mmove(dir, timemode);
+        return (1);
     }
 
     /* Send the movement command and return success */
@@ -223,9 +223,9 @@ followmap(int movetype)
 /*
  * validatemap: If we have a stored move, make it and return true.
  *
- *	<<Must be changed to use the saved map, when that code is added>>
+ *      <<Must be changed to use the saved map, when that code is added>>
  *
- * Called only by findmove.	MLM
+ * Called only by findmove.     MLM
  */
 
 static int
@@ -237,15 +237,15 @@ validatemap(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, 
     dwait(D_CONTROL | D_SEARCH, __func__, "type: %d", movetype);
 
     if (mvtype != movetype) {
-	dwait(D_SEARCH, __func__, "move type mismatch, map invalid");
-	return (0);
+        dwait(D_SEARCH, __func__, "move type mismatch, map invalid");
+        return (0);
     }
 
     thedir = if_mvdir(atrow, atcol) - FROM;
 
     if (thedir > 7 || thedir < 0) {
-	dwait(D_SEARCH, __func__, "direction in map invalid");
-	return (0); /* Something Broke */
+        dwait(D_SEARCH, __func__, "direction in map invalid");
+        return (0); /* Something Broke */
     }
 
     /*
@@ -257,8 +257,8 @@ validatemap(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, 
      */
 
     if (!didinit && !(*evalinit)()) {
-	dwait(D_SEARCH, __func__, "evalinit failed");
-	return (2); /* evalinit failed */
+        dwait(D_SEARCH, __func__, "evalinit failed");
+        return (2); /* evalinit failed */
     }
 
     didinit = 1;
@@ -267,31 +267,31 @@ validatemap(int movetype, int (*evalinit)(void), int (*evaluate)(int, int, int, 
     c = atcol;
 
     while (1) {
-	val = avd = cont = 0;
+        val = avd = cont = 0;
 
-	if (valrc(r, c) && (!(*evaluate)(r, c, movedepth[r][c], &val, &avd, &cont))) {
-	    dwait(D_SEARCH, __func__, "evaluate failed");
-	    return (0);
-	}
+        if (valrc(r, c) && (!(*evaluate)(r, c, movedepth[r][c], &val, &avd, &cont))) {
+            dwait(D_SEARCH, __func__, "evaluate failed");
+            return (0);
+        }
 
-	if (valrc(r, c) && (!onrc(CANGO, r, c) || avd != moveavd[r][c] || val != moveval[r][c] || cont != movecont[r][c])) {
-	    dwait(D_SEARCH, __func__, "map invalidated");
-	    return (0);
-	}
+        if (valrc(r, c) && (!onrc(CANGO, r, c) || avd != moveavd[r][c] || val != moveval[r][c] || cont != movecont[r][c])) {
+            dwait(D_SEARCH, __func__, "map invalidated");
+            return (0);
+        }
 
-	dir = if_mvdir(r, c) - FROM;
-	if (dir == TARGET) {
-	    dwait(D_SEARCH, __func__, "existing map validated");
-	    break;
-	}
+        dir = if_mvdir(r, c) - FROM;
+        if (dir == TARGET) {
+            dwait(D_SEARCH, __func__, "existing map validated");
+            break;
+        }
 
-	if (dir < 0 || dir > 7) {
-	    dwait(D_SEARCH, __func__, "direction in map invalid");
-	    return (0);
-	}
+        if (dir < 0 || dir > 7) {
+            dwait(D_SEARCH, __func__, "direction in map invalid");
+            return (0);
+        }
 
-	r += deltr[dir];
-	c += deltc[dir];
+        r += deltr[dir];
+        c += deltc[dir];
     }
 
     return (1);
@@ -305,7 +305,7 @@ void
 cancelmove(int movetype)
 {
     if (movetype == mvtype) {
-	mvtype = 0;
+        mvtype = 0;
     }
 }
 
@@ -327,7 +327,7 @@ setnewgoal(void)
  * target.  Note that this means that the resultant direction map can
  * only be re-used if the new row, col is on the existing path.  The
  * reversed path consists of directions offset by FROM.
- * arguments and results otherwise the same as searchto.	LGCH
+ * arguments and results otherwise the same as searchto.        LGCH
  */
 
 static int
@@ -336,26 +336,26 @@ searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *)
     int r, c, sdir, tempdir;
 
     if (!searchto(row, col, evaluate, dir, trow, tcol)) {
-	return (0);
+        return (0);
     }
 
     for (r = *trow, c = *tcol, sdir = FROM + TARGET;;) {
-	tempdir = dir[r][c];
-	dir[r][c] = sdir;
+        tempdir = dir[r][c];
+        dir[r][c] = sdir;
 
-	if (debug(D_SCREEN | D_INFORM | D_SEARCH)) {
-	    at(r, c);
-	    printw("%c", ">/^\\</v\\  ~"[sdir - FROM]);
-	}
+        if (debug(D_SCREEN | D_INFORM | D_SEARCH)) {
+            at(r, c);
+            printw("%c", ">/^\\</v\\  ~"[sdir - FROM]);
+        }
 
-	sdir = (tempdir + 4) % 8 + FROM; /* reverse direction and offset */
+        sdir = (tempdir + 4) % 8 + FROM; /* reverse direction and offset */
 
-	if (tempdir == TARGET) {
-	    break;
-	}
+        if (tempdir == TARGET) {
+            break;
+        }
 
-	r += deltr[tempdir];
-	c += deltc[tempdir];
+        r += deltr[tempdir];
+        c += deltc[tempdir];
     }
 
     dwait(D_SEARCH, __func__, "wins");
@@ -379,12 +379,12 @@ searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *)
  * valid direction exists at the target position.)
  *
  * The search prefers horizontal movements to vertical movements, and
- * prefers moves onto SAFE squares to moves onto other squares.	       LGCH
+ * prefers moves onto SAFE squares to moves onto other squares.        LGCH
  */
 
 /*
  * Since this code is the single most time consuming subroutine, I am
- * attempting to hack it into a faster form.			11/6/82 MLM
+ * attempting to hack it into a faster form.                    11/6/82 MLM
  */
 
 static int
@@ -398,21 +398,21 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
     int val, avd, cont;
     int any;
     static int sdirect[8] = {4, 6, 0, 2, 5, 7, 1, 3}, sdeltr[8] = {0, -1, 0, 1, -1, -1, 1, 1},
-	       sdeltc[8] = {1, 0, -1, 0, 1, -1, -1, 1};
+               sdeltc[8] = {1, 0, -1, 0, 1, -1, -1, 1};
 
     head = tail = begin;
     end = begin + QSIZE;
 
     /* initialize dir */
     for (c = 0; c < C; ++c) {
-	dir[0][c] = '\0';
+        dir[0][c] = '\0';
     }
     dir[0][C] = '\0'; /* paranoia */
     for (r = 1; r < R; ++r) {
-	for (c = 0; c < C; ++c) {
-	    dir[r][c] = NOTTRIED;
-	}
-	dir[r][C] = '\0'; /* paranoia */
+        for (c = 0; c < C; ++c) {
+            dir[r][c] = NOTTRIED;
+        }
+        dir[r][C] = '\0'; /* paranoia */
     }
 
     *(tail++) = row;
@@ -424,138 +424,138 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
     any = 1;
 
     while (1) {
-	/* Process the next queued square. */
-	r = *(head++);
-	c = *(head++);
+        /* Process the next queued square. */
+        r = *(head++);
+        c = *(head++);
 
-	if (head == end) {
-	    head = begin; /* wrap-around queue */
-	}
+        if (head == end) {
+            head = begin; /* wrap-around queue */
+        }
 
-	if (r == QUEUEBREAK) {
-	    /* If we have completed an evaluation loop */
-	    if (searchcontinue <= 0 || !any) {
-		if (havetarget) {
-		    dwait(D_SEARCH, __func__, "wins");
-		} else {
-		    dwait(D_SEARCH, __func__, "fails");
-		}
+        if (r == QUEUEBREAK) {
+            /* If we have completed an evaluation loop */
+            if (searchcontinue <= 0 || !any) {
+                if (havetarget) {
+                    dwait(D_SEARCH, __func__, "wins");
+                } else {
+                    dwait(D_SEARCH, __func__, "fails");
+                }
 
-		return (havetarget); /* have found somewhere to go */
-	    }
+                return (havetarget); /* have found somewhere to go */
+            }
 
-	    searchcontinue--;
-	    depth++;
+            searchcontinue--;
+            depth++;
 
-	    /* ----------------------------------------------------------------
-	    if (debug (D_SCREEN))
-	      dwait (D_SEARCH, __func__, "at queue break, cont: %d havetarget: %d",
-	       searchcontinue, havetarget);
-	    ---------------------------------------------------------------- */
+            /* ----------------------------------------------------------------
+            if (debug (D_SCREEN))
+              dwait (D_SEARCH, __func__, "at queue break, cont: %d havetarget: %d",
+               searchcontinue, havetarget);
+            ---------------------------------------------------------------- */
 
-	    any = 0; /* None found in queue this time round */
+            any = 0; /* None found in queue this time round */
 
-	    *(tail++) = QUEUEBREAK;
-	    *(tail++) = QUEUEBREAK;
+            *(tail++) = QUEUEBREAK;
+            *(tail++) = QUEUEBREAK;
 
-	    if (tail == end) {
-		tail = begin;
-	    }
+            if (tail == end) {
+                tail = begin;
+            }
 
-	    continue;
-	}
+            continue;
+        }
 
-	any = 1; /* Something in queue */
+        any = 1; /* Something in queue */
 
-	if (moveval[r][c] == NONE) {
-	    /* unevaluated: evaluate it */
-	    val = avd = cont = 0;
+        if (moveval[r][c] == NONE) {
+            /* unevaluated: evaluate it */
+            val = avd = cont = 0;
 
-	    if ((*evaluate)(r, c, depth, &val, &avd, &cont)) { /* Evaluate it. */
-		movedepth[r][c] = depth;
-		moveavd[r][c] = avd;
-		moveval[r][c] = val;
-		movecont[r][c] = cont;
+            if ((*evaluate)(r, c, depth, &val, &avd, &cont)) { /* Evaluate it. */
+                movedepth[r][c] = depth;
+                moveavd[r][c] = avd;
+                moveval[r][c] = val;
+                movecont[r][c] = cont;
 
-		if (avd >= ROGINFINITY) {
-		    /* Infinite avoidance */
-		    dir[r][c] = UNREACHABLE; /* we cant get here */
-		    continue;		     /* discard the square from consideration. */
-		} else {
-		    saveavd[r][c] = avd;
-		}
-	    } else { /* If evaluate fails, forget it for now. */
-		dwait(D_SEARCH, __func__, "evaluate failed");
-		continue;
-	    }
-	}
+                if (avd >= ROGINFINITY) {
+                    /* Infinite avoidance */
+                    dir[r][c] = UNREACHABLE; /* we cant get here */
+                    continue;                /* discard the square from consideration. */
+                } else {
+                    saveavd[r][c] = avd;
+                }
+            } else { /* If evaluate fails, forget it for now. */
+                dwait(D_SEARCH, __func__, "evaluate failed");
+                continue;
+            }
+        }
 
-	if (saveavd[r][c]) {
-	    /* If to be avoided, leave in queue for a while */
-	    *(tail++) = r;
-	    *(tail++) = c;
-	    --(saveavd[r][c]); /* Dec avoidance */
+        if (saveavd[r][c]) {
+            /* If to be avoided, leave in queue for a while */
+            *(tail++) = r;
+            *(tail++) = c;
+            --(saveavd[r][c]); /* Dec avoidance */
 
-	    if (tail == end) {
-		tail = begin;
-	    }
+            if (tail == end) {
+                tail = begin;
+            }
 
-	    continue;
-	}
+            continue;
+        }
 
-	if (moveval[r][c] > havetarget) {
-	    /* It becomes the target if it has value bigger than the best found
-	    so far, and if it has a non-zero value.
-	     */
+        if (moveval[r][c] > havetarget) {
+            /* It becomes the target if it has value bigger than the best found
+            so far, and if it has a non-zero value.
+             */
 
-	    if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
-		mvprintw(r, c, "=");
-		dwait(D_SEARCH, __func__, "target value: %d", moveval[r][c]);
-	    }
+            if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
+                mvprintw(r, c, "=");
+                dwait(D_SEARCH, __func__, "target value: %d", moveval[r][c]);
+            }
 
-	    searchcontinue = movecont[r][c];
-	    *trow = r;
-	    *tcol = c;
-	    havetarget = moveval[r][c];
-	}
+            searchcontinue = movecont[r][c];
+            *trow = r;
+            *tcol = c;
+            havetarget = moveval[r][c];
+        }
 
-	type = SAFE;
+        type = SAFE;
 
-	while (1) {
-	    for (k = 0; k < 8; k++) {
-		int S;
+        while (1) {
+            for (k = 0; k < 8; k++) {
+                int S;
 
-		/* examine adjacent squares. */
-		nr = r + sdeltr[k];
-		nc = c + sdeltc[k];
-		S = scrmap[nr][nc];
+                /* examine adjacent squares. */
+                nr = r + sdeltr[k];
+                nc = c + sdeltc[k];
+                S = scrmap[nr][nc];
 
-		/* IF we have not considered stepping on the square yet */
-		/* and if it is accessible    THEN: Put it on the queue */
-		if (dir[nr][nc] == NOTTRIED && (CANGO & S) && (type & S) == type &&
-		    (k < 4 || (onrc(CANGO, r, nc) && onrc(CANGO, nr, c)))) {
-		    moveval[nr][nc] = NONE; /* flag unevaluated */
+                /* IF we have not considered stepping on the square yet */
+                /* and if it is accessible    THEN: Put it on the queue */
+                if (dir[nr][nc] == NOTTRIED && (CANGO & S) && (type & S) == type &&
+                    (k < 4 || (onrc(CANGO, r, nc) && onrc(CANGO, nr, c)))) {
+                    moveval[nr][nc] = NONE; /* flag unevaluated */
 
-		    *(tail++) = nr;
-		    *(tail++) = nc;
-		    if (tail == end) {
-			tail = begin;
-		    }
+                    *(tail++) = nr;
+                    *(tail++) = nc;
+                    if (tail == end) {
+                        tail = begin;
+                    }
 
-		    dir[nr][nc] = sdirect[k]; /* direction we used to get here */
+                    dir[nr][nc] = sdirect[k]; /* direction we used to get here */
 
-		    if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
-			at(nr, nc);
-			printw("%c", ">/^\\</v\\  ~"[(int)(dir[nr][nc])]);
-		    }
-		}
-	    }
+                    if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
+                        at(nr, nc);
+                        printw("%c", ">/^\\</v\\  ~"[(int)(dir[nr][nc])]);
+                    }
+                }
+            }
 
-	    if (type == 0) {
-		break;
-	    }
+            if (type == 0) {
+                break;
+            }
 
-	    type = 0;
-	}
+            type = 0;
+        }
     }
 }

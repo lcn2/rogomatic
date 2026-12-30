@@ -52,7 +52,7 @@ extern void set_rgmdir(bool time_subpath);
 char genelock[TY_BUF + PAD] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
 char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
 char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting:          ", "using arrows:     ",
-			    "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
+                            "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 bool quiet = false; /* true ==> quiet mode */
 
 int
@@ -70,48 +70,48 @@ main(int argc, char *argv[])
 
     /* Get the options */
     while (--argc > 0 && (*++argv)[0] == '-') {
-	while (*++(*argv)) {
-	    switch (**argv) {
-	    case 'a':
-		full = 2;
-		break;
-	    case 'i':
-		init++;
-		break;
-	    case 'f':
-		full = 1;
-		break;
-	    case 'm':
-		m = atoi(*argv + 1);
-		SKIPARG;
-		printf("Gene pool size %d.\n", m);
-		break;
-	    case 's':
-		seed = (unsigned int)atoi(*argv + 1);
-		SKIPARG;
-		printf("Random seed %d.\n", m);
-		break;
-	    case 'v':
-		version = atoi(*argv + 1);
-		SKIPARG;
-		printf("Rogue version %d.\n", version);
-		break;
-	    default:
-		quit(1, "Usage: gene [-if] [-m<<value>>] [-s<<value>>] [-v<<value>>] [genepool]\n");
-		not_reached();
-	    }
-	}
+        while (*++(*argv)) {
+            switch (**argv) {
+            case 'a':
+                full = 2;
+                break;
+            case 'i':
+                init++;
+                break;
+            case 'f':
+                full = 1;
+                break;
+            case 'm':
+                m = atoi(*argv + 1);
+                SKIPARG;
+                printf("Gene pool size %d.\n", m);
+                break;
+            case 's':
+                seed = (unsigned int)atoi(*argv + 1);
+                SKIPARG;
+                printf("Random seed %d.\n", m);
+                break;
+            case 'v':
+                version = atoi(*argv + 1);
+                SKIPARG;
+                printf("Rogue version %d.\n", version);
+                break;
+            default:
+                quit(1, "Usage: gene [-if] [-m<<value>>] [-s<<value>>] [-v<<value>>] [genepool]\n");
+                not_reached();
+            }
+        }
     }
 
     if (argc > 0) {
-	if (readgenes(argv[0])) { /* Read the gene pool */
-	    analyzepool(full);	  /* Print a summary */
-	} else {
-	    quit(0, ERROR_FMT "Cannot read file: %s\n", ERROR_ARGS, argv[0]);
-	    not_reached();
-	}
+        if (readgenes(argv[0])) { /* Read the gene pool */
+            analyzepool(full);    /* Print a summary */
+        } else {
+            quit(0, ERROR_FMT "Cannot read file: %s\n", ERROR_ARGS, argv[0]);
+            not_reached();
+        }
 
-	exit(0);
+        exit(0);
     }
 
     /* No file argument, assign the gene log and pool file names */
@@ -123,14 +123,14 @@ main(int argc, char *argv[])
 
     lock_fd = lock_file(__func__, NULL, genelock);
     if (init) {
-	rogo_srand(seed);	       /* Set the random number generator */
-	rogo_openlog(genelog);	       /* Open the gene log file */
-	initpool(MAXKNOB, m);	       /* Random starting point */
-	writegenes(genepool);	       /* Write out the gene pool */
-	rogo_closelog();	       /* Close the log file */
+        rogo_srand(seed);              /* Set the random number generator */
+        rogo_openlog(genelog);         /* Open the gene log file */
+        initpool(MAXKNOB, m);          /* Random starting point */
+        writegenes(genepool);          /* Write out the gene pool */
+        rogo_closelog();               /* Close the log file */
     } else if (!readgenes(genepool)) { /* Read the gene pool */
-	quit(1, ERROR_FMT "Cannot read file '%s'\n", ERROR_ARGS, genepool);
-	not_reached();
+        quit(1, ERROR_FMT "Cannot read file '%s'\n", ERROR_ARGS, genepool);
+        not_reached();
     }
     unlock_file(__func__, lock_fd);
 

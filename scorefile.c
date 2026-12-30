@@ -78,25 +78,25 @@ add_score(char *new_line, char *vers, int ntrm)
 
     /* Now create a temporary to copy into */
     if ((newlog = wopen(delfil, "a")) == NULL) {
-	quit(1, ERROR_FMT "Unable to write: %s: %s\n", ERROR_ARGS, delfil, strerror(errno));
-	not_reached();
+        quit(1, ERROR_FMT "Unable to write: %s: %s\n", ERROR_ARGS, delfil, strerror(errno));
+        not_reached();
     } else {
-	fprintf(newlog, "%s\n", new_line);
-	fflush(newlog);
-	fclose(newlog);
+        fprintf(newlog, "%s\n", new_line);
+        fflush(newlog);
+        fclose(newlog);
     }
 
     /* unlock */
     unlock_file(__func__, lock_fd);
     if (delfil != NULL) {
-	free(delfil);
-	delfil = NULL;
+        free(delfil);
+        delfil = NULL;
     }
 
     /* free path */
     if (delfil != NULL) {
-	free(delfil);
-	delfil = NULL;
+        free(delfil);
+        delfil = NULL;
     }
 
     uncritical();
@@ -114,12 +114,12 @@ dumpscore(char *vers)
     char *newfil = NULL;    /* rogomatic new file path */
     char *allfil = NULL;    /* rogomatic all scores file path */
     char cmd[BIGBUF + PAD]; /* shell command buffer, +1 for paranoia */
-    FILE *scoref;	    /* score file stream */
-    FILE *deltaf;	    /* delta file stream */
-    int oldmask;	    /* original umask */
-    int lock_fd;	    /* lock file descriptor */
-    int code = 0;	    /* command exit code */
-    int ret;		    /* link(2) return code */
+    FILE *scoref;           /* score file stream */
+    FILE *deltaf;           /* delta file stream */
+    int oldmask;            /* original umask */
+    int lock_fd;            /* lock file descriptor */
+    int code = 0;           /* command exit code */
+    int ret;                /* link(2) return code */
     char ch;
 
     /* zeroize arrays */
@@ -143,114 +143,114 @@ dumpscore(char *vers)
     /* If there are new scores, sort and merge them into the score file */
     if (deltaf != NULL) {
 
-	fclose(deltaf);
+        fclose(deltaf);
 
-	/* Defer interrupts while mucking with the score file */
-	critical();
+        /* Defer interrupts while mucking with the score file */
+        critical();
 
-	/* Make certain any new files are world writable */
-	oldmask = umask(0);
+        /* Make certain any new files are world writable */
+        oldmask = umask(0);
 
-	/* If we have an old file and a delta file, merge them */
-	if (scoref != NULL) {
+        /* If we have an old file and a delta file, merge them */
+        if (scoref != NULL) {
 
-	    /* first sort command and args */
-	    char *args_0[] = {"sort", "-k", "+6nr", "-o", newfil, delfil, NULL};
+            /* first sort command and args */
+            char *args_0[] = {"sort", "-k", "+6nr", "-o", newfil, delfil, NULL};
 
-	    /* second sort command and args */
-	    char *args_1[] = {"sort", "-k", "+6nr", "-o", allfil, newfil, scrfil, NULL};
+            /* second sort command and args */
+            char *args_1[] = {"sort", "-k", "+6nr", "-o", allfil, newfil, scrfil, NULL};
 
-	    /* close out the score file */
-	    fclose(scoref);
+            /* close out the score file */
+            fclose(scoref);
 
-	    /*
-	     * sort delta score file into a new rogomatic score file
-	     */
-	    code = fork_exec("sort", args_0);
-	    if (code != 0) {
-		quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, newfil, delfil, code);
-		not_reached();
-	    }
+            /*
+             * sort delta score file into a new rogomatic score file
+             */
+            code = fork_exec("sort", args_0);
+            if (code != 0) {
+                quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, newfil, delfil, code);
+                not_reached();
+            }
 
-	    /*
-	     * sort merge the new rogomatic score file, and existing rogomatic score file into rogomatic all score file
-	     */
-	    code = fork_exec("sort", args_1);
-	    if (code != 0) {
-		quit(1, ERROR_FMT "sort -k +6nr -o %s %s %s failed, exit code: %d\n", ERROR_ARGS, allfil, newfil, scrfil, code);
-		not_reached();
-	    }
+            /*
+             * sort merge the new rogomatic score file, and existing rogomatic score file into rogomatic all score file
+             */
+            code = fork_exec("sort", args_1);
+            if (code != 0) {
+                quit(1, ERROR_FMT "sort -k +6nr -o %s %s %s failed, exit code: %d\n", ERROR_ARGS, allfil, newfil, scrfil, code);
+                not_reached();
+            }
 
-	    if (filelength(allfil) != filelength(delfil) + filelength(scrfil)) {
-		/* unlink */
-		unlink(newfil);
-		unlink(allfil);
+            if (filelength(allfil) != filelength(delfil) + filelength(scrfil)) {
+                /* unlink */
+                unlink(newfil);
+                unlink(allfil);
 
-		/* unlock */
-		unlock_file(__func__, lock_fd);
-		quit(1, ERROR_FMT "new file is wrong length!\n", ERROR_ARGS);
-		not_reached();
-	    } else {
-		/* New file is okay, unlink old files and pointer swap score file */
-		unlink(delfil);
-		unlink(newfil);
-		unlink(scrfil);
-		ret = link(allfil, scrfil);
-		if (ret < 0) {
-		    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u link(%s, %s) failed, exit code: %d: %s\n", __func__,
-			 __FILE__, __LINE__, dnum, allfil, scrfil, ret, strerror(errno));
-		    not_reached();
-		}
-		unlink(allfil);
-	    }
+                /* unlock */
+                unlock_file(__func__, lock_fd);
+                quit(1, ERROR_FMT "new file is wrong length!\n", ERROR_ARGS);
+                not_reached();
+            } else {
+                /* New file is okay, unlink old files and pointer swap score file */
+                unlink(delfil);
+                unlink(newfil);
+                unlink(scrfil);
+                ret = link(allfil, scrfil);
+                if (ret < 0) {
+                    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u link(%s, %s) failed, exit code: %d: %s\n", __func__,
+                         __FILE__, __LINE__, dnum, allfil, scrfil, ret, strerror(errno));
+                    not_reached();
+                }
+                unlink(allfil);
+            }
 
-	    scoref = fopen(scrfil, "r");
-	} else
-	/* Only have delta file, sort into scorefile and unlink delta */
-	{
+            scoref = fopen(scrfil, "r");
+        } else
+        /* Only have delta file, sort into scorefile and unlink delta */
+        {
 
-	    /* first sort command and args */
-	    char *args[] = {"sort", "-k", "+6nr", "-o", scrfil, delfil, NULL};
+            /* first sort command and args */
+            char *args[] = {"sort", "-k", "+6nr", "-o", scrfil, delfil, NULL};
 
-	    /*
-	     * sort delta score file into a rogomatic score file
-	     */
-	    code = fork_exec("sort", args);
-	    if (code != 0) {
-		quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, scrfil, delfil, code);
-		not_reached();
-	    }
+            /*
+             * sort delta score file into a rogomatic score file
+             */
+            code = fork_exec("sort", args);
+            if (code != 0) {
+                quit(1, ERROR_FMT "sort -k +6nr -o %s %s failed, exit code: %d\n", ERROR_ARGS, scrfil, delfil, code);
+                not_reached();
+            }
 
-	    unlink(delfil);
-	    scoref = fopen(scrfil, "r");
-	}
+            unlink(delfil);
+            scoref = fopen(scrfil, "r");
+        }
 
-	/* Restore umask */
-	umask(oldmask);
+        /* Restore umask */
+        umask(oldmask);
 
-	/* Restore interrupt status after score file stable */
-	uncritical();
+        /* Restore interrupt status after score file stable */
+        uncritical();
     }
 
     /* Now any new scores have been put into scrfil, read it */
     if (scoref == NULL) {
 
-	/* unlock */
-	unlock_file(__func__, lock_fd);
-	quit(1, ERROR_FMT "Can't find: %s\n", ERROR_ARGS, scrfil);
-	not_reached();
+        /* unlock */
+        unlock_file(__func__, lock_fd);
+        quit(1, ERROR_FMT "Can't find: %s\n", ERROR_ARGS, scrfil);
+        not_reached();
     }
 
     if (!quiet) {
-	printf("Rog-O-Matic Scores against version %s:\n\n", vers);
-	printf("%s%s", "Date        Time     User           Gold Killed by",
-	       "         Lvl  Hp  Str  Ac  Exp        Game Dungeon\n");
+        printf("Rog-O-Matic Scores against version %s:\n\n", vers);
+        printf("%s%s", "Date        Time     User           Gold Killed by",
+               "         Lvl  Hp  Str  Ac  Exp        Game Dungeon\n");
     }
 
     while ((int)(ch = fgetc(scoref)) != EOF) {
-	if (!quiet) {
-	    putchar(ch);
-	}
+        if (!quiet) {
+            putchar(ch);
+        }
     }
 
     fclose(scoref);
@@ -260,20 +260,20 @@ dumpscore(char *vers)
 
     /* free paths */
     if (scrfil != NULL) {
-	free(scrfil);
-	scrfil = NULL;
+        free(scrfil);
+        scrfil = NULL;
     }
     if (delfil != NULL) {
-	free(delfil);
-	scrfil = NULL;
+        free(delfil);
+        scrfil = NULL;
     }
     if (newfil != NULL) {
-	free(newfil);
-	scrfil = NULL;
+        free(newfil);
+        scrfil = NULL;
     }
     if (allfil != NULL) {
-	free(allfil);
-	scrfil = NULL;
+        free(allfil);
+        scrfil = NULL;
     }
 
     exit(0);

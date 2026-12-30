@@ -46,33 +46,33 @@
  * For a child process, and then execute a command (searched for along $PATH), when a list of arguments.
  *
  * given:
- *	file	    - path to file to exec
- *	arglist	    - NULL terminated list of args, starting with file (argv[] style)
+ *      file        - path to file to exec
+ *      arglist     - NULL terminated list of args, starting with file (argv[] style)
  *
  * returns:
- *	exit code from command
+ *      exit code from command
  *
  * Example:
  *
- *	int ret;		(* child exit statis *)
- *	char *newfil;		(* new filename *)
- *	char *delfil;		(* delta filename *)
- *	char *arglist[] = {	(* command to execute and its args, NULL terminated *)
- *	    "sort", "+4nr", "-o", newfil, delfil, NULL
- *	};
+ *      int ret;                (* child exit statis *)
+ *      char *newfil;           (* new filename *)
+ *      char *delfil;           (* delta filename *)
+ *      char *arglist[] = {     (* command to execute and its args, NULL terminated *)
+ *          "sort", "+4nr", "-o", newfil, delfil, NULL
+ *      };
  *
- *	ret = fork_exec("sort", arglist);
- *	if (ret != 0) {
- *	    quit (1, ERROR_FMT "failed to: sort +4nr -o %s %s exit code: %d\n",
- *		     ERROR_ARGS, newfil, delfil, ret);
- *	    not_reached ();
- *	}
+ *      ret = fork_exec("sort", arglist);
+ *      if (ret != 0) {
+ *          quit (1, ERROR_FMT "failed to: sort +4nr -o %s %s exit code: %d\n",
+ *                   ERROR_ARGS, newfil, delfil, ret);
+ *          not_reached ();
+ *      }
  */
 
 int
 fork_exec(char *file, char *arglist[])
 {
-    pid_t pid;	    /* fork(2) return */
+    pid_t pid;      /* fork(2) return */
     pid_t wait_ret; /* waitpid(2) return */
     int stat_loc;   /* status of the dead child process */
     int ret = 0;    /* execvp(3) or child exit return code */
@@ -82,32 +82,32 @@ fork_exec(char *file, char *arglist[])
      */
     pid = fork();
     if (pid < 0) {
-	quit(1, ERROR_FMT "filed to fork: %s\n", ERROR_ARGS, strerror(errno));
-	not_reached();
+        quit(1, ERROR_FMT "filed to fork: %s\n", ERROR_ARGS, strerror(errno));
+        not_reached();
     }
 
     /*
      * child process - exec the command
      */
     if (pid == 0) {
-	ret = execvp(file, arglist);
-	if (ret < 0) {
-	    quit(1, ERROR_FMT "failed to execvp: %s error: %s\n", ERROR_ARGS, file, strerror(errno));
-	    not_reached();
-	}
-	quit(1, ERROR_FMT "child execvp returned with: %jd: error: %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
-	not_reached();
+        ret = execvp(file, arglist);
+        if (ret < 0) {
+            quit(1, ERROR_FMT "failed to execvp: %s error: %s\n", ERROR_ARGS, file, strerror(errno));
+            not_reached();
+        }
+        quit(1, ERROR_FMT "child execvp returned with: %jd: error: %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
+        not_reached();
 
-	/*
-	 * parent process - monitor child process
-	 */
+        /*
+         * parent process - monitor child process
+         */
     } else {
-	wait_ret = waitpid(pid, &stat_loc, 0);
-	if (wait_ret < 0) {
-	    quit(1, ERROR_FMT "failed to waitpid(%jd, &stat_loc, 0): %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
-	    not_reached();
-	}
-	ret = WEXITSTATUS(stat_loc);
+        wait_ret = waitpid(pid, &stat_loc, 0);
+        if (wait_ret < 0) {
+            quit(1, ERROR_FMT "failed to waitpid(%jd, &stat_loc, 0): %s\n", ERROR_ARGS, (intmax_t)pid, strerror(errno));
+            not_reached();
+        }
+        ret = WEXITSTATUS(stat_loc);
     }
 
     /*

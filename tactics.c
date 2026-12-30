@@ -58,10 +58,10 @@
 
 static struct {
     int vertstart, vertend, vertdelt, horstart, horend, hordelt;
-} cb[4] = {{3, R - 3, 1, 1, C - 2, 1},	 /* Top left corner */
-	   {3, R - 3, 1, C - 2, 1, -1},	 /* Top right corner */
-	   {R - 3, 3, -1, C - 2, 1, -1}, /* Bottom right corner */
-	   {R - 3, 3, -1, 1, C - 2, 1}}; /* Bottom left corner */
+} cb[4] = {{3, R - 3, 1, 1, C - 2, 1},   /* Top left corner */
+           {3, R - 3, 1, C - 2, 1, -1},  /* Top right corner */
+           {R - 3, 3, -1, C - 2, 1, -1}, /* Bottom right corner */
+           {R - 3, 3, -1, 1, C - 2, 1}}; /* Bottom left corner */
 
 static int gc = 0; /* Goal corner from 0..3 */
 
@@ -87,7 +87,7 @@ handlearmor(void)
 
     /* Only check when armor status is different */
     if (!newarmor || cursedarmor) {
-	return (0);
+        return (0);
     }
 
     /*
@@ -101,31 +101,31 @@ handlearmor(void)
     obj = havearmor(1, NOPRINT, ANY); /* Get best armor */
 
     if (Level > (version < RV52A ? 8 : 7) && Level < 19 && wearing("maintain armor") == NONE && willrust(obj) &&
-	itemis(obj, KNOWN)) {
-	obj = NONE;
+        itemis(obj, KNOWN)) {
+        obj = NONE;
 
-	if (Level < 13) {
-	    obj = havearmor(1, NOPRINT, RUSTPROOF);
-	}
+        if (Level < 13) {
+            obj = havearmor(1, NOPRINT, RUSTPROOF);
+        }
 
-	if (Level < 13 && obj == NONE) {
-	    obj = havearmor(3, NOPRINT, ANY);
-	}
+        if (Level < 13 && obj == NONE) {
+            obj = havearmor(3, NOPRINT, ANY);
+        }
 
-	if (obj == NONE) {
-	    obj = havearmor(2, NOPRINT, ANY);
-	}
+        if (obj == NONE) {
+            obj = havearmor(2, NOPRINT, ANY);
+        }
     }
 
     /* If  the new armor is really bad, then don't bother wearing any */
     if (obj != NONE && armorclass(obj) > 9 && itemis(obj, KNOWN)) {
-	obj = NONE;
+        obj = NONE;
     }
 
     /* If we are wearing the right armor, then don't bother */
     if (obj == currentarmor) {
-	newarmor = false;
-	return (0);
+        newarmor = false;
+        return (0);
     }
 
     /* Debugging */
@@ -133,12 +133,12 @@ handlearmor(void)
 
     /* Take off the wrong armor */
     if (currentarmor != NONE && takeoff()) {
-	return (1);
+        return (1);
     }
 
     /* Put on the right armor, avoid wearing cursed armor */
     if (obj != NONE) {
-	return (wear(obj));
+        return (wear(obj));
     }
 
     /* If we have no armor, then forget it */
@@ -158,23 +158,23 @@ handleweapon(void)
     int obj;
 
     if ((!newweapon || cursedweapon) && !wielding(thrower)) {
-	return (0);
+        return (0);
     }
 
     /* haveweapon (1) returns the index of the best weapon in the pack */
     if ((obj = haveweapon(1, NOPRINT)) == NONE) {
-	return (0);
+        return (0);
     }
 
     /* If we are not wielding our best weapon, do so */
     if (obj == currentweapon) {
-	newweapon = false;
-	return (0);
+        newweapon = false;
+        return (0);
     } else if (obj != NONE) {
-	return (wield(obj));
+        return (wield(obj));
     } else {
-	newweapon = false;
-	return (0);
+        newweapon = false;
+        return (0);
     }
 }
 
@@ -196,9 +196,9 @@ quaffpotion(void)
 
     /* Take advantage of double haste bug -- assures permanent haste */
     if (!doublehasted && version < RV52A &&
-	((hasted && (obj = havenamed(potion, "haste self")) != NONE) || ((obj = havemult(potion, "haste self", 2)) != NONE)) &&
-	quaff(obj)) {
-	return (1);
+        ((hasted && (obj = havenamed(potion, "haste self")) != NONE) || ((obj = havemult(potion, "haste self", 2)) != NONE)) &&
+        quaff(obj)) {
+        return (1);
     }
 
     /*
@@ -208,35 +208,35 @@ quaffpotion(void)
      */
 
     if (Str == Strmax && (obj = havenamed(potion, "gain strength")) != NONE && quaff(obj)) {
-	return (1);
+        return (1);
     }
 
     if ((Str < 700 || (Str != Strmax && (havenamed(potion, "gain strength") != NONE))) &&
-	(obj = havenamed(potion, "restore strength")) != NONE && quaff(obj)) {
-	return (1);
+        (obj = havenamed(potion, "restore strength")) != NONE && quaff(obj)) {
+        return (1);
     }
 
     if ((Str < 1600 || Level > 12) && (obj = havemult(potion, "restore strength", 2)) != NONE && quaff(obj)) {
-	return (1);
+        return (1);
     }
 
     /* Try to get unblinded by quaffing a potion */
     if (blinded &&
-	((obj = havenamed(potion, "healing")) != NONE || (obj = havenamed(potion, "extra healing")) != NONE ||
-	 (obj = havenamed(potion, "see invisible")) != NONE) &&
-	quaff(obj)) {
-	return (1);
+        ((obj = havenamed(potion, "healing")) != NONE || (obj = havenamed(potion, "extra healing")) != NONE ||
+         (obj = havenamed(potion, "see invisible")) != NONE) &&
+        quaff(obj)) {
+        return (1);
     }
 
     /* Try to get uncosmic by quaffing a potion */
     if (cosmic && (obj = havenamed(potion, "extra healing")) != NONE && quaff(obj)) {
-	return (1);
+        return (1);
     }
 
     if (cosmic && Str != Strmax && (obj = havenamed(potion, "poison")) != NONE) {
-	if ((wearing("sustain strength") != NONE && quaff(obj)) || findring("sustain strength")) {
-	    return (1);
-	}
+        if ((wearing("sustain strength") != NONE && quaff(obj)) || findring("sustain strength")) {
+            return (1);
+        }
     }
 
     /*
@@ -245,12 +245,12 @@ quaffpotion(void)
      */
 
     if ((Hp == Hpmax) &&
-	((obj = havemult(potion, "healing", 2)) != NONE || (obj = havemult(potion, "extra healing", 2)) != NONE ||
-	 (know("blindness") && ((obj = havenamed(potion, "healing")) != NONE)) ||
-	 (know("blindness") && (know("hallucination") || version < RV53A) && Level < 15 &&
-	  ((obj = havenamed(potion, "extra healing")) != NONE))) &&
-	quaff(obj)) {
-	return (1);
+        ((obj = havemult(potion, "healing", 2)) != NONE || (obj = havemult(potion, "extra healing", 2)) != NONE ||
+         (know("blindness") && ((obj = havenamed(potion, "healing")) != NONE)) ||
+         (know("blindness") && (know("hallucination") || version < RV53A) && Level < 15 &&
+          ((obj = havenamed(potion, "extra healing")) != NONE))) &&
+        quaff(obj)) {
+        return (1);
     }
 
     /*
@@ -258,18 +258,18 @@ quaffpotion(void)
      */
 
     if ((Explev > 8 || Level > 13) && (obj = havenamed(potion, "raise level")) != NONE && quaff(obj)) {
-	return (1);
+        return (1);
     }
 
     /* Quaff an unknown potion? */
     if ((Level >= (k_exper / 10) || objcount >= maxobj || Str < 1000 || blinded) && (obj = unknown(potion)) != NONE) {
-	if ((obj2 = wearing("add strength")) != NONE && removering(obj2)) {
-	    return (1);
-	} else if (wearing("sustain strength") == NONE && (obj2 = havenamed(ring, "sustain strength")) != NONE && puton(obj2)) {
-	    return (1);
-	} else if (quaff(obj)) {
-	    return (1);
-	}
+        if ((obj2 = wearing("add strength")) != NONE && removering(obj2)) {
+            return (1);
+        } else if (wearing("sustain strength") == NONE && (obj2 = havenamed(ring, "sustain strength")) != NONE && puton(obj2)) {
+            return (1);
+        } else if (quaff(obj)) {
+            return (1);
+        }
     }
 
     return (0);
@@ -296,45 +296,45 @@ readscroll(void)
 
     /* Check the item specific identify scrolls first */
     if ((((obj = havenamed(Scroll, "identify scroll")) != NONE) && (obj2 = unknown(Scroll)) != NONE) ||
-	(((obj = havenamed(Scroll, "identify armor")) != NONE) && (obj2 = unknown(armor)) != NONE) ||
-	(((obj = havenamed(Scroll, "identify weapon")) != NONE) && (obj2 = unknown(hitter)) != NONE) ||
-	(((obj = havenamed(Scroll, "identify potion")) != NONE) && (obj2 = unknown(potion)) != NONE) ||
-	((obj = havenamed(Scroll, "identify ring, wand or staff")) != NONE &&
-	 ((obj2 = unknown(ring)) != NONE || (obj2 = unknown(wand)) != NONE))) {
-	prepareident(obj2, obj);
-	return (reads(obj));
+        (((obj = havenamed(Scroll, "identify armor")) != NONE) && (obj2 = unknown(armor)) != NONE) ||
+        (((obj = havenamed(Scroll, "identify weapon")) != NONE) && (obj2 = unknown(hitter)) != NONE) ||
+        (((obj = havenamed(Scroll, "identify potion")) != NONE) && (obj2 = unknown(potion)) != NONE) ||
+        ((obj = havenamed(Scroll, "identify ring, wand or staff")) != NONE &&
+         ((obj2 = unknown(ring)) != NONE || (obj2 = unknown(wand)) != NONE))) {
+        prepareident(obj2, obj);
+        return (reads(obj));
     }
 
     /* In older version, have multiple uses for generic identify scrolls */
     if ((obj = havenamed(Scroll, "identify")) != NONE && (currentweapon != NONE) &&
-	(!itemis(currentweapon, KNOWN) && (!usingarrow || goodarrow > R - 4))) {
-	prepareident(currentweapon, obj);
-	return (reads(obj));
+        (!itemis(currentweapon, KNOWN) && (!usingarrow || goodarrow > R - 4))) {
+        prepareident(currentweapon, obj);
+        return (reads(obj));
     }
 
     if ((obj = havenamed(Scroll, "identify")) != NONE &&
-	((obj2 = unknown(ring)) != NONE || (obj2 = unidentified(wand)) != NONE || (obj2 = unidentified(Scroll)) != NONE ||
-	 (Level > 10 && (obj2 = unknown(wand)) != NONE) ||
-	 ((creative || version == RV36A) && ((obj2 = unknown(potion)) != NONE || (obj2 = haveother(Scroll, obj)) != NONE)))) {
-	prepareident(obj2, obj);
-	return (reads(obj));
+        ((obj2 = unknown(ring)) != NONE || (obj2 = unidentified(wand)) != NONE || (obj2 = unidentified(Scroll)) != NONE ||
+         (Level > 10 && (obj2 = unknown(wand)) != NONE) ||
+         ((creative || version == RV36A) && ((obj2 = unknown(potion)) != NONE || (obj2 = haveother(Scroll, obj)) != NONE)))) {
+        prepareident(obj2, obj);
+        return (reads(obj));
     }
 
     if ((cursedarmor || cursedweapon) && (obj = havenamed(Scroll, "remove curse")) != NONE) {
-	return (reads(obj));
+        return (reads(obj));
     }
 
     if ((obj = havenamed(Scroll, "genocide")) != NONE) {
-	return (reads(obj));
+        return (reads(obj));
     }
 
     if (currentweapon != NONE && (goodweapon || usingarrow || MaxLevel > 12) &&
-	(obj = havenamed(Scroll, "enchant weapon")) != NONE) {
-	return (reads(obj));
+        (obj = havenamed(Scroll, "enchant weapon")) != NONE) {
+        return (reads(obj));
     }
 
     if (Level != didreadmap && Level > 12 && (obj = havenamed(Scroll, "magic mapping")) != NONE) {
-	return (reads(obj));
+        return (reads(obj));
     }
 
     /* About to read an unknown scroll. We will assure that we have */
@@ -342,35 +342,35 @@ readscroll(void)
     /* We must also prepare to identify something, just in case.    */
 
     if ((obj = havenamed(Scroll, "enchant armor")) != NONE || (obj = havenamed(Scroll, "protect armor")) != NONE ||
-	((currentweapon != NONE) && (Level >= (k_exper / 10) || objcount >= maxobj || cursedarmor || cursedweapon) &&
-	 (exploredlevel || Level > 18 || know("aggravate monsters")) && (obj = unknown(Scroll)) != NONE)) {
-	prepareident(pickident(), obj);
+        ((currentweapon != NONE) && (Level >= (k_exper / 10) || objcount >= maxobj || cursedarmor || cursedweapon) &&
+         (exploredlevel || Level > 18 || know("aggravate monsters")) && (obj = unknown(Scroll)) != NONE)) {
+        prepareident(pickident(), obj);
 
-	/* Go to a corner to read the scroll */
-	if (version <= RV36B && !know("create monster") && gotocorner()) {
-	    return (1);
-	}
+        /* Go to a corner to read the scroll */
+        if (version <= RV36B && !know("create monster") && gotocorner()) {
+            return (1);
+        }
 
-	/* Must put on our good armor first */
-	if (!cursedarmor && (!know("enchant armor") || stlmatch(inven[obj].str, "enchant armor") || !know("protect armor") ||
-			     stlmatch(inven[obj].str, "protect armor"))) {
-	    int obj2 = havearmor(1, NOPRINT, ANY); /* Pick our best armor */
+        /* Must put on our good armor first */
+        if (!cursedarmor && (!know("enchant armor") || stlmatch(inven[obj].str, "enchant armor") || !know("protect armor") ||
+                             stlmatch(inven[obj].str, "protect armor"))) {
+            int obj2 = havearmor(1, NOPRINT, ANY); /* Pick our best armor */
 
-	    if (obj2 == currentarmor) {
-		;
+            if (obj2 == currentarmor) {
+                ;
 
-		/* Take off the bad stuff */
-	    } else if (currentarmor != NONE && takeoff()) {
-		return (1);
+                /* Take off the bad stuff */
+            } else if (currentarmor != NONE && takeoff()) {
+                return (1);
 
-		/* Put on the good stuff */
-	    } else if (obj2 != NONE && wear(obj2)) {
-		return (1);
-	    }
-	}
+                /* Put on the good stuff */
+            } else if (obj2 != NONE && wear(obj2)) {
+                return (1);
+            }
+        }
 
-	/* No armor handling, so read the scroll */
-	return (reads(obj));
+        /* No armor handling, so read the scroll */
+        return (reads(obj));
     }
 
     return (0);
@@ -391,7 +391,7 @@ handlering(void)
     int ring1, ring2;
 
     if (!newring && !beingstalked) {
-	return (0);
+        return (0);
     }
 
     ring1 = havering(1, NOPRINT);
@@ -400,24 +400,24 @@ handlering(void)
     dwait(D_PACK, __func__, "ring1: %d ring2: %d left: %d right: %d", ring1, ring2, leftring, rightring);
 
     if ((leftring == ring1 && rightring == ring2) || (rightring == ring1 && leftring == ring2)) {
-	newring = false;
-	return (0);
+        newring = false;
+        return (0);
     }
 
     if (leftring != NONE && leftring != ring1 && leftring != ring2 && removering(leftring)) {
-	return (1);
+        return (1);
     }
 
     if (rightring != NONE && rightring != ring1 && rightring != ring2 && removering(rightring)) {
-	return (1);
+        return (1);
     }
 
     if (ring1 != leftring && ring1 != rightring && puton(ring1)) {
-	return (1);
+        return (1);
     }
 
     if (ring2 != leftring && ring2 != rightring && puton(ring2)) {
-	return (1);
+        return (1);
     }
 
     return (0);
@@ -438,15 +438,15 @@ findring(char *name)
     int obj;
 
     if ((obj = havenamed(ring, name)) == NONE || wearing(name) != NONE) {
-	return (0);
+        return (0);
     }
 
     if (leftring != NONE && rightring != NONE) {
-	if (stlmatch(inven[leftring].str, "maintain armor")) {
-	    return (removering(rightring));
-	} else {
-	    return (removering(leftring));
-	}
+        if (stlmatch(inven[leftring].str, "maintain armor")) {
+            return (removering(rightring));
+        } else {
+            return (removering(leftring));
+        }
     }
 
     return (puton(obj));
@@ -459,7 +459,7 @@ findring(char *name)
  * Problem: We need to know which side of us the monster is on. Then
  * we could zap him with wands or staves.  This requires some kind of
  * memory and the ability to detect when the motion command (ie 'hit'
- * fails to move us).		MLM
+ * fails to move us).           MLM
  */
 
 int
@@ -468,32 +468,32 @@ grope(int turns)
     int k, moves;
 
     if (atrow < 2 || atcol < 1) {
-	command(T_GROPING, "%ds", (turns > 0) ? turns : 1);
-	return (1);
+        command(T_GROPING, "%ds", (turns > 0) ? turns : 1);
+        return (1);
     }
 
     /* Count adjacent CANGO squares */
     for (k = 0, moves = 0; k < 8; k++) {
-	if (onrc(CANGO, atdrow(k), atdcol(k))) {
-	    moves++;
-	}
+        if (onrc(CANGO, atdrow(k), atdcol(k))) {
+            moves++;
+        }
     }
 
     if (moves > 2 && findsafe()) { /* find a spot with 2 or fewer moves */
-	return (1);
+        return (1);
     }
 
     /* blindir is direction of adjacent CANGO square which is not a trap */
     for (k = 0; k < 4; k++, blindir = (blindir + 2) % 8) {
-	if ((onrc(CANGO | TRAP, atdrow(blindir), atdcol(blindir)) == CANGO)) {
-	    break;
-	}
+        if ((onrc(CANGO | TRAP, atdrow(blindir), atdcol(blindir)) == CANGO)) {
+            break;
+        }
     }
 
     if (turns) {
-	command(T_GROPING, "%c%c%ds", keydir[blindir], keydir[(blindir + 4) & 7], turns);
+        command(T_GROPING, "%c%c%ds", keydir[blindir], keydir[(blindir + 4) & 7], turns);
     } else {
-	command(T_GROPING, "%c%c", keydir[blindir], keydir[(blindir + 4) & 7]);
+        command(T_GROPING, "%c%c", keydir[blindir], keydir[(blindir + 4) & 7]);
     }
 
     blindir = (blindir + 2) % 8;
@@ -510,11 +510,11 @@ findarrow(void)
 {
     /* If wrong version, not using creative strategies or must go find food, then forget it */
     if (version > RV36B || !creative || hungry()) {
-	return (0);
+        return (0);
 
     } else if (!usingarrow && foundarrowtrap && !on(ARROW) && gotowards(trapr, trapc, 0)) {
-	display("Trying for arrow...");
-	return (1);
+        display("Trying for arrow...");
+        return (1);
     }
 
     return (0);
@@ -536,8 +536,8 @@ checkcango(int dir, int turns)
     int r, c, dr, dc;
 
     for (dr = deltr[dir], dc = deltc[dir], r = atrow + dr, c = atcol + dc; turns > 0 && onrc(CANGO | DOOR, r, c) == CANGO;
-	 r += dr, c += dc, turns--)
-	;
+         r += dr, c += dc, turns--)
+        ;
 
     return (turns == 0);
 }
@@ -558,60 +558,60 @@ godownstairs(int running)
     /* While waiting, run back and forth to look for monsters.        */
 
     if (creative && version <= RV36B && !running && foundarrowtrap && usingarrow && have(food) != NONE && goodarrow < 5 &&
-	waitaround()) {
-	saynow("Checking out arrow...");
-	return (1);
+        waitaround()) {
+        saynow("Checking out arrow...");
+        return (1);
     }
 
     /* Check for applicability of this rule */
     if (!new_stairs) {
-	return (0);
+        return (0);
     }
 
     /* If we are on the stairs, perhaps we should rest up some */
     p = between((Explev + larder) * 10, 60, 100);
 
     if (atrow == stairrow && atcol == staircol && !running && larder > 0 && Hp < max(10, percent(Hpmax, p))) {
-	command(T_RESTING, "s");
-	display("Resting on stairs before next level");
-	return (1);
+        command(T_RESTING, "s");
+        display("Resting on stairs before next level");
+        return (1);
     }
 
     /* Allow other rules a chance to notice that we are done with the level */
     if (on(STAIRS) && !exploredlevel) {
-	exploredlevel = true;
-	return (1);
+        exploredlevel = true;
+        return (1);
     }
 
     /* If we are floating, we cant go down, either rest or fail */
     if (floating && running) {
-	saynow("Cannot escape, floating in mid-air!");
-	return (0);
+        saynow("Cannot escape, floating in mid-air!");
+        return (0);
     } else if (floating) {
-	saynow("Floating above stairs...");
-	command(T_RESTING, "s");
-	return (1);
+        saynow("Floating above stairs...");
+        command(T_RESTING, "s");
+        return (1);
     }
 
     /* If we are on the stairs, go down */
     if (on(STAIRS)) {
-	halftimeshow(Level);
+        halftimeshow(Level);
 
-	/* Send the DOWN command and return */
-	command(T_MOVING, ">");
-	return (1);
+        /* Send the DOWN command and return */
+        command(T_MOVING, ">");
+        return (1);
     }
 
     /* If we are running and can run to the next level, do that */
     if (running && makemove(RUNDOWN, genericinit, downvalue, REEVAL)) {
-	return (1);
+        return (1);
     }
 
     /* If we see the stairs or a trap door, go there */
     if (!running && makemove(DOWNMOVE, genericinit, downvalue, REUSE)) {
-	goalr = targetrow;
-	goalc = targetcol; /* Set a goal (CPU time hack) */
-	return (1);
+        goalr = targetrow;
+        goalc = targetcol; /* Set a goal (CPU time hack) */
+        return (1);
     }
 
     new_stairs = false;
@@ -634,43 +634,43 @@ plunge(void)
 {
     /* Check for applicability of this rule */
     if (stairrow == NONE && !foundtrapdoor) {
-	return (0);
+        return (0);
     }
 
     if (have(amulet) != NONE) {
-	return (0);
+        return (0);
     }
 
     if (teleported > (larder + 1) * 5 && godownstairs(NOTRUNNING)) {
-	if (!on(STAIRS)) {
-	    saynow("Giving up on level, too much teleporting");
-	}
+        if (!on(STAIRS)) {
+            saynow("Giving up on level, too much teleporting");
+        }
 
-	return (1);
+        return (1);
     }
 
     if (Level >= PLUNGE_LVL && Level < 26 && godownstairs(NOTRUNNING)) {
-	if (!on(STAIRS)) {
-	    saynow("Plunge mode!!!");
-	}
+        if (!on(STAIRS)) {
+            saynow("Plunge mode!!!");
+        }
 
-	return (1);
+        return (1);
     }
 
     if (aggravated && godownstairs(NOTRUNNING)) {
-	if (!on(STAIRS)) {
-	    saynow("Running from aggravated monsters");
-	}
+        if (!on(STAIRS)) {
+            saynow("Running from aggravated monsters");
+        }
 
-	return (1);
+        return (1);
     }
 
     if (haveexplored(9) && godownstairs(NOTRUNNING)) {
-	if (!on(STAIRS)) {
-	    saynow("Level explored");
-	}
+        if (!on(STAIRS)) {
+            saynow("Level explored");
+        }
 
-	return (1);
+        return (1);
     }
 
     return (0);
@@ -687,20 +687,20 @@ waitaround(void)
     int i, j;
 
     if (gotowardsgoal()) {
-	return (1);
+        return (1);
     }
 
     ++gc;
     gc = gc % 4;
 
     for (i = cb[gc].vertstart; i != cb[gc].vertend; i += cb[gc].vertdelt) {
-	for (j = cb[gc].horstart; j != cb[gc].horend; j += cb[gc].hordelt) {
-	    if (onrc(BEEN | CANGO | ROOM, i, j) && !onrc(TRAP, i, j) && gotowards(i, j, 0)) {
-		goalr = i;
-		goalc = j;
-		return (1);
-	    }
-	}
+        for (j = cb[gc].horstart; j != cb[gc].horend; j += cb[gc].hordelt) {
+            if (onrc(BEEN | CANGO | ROOM, i, j) && !onrc(TRAP, i, j) && gotowards(i, j, 0)) {
+                goalr = i;
+                goalc = j;
+                return (1);
+            }
+        }
     }
 
     return (0);
@@ -721,42 +721,42 @@ goupstairs(int running)
 
     /* Check for applicability of this rule */
     if (stairrow == NONE || have(amulet) == NONE || !running) {
-	return (0);
+        return (0);
     }
 
     /* If we are on the stairs, then check for win, else go up */
     if (atrow == stairrow && atcol == staircol) {
-	/* If we are about to win, dump any magic arrows or minus things */
-	if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && throw(obj, 0)) {
-	    return (1);
+        /* If we are about to win, dump any magic arrows or minus things */
+        if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && throw(obj, 0)) {
+            return (1);
 
-	    /* No magic arrows, time to leave */
-	} else if (Level == 1) {
-	    /* Send an up command and a space to clear the 'You Made It' */
-	    sendnow("< ");
+            /* No magic arrows, time to leave */
+        } else if (Level == 1) {
+            /* Send an up command and a space to clear the 'You Made It' */
+            sendnow("< ");
 
-	    /* Now read chars until we have the end of the inventory. */
-	    /* Note misspelling in Rogue 'Peices', so don't assume anything */
-	    waitfor("Gold P");
+            /* Now read chars until we have the end of the inventory. */
+            /* Note misspelling in Rogue 'Peices', so don't assume anything */
+            waitfor("Gold P");
 
-	    /* Note that quitrogue sends a '\n' to get the score */
-	    quitrogue("total winner", Gold, 0);
+            /* Note that quitrogue sends a '\n' to get the score */
+            quitrogue("total winner", Gold, 0);
 
-	    /*
-	     * record the final state to the end of the level log
-	     */
-	    levellog_append("total winner");
-	    return (1);
+            /*
+             * record the final state to the end of the level log
+             */
+            levellog_append("total winner");
+            return (1);
 
-	    /* Not at the top yet, keep on trucking */
-	} else {
-	    command(T_MOVING, "<");
-	    return (1);
-	}
+            /* Not at the top yet, keep on trucking */
+        } else {
+            command(T_MOVING, "<");
+            return (1);
+        }
 
-	/* If we know where the stairs are, go there */
+        /* If we know where the stairs are, go there */
     } else if ((goalr = stairrow) > 0 && (goalc = staircol) > 0 && gotowards(goalr, goalc, running)) {
-	return (1);
+        return (1);
     }
 
     return (0);
@@ -777,9 +777,9 @@ goupstairs(int running)
  * don't plan to shoot arrows, then rest up so as to heal one hit point.
  * If we are critically low, rest up one turn at a time.
  *
- * Other considerations:	Don't move if confused or cosmic.
- *				Drink healing potions if really low.
- *				Don't rest when hungry (and no food)
+ * Other considerations:        Don't move if confused or cosmic.
+ *                              Drink healing potions if really low.
+ *                              Don't rest when hungry (and no food)
  */
 
 int
@@ -789,21 +789,21 @@ restup(void)
 
     /* If we are confused, sit still so we don't bump into anything bad */
     if (confused) {
-	command(T_RESTING, "s");
-	return (1);
+        command(T_RESTING, "s");
+        return (1);
     }
 
     /* If cosmic and plenty of hit points and food, rest for long periods */
     if (cosmic && (Hp >= percent(Hpmax, 80)) && larder > 2) {
-	display("Oh wow man, I'm contemplating my navel!");
-	command(T_RESTING, "100s");
-	return (1);
+        display("Oh wow man, I'm contemplating my navel!");
+        command(T_RESTING, "100s");
+        return (1);
     }
 
     /* If we are well, return */
     if (Hp >= max(8, percent(Hpmax, between(Explev * 10 + k_rest - 50, 40, 80)))) {
-	unrest();
-	return (0);
+        unrest();
+        return (0);
     }
 
     /*
@@ -812,16 +812,16 @@ restup(void)
      */
 
     if (Hp < Level + 10 && Hp < Hpmax / 3 &&
-	((obj = havemult(potion, "extra healing", 2)) != NONE || (obj = havemult(potion, "healing", 2)) != NONE ||
-	 (know("hallucination") && (obj = havenamed(potion, "extra healing")) != NONE) ||
-	 (know("blindness") && (obj = havenamed(potion, "healing")) != NONE)) &&
-	quaff(obj)) {
-	return (1);
+        ((obj = havemult(potion, "extra healing", 2)) != NONE || (obj = havemult(potion, "healing", 2)) != NONE ||
+         (know("hallucination") && (obj = havenamed(potion, "extra healing")) != NONE) ||
+         (know("blindness") && (obj = havenamed(potion, "healing")) != NONE)) &&
+        quaff(obj)) {
+        return (1);
     }
 
     /* Don't rest when we havent enough to eat */
     if (hungry()) {
-	return (0);
+        return (0);
     }
 
     display("Resting up...");
@@ -831,7 +831,7 @@ restup(void)
      */
 
     if (movetorest()) {
-	return (1);
+        return (1);
     }
 
     /*
@@ -844,7 +844,7 @@ restup(void)
     turns = (Level < 8) ? (20 - Explev * 2) : 3;
 
     if ((!darkroom() && ammo) || Hp < Level * 2 + 8 || Level > 15) {
-	turns = 1;
+        turns = 1;
     }
 
     command(T_RESTING, "%ds", turns);
@@ -860,24 +860,24 @@ int
 gotowardsgoal(void)
 {
     if (goalr > 0 && goalc > 0) { /* Keep on trucking */
-	if (goalr == atrow && goalc == atcol) {
-	    goalr = NONE;
-	    goalc = NONE;
-	} else if (gotowards(goalr, goalc, 0)) {
-	    return (1);
-	} else {
-	    goalr = NONE;
-	    goalc = NONE;
-	}
+        if (goalr == atrow && goalc == atcol) {
+            goalr = NONE;
+            goalc = NONE;
+        } else if (gotowards(goalr, goalc, 0)) {
+            return (1);
+        } else {
+            goalr = NONE;
+            goalc = NONE;
+        }
     }
 
     return (0);
 }
 
 /*
- * gotocorner:	Find a corner using downright and try to go there.
- *		This is done so we can destroy old wands by throwing
- *		them into the corner (which destroys them).
+ * gotocorner:  Find a corner using downright and try to go there.
+ *              This is done so we can destroy old wands by throwing
+ *              them into the corner (which destroys them).
  */
 
 int
@@ -886,19 +886,19 @@ gotocorner(void)
     int r, c;
 
     if (!downright(&r, &c)) {
-	return (0);
+        return (0);
     }
 
     if (debug(D_SCREEN)) {
-	saynow("Gotocorner called:");
-	mvaddch(r, c, 'T');
-	at(row, col);
+        saynow("Gotocorner called:");
+        mvaddch(r, c, 'T');
+        at(row, col);
     }
 
     if (gotowards(r, c, 0)) {
-	goalr = r;
-	goalc = c;
-	return (1);
+        goalr = r;
+        goalc = c;
+        return (1);
     }
 
     return (0);
@@ -912,7 +912,7 @@ int
 light(void)
 {
     if (Level < 17) {
-	return (0);
+        return (0);
     }
 
     return (lightroom());
@@ -929,25 +929,25 @@ shootindark(void)
 
     /* If no longer arching in the dark, fail */
     if (darkturns < 1 || darkdir == NONE || !darkroom()) {
-	return (0);
+        return (0);
     }
 
     darkturns--; /* Count off turns till he reaches us */
 
     /* If he is one turn away, switch back to our sword */
     if (!cursedweapon && wielding(thrower) && darkturns == 0 && handleweapon()) {
-	dwait(D_BATTLE, __func__, "Switching to 4th sword");
-	return (1);
+        dwait(D_BATTLE, __func__, "Switching to 4th sword");
+        return (1);
     }
 
     /* If we have room, switch to our bow */
     if (!cursedweapon && !wielding(thrower) && darkturns > 3 && (bow = havebow(1, NOPRINT)) != NONE && wield(bow)) {
-	return (1);
+        return (1);
     }
 
     /* Fail if we have run out of arrows */
     if ((obj = havemissile()) == NONE) {
-	return (0);
+        return (0);
     }
 
     /* Throw the arrow in the arching direction */
@@ -962,7 +962,7 @@ int
 dinnertime(void)
 {
     if ((havefood(5) && objcount == maxobj && !droppedscare) || (larder > 0 && hungry())) {
-	return (eat());
+        return (eat());
     }
 
     return (0);
@@ -981,30 +981,30 @@ trywand(void)
     /* If we aren't in a room, if there are monsters around,  */
     /* or we are in the dark, then we can't try this strategy */
     if (!on(ROOM) || mlistlen || darkroom()) {
-	return (0);
+        return (0);
     }
 
     /* Have we a wand to identify? */
     if (((obj = unknown(wand)) == NONE) || (itemis(obj, WORTHLESS))) {
-	return (0);
+        return (0);
     } else if (used(inven[obj].str)) {
-	return (0);
+        return (0);
     }
 
     /* Look for a wall either 3 or 4 away */
     for (dir = 0; dir < 8; dir += 2) {
-	for (count = 0, r = atrow, c = atcol; if_onrc(CANGO | DOOR, r, c) == CANGO; r += deltr[dir], c += deltc[dir]) {
-	    count++;
-	}
+        for (count = 0, r = atrow, c = atcol; if_onrc(CANGO | DOOR, r, c) == CANGO; r += deltr[dir], c += deltc[dir]) {
+            count++;
+        }
 
-	if (count == 4 || count == 5) {
-	    break; /* Found a likely wall */
-	}
+        if (count == 4 || count == 5) {
+            break; /* Found a likely wall */
+        }
     }
 
     /* If we couldnt find room, then fail */
     if (dir > 7) {
-	return (0);
+        return (0);
     }
 
     /* point the wand */
@@ -1021,8 +1021,8 @@ eat(void)
     int obj;
 
     if ((obj = have(food)) != NONE) {
-	command(T_HANDLING, "e%c", LETTER(obj));
-	return (1);
+        command(T_HANDLING, "e%c", LETTER(obj));
+        return (1);
     }
 
     return (0);

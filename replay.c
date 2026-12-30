@@ -70,7 +70,7 @@ positionreplay(void)
     saynow("Which level (f=first, p=previous, c=current, n=next, l=last): ");
 
     if (isupper((cmd = getch()))) {
-	cmd = tolower(cmd);
+        cmd = tolower(cmd);
     }
 
     /* Clear the prompt */
@@ -83,9 +83,9 @@ positionreplay(void)
     case 'c':
     case 'n':
     case 'l':
-	break;
+        break;
     default:
-	return;
+        return;
     }
 
     /* Save the current position in the file */
@@ -93,59 +93,59 @@ positionreplay(void)
 
     /* Read the log file, if we have not already done so */
     if (!logdigested) {
-	saynow("Reading whole log file to find levels...");
+        saynow("Reading whole log file to find levels...");
 
-	if (!findlevel(logfile, levpos, &numlev, MAXNUMLEV)) {
-	    saynow("Findlevel failed! Let's try to get back to where we were...");
-	    fseek(logfile, curpos, 0);
-	    return;
-	}
+        if (!findlevel(logfile, levpos, &numlev, MAXNUMLEV)) {
+            saynow("Findlevel failed! Let's try to get back to where we were...");
+            fseek(logfile, curpos, 0);
+            return;
+        }
 
-	logdigested = true;
+        logdigested = true;
     }
 
     /* Now figure out the current level (so relative commands will work) */
     for (curlev = 0; curlev < numlev - 1; curlev++) {
-	if (levpos[curlev + 1].pos > curpos) {
-	    break;
-	}
+        if (levpos[curlev + 1].pos > curpos) {
+            break;
+        }
     }
 
     /* Now clear the screen, position the log file, and return */
     switch (cmd) {
     case 'f':
-	fseek(logfile, levpos[0].pos, 0);
-	break;
+        fseek(logfile, levpos[0].pos, 0);
+        break;
 
     case 'p':
-	if (curlev > 0) {
-	    fseek(logfile, levpos[curlev - 1].pos, 0);
-	} else {
-	    fseek(logfile, levpos[0].pos, 0);
-	}
+        if (curlev > 0) {
+            fseek(logfile, levpos[curlev - 1].pos, 0);
+        } else {
+            fseek(logfile, levpos[0].pos, 0);
+        }
 
-	break;
+        break;
     case 'c':
-	fseek(logfile, levpos[curlev].pos, 0);
-	break;
+        fseek(logfile, levpos[curlev].pos, 0);
+        break;
 
     case 'n':
-	if (curlev < numlev - 1) {
-	    fseek(logfile, levpos[curlev + 1].pos, 0);
-	} else {
-	    fseek(logfile, levpos[curlev].pos, 0);
-	}
+        if (curlev < numlev - 1) {
+            fseek(logfile, levpos[curlev + 1].pos, 0);
+        } else {
+            fseek(logfile, levpos[curlev].pos, 0);
+        }
 
-	break;
+        break;
     case 'l':
-	fseek(logfile, levpos[numlev - 1].pos, 0);
-	break;
+        fseek(logfile, levpos[numlev - 1].pos, 0);
+        break;
     default:
-	fseek(logfile, 0L, 0);
+        fseek(logfile, 0L, 0);
     }
 
     clearscreen(); /* Clear the screen */
-    Level = -1;	   /* Force a newlevel() call */
+    Level = -1;    /* Force a newlevel() call */
 }
 
 /*
@@ -166,30 +166,30 @@ findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
     rewind(f);
 
     while ((ch = getc(f)) != '\n' && (int)ch != EOF)
-	;
+        ;
 
     /* This is that start of level one */
     lvpos[l].pos = ftell(f);
 
     if (!findmatch(f, FIRSTLEVSTR)) {
-	rewind(f);
-	return (FAILURE);
+        rewind(f);
+        return (FAILURE);
     }
 
     ret = fillstruct(f, &lvpos[l]);
     if (ret != SUCCESS) {
-	rewind(f);
-	return (FAILURE);
+        rewind(f);
+        return (FAILURE);
     }
 
     while (++l <= maxnum && findmatch(f, NEWLEVSTR)) {
-	fseek(f, (long)-strlen(POSITAT), 1);
-	lvpos[l].pos = ftell(f);
-	ret = fillstruct(f, &lvpos[l]);
-	if (ret != SUCCESS) {
-	    rewind(f);
-	    return (FAILURE);
-	}
+        fseek(f, (long)-strlen(POSITAT), 1);
+        lvpos[l].pos = ftell(f);
+        ret = fillstruct(f, &lvpos[l]);
+        if (ret != SUCCESS) {
+            rewind(f);
+            return (FAILURE);
+        }
     }
 
     *nmlev = l;
@@ -218,57 +218,57 @@ fillstruct(FILE *f, struct levstruct *lev)
     lev->exp = 0;
 
     if (!findmatch(f, "Level:")) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     ret = fscanf(f, "%d", &lev->level);
     if (ret != 1) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     if (!findmatch(f, "Gold:")) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     ret = fscanf(f, "%d", &lev->gold);
     if (ret != 1) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     if (!findmatch(f, "Hp:")) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     ret = fscanf(f, "%d(%d)", &lev->hp, &lev->hpmax);
     if (ret != 2) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     if (!findmatch(f, "Str:")) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     ret = fscanf(f, "%d(%d)", &lev->str, &lev->strmax);
     if (ret != 2) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     if (!findmatch(f, ":")) {
-	return (FAILURE); /* Armor class */
+        return (FAILURE); /* Armor class */
     }
 
     ret = fscanf(f, "%d", &lev->ac);
     if (ret != 1) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     if (!findmatch(f, "Exp:")) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     ret = fscanf(f, "%d/%d", &lev->explev, &lev->exp);
     if (ret != 2) {
-	return (FAILURE);
+        return (FAILURE);
     }
 
     saynow("Found level %d, has %d gold...", lev->level, lev->gold);
@@ -289,14 +289,14 @@ findmatch(FILE *f, char *s)
     char *m = s, ch;
 
     while (*m && (int)(ch = fgetc(f)) != EOF) {
-	if (ch != *(m++)) {
-	    m = s;
-	}
+        if (ch != *(m++)) {
+            m = s;
+        }
     }
 
     if (*m) {
-	return (0);
+        return (0);
     } else {
-	return (1);
+        return (1);
     }
 }

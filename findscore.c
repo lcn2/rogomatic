@@ -73,26 +73,26 @@ findscore (char *rogue, char *roguename)
 
   if (! feof (tmpfil)) {
     while (fgets (buffer, BUFSIZ, tmpfil) != NULL) {
-      s = buffer;				/* point s at buffer */
+      s = buffer;                               /* point s at buffer */
 
-      while (ISDIGIT (*s)) s++;			/* Skip over rank */
+      while (ISDIGIT (*s)) s++;                 /* Skip over rank */
 
-      while (*s == ' ' || *s == '\t') s++;	/* Skip to score */
+      while (*s == ' ' || *s == '\t') s++;      /* Skip to score */
 
-      score = atoi (s);				/* Read score */
+      score = atoi (s);                         /* Read score */
 
-      while (ISDIGIT (*s)) s++;			/* Skip over score */
+      while (ISDIGIT (*s)) s++;                 /* Skip over score */
 
-      while (*s == ' ' || *s == '\t') s++;	/* Skip to player */
+      while (*s == ' ' || *s == '\t') s++;      /* Skip to player */
 
-      if (stlmatch (s, roguename)) {	/* Found our heros name */
-        if (best < 0) best = score;		/* Rogy is on top! */
+      if (stlmatch (s, roguename)) {    /* Found our heros name */
+        if (best < 0) best = score;             /* Rogy is on top! */
 
-        break;					/* 'best' is now target */
+        break;                                  /* 'best' is now target */
       }
 
-      if (score < best || best < 0)		/* Save smallest score */
-        best = score;				/*  above Rogy's score */
+      if (score < best || best < 0)             /* Save smallest score */
+        best = score;                           /*  above Rogy's score */
     }
   }
 

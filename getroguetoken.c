@@ -69,15 +69,15 @@ rogue_log_open(const char *filename)
 {
     /* just return true if rogomatic game log is already open */
     if (fecho != NULL) {
-	return true;
+        return true;
     }
 
     fecho = fopen(filename, "w");
 
     if (fecho != NULL) {
-	fprintf(fecho, "Rogomatic Game Log\n\n");
-	fflush(fecho);
-	cecho = true;
+        fprintf(fecho, "Rogomatic Game Log\n\n");
+        fflush(fecho);
+        cecho = true;
     }
 
     return (fecho != NULL);
@@ -90,17 +90,17 @@ void
 rogue_log_close(void)
 {
     if (fecho != NULL) {
-	if (logging) {
-	    if (cecho) {
-		fprintf(fecho, "\n");
-	    } else {
-		fprintf(fecho, "\"\n");
-	    }
-	}
+        if (logging) {
+            if (cecho) {
+                fprintf(fecho, "\n");
+            } else {
+                fprintf(fecho, "\"\n");
+            }
+        }
 
-	fflush(fecho);
-	fclose(fecho);
-	fecho = NULL;
+        fflush(fecho);
+        fclose(fecho);
+        fecho = NULL;
     }
 }
 
@@ -111,14 +111,14 @@ void
 rogue_log_write_command(char c)
 {
     if (logging && fecho != NULL) {
-	if (cecho) {
-	    fprintf(fecho, "\nC: \"%c", c);
-	    cecho = !cecho;
-	} else {
-	    fprintf(fecho, "%c", c);
-	}
+        if (cecho) {
+            fprintf(fecho, "\nC: \"%c", c);
+            cecho = !cecho;
+        } else {
+            fprintf(fecho, "%c", c);
+        }
 
-	fflush(fecho);
+        fflush(fecho);
     }
 }
 
@@ -128,8 +128,8 @@ rogue_log_write_command(char c)
  * The screen reading package tokens are defined by termtokens.h.
  *
  * returns:
- *	true ==> character is a special screen reading package token
- *	false ==> character is a normal character
+ *      true ==> character is a special screen reading package token
+ *      false ==> character is a normal character
  */
 
 bool
@@ -157,9 +157,9 @@ is_token(char ch)
     case RC_TOK:
     case SR_TOK:
     case CB_TOK:
-	return true;
+        return true;
     default:
-	break;
+        break;
     }
     return false;
 }
@@ -169,85 +169,85 @@ rogue_log_write_token(char ch)
 {
     /* Log the tokens */
     if (logging && fecho != NULL) {
-	if (!cecho) {
-	    fprintf(fecho, "\"\nR: ");
-	    cecho = !cecho;
-	}
+        if (!cecho) {
+            fprintf(fecho, "\"\nR: ");
+            cecho = !cecho;
+        }
 
-	if (ISPRT(ch)) {
-	    fprintf(fecho, "%c", ch);
-	} else {
-	    switch (ch) {
-	    case BS_TOK:
-		fprintf(fecho, "{bs}");
-		break;
-	    case CE_TOK:
-		fprintf(fecho, "{ce}");
-		break;
-	    case CL_TOK:
-		fprintf(fecho, "{ff}");
-		break;
-	    case CM_TOK:
-		fprintf(fecho, "{cm(%d,%d)}", number1, number2);
-		break;
-	    case CR_TOK:
-		fprintf(fecho, "{cr}");
-		break;
-	    case ER_TOK:
-		fprintf(fecho, "{ERRESC}");
-		break;
-	    case LF_TOK:
-		fprintf(fecho, "{lf}");
-		break;
-	    case ND_TOK:
-		fprintf(fecho, "{nd(%d)}", number1);
-		break;
-	    case SE_TOK:
-		fprintf(fecho, "{se}");
-		break;
-	    case SO_TOK:
-		fprintf(fecho, "{so}");
-		break;
-	    case TA_TOK:
-		fprintf(fecho, "{ta}");
-		break;
-	    case UP_TOK:
-		fprintf(fecho, "{up}");
-		break;
-	    case HM_TOK:
-		fprintf(fecho, "{hm}");
-		break;
-	    case CH_TOK:
-		fprintf(fecho, "{ch(%d,%d)}", number1, number2);
-		break;
-	    case NU_TOK:
-		fprintf(fecho, "{nu(%d)}", number1);
-		break;
-	    case NR_TOK:
-		fprintf(fecho, "{nr(%d)}", number1);
-		break;
-	    case NL_TOK:
-		fprintf(fecho, "{nl(%d)}", number1);
-		break;
-	    case SC_TOK:
-		fprintf(fecho, "{sc}");
-		break;
-	    case RC_TOK:
-		fprintf(fecho, "{rc}");
-		break;
-	    case SR_TOK:
-		fprintf(fecho, "{sr}");
-		break;
-	    case CB_TOK:
-		fprintf(fecho, "{cb}");
-		break;
-	    default:
-		fprintf(fecho, "{ERR%o}", ch);
-		ch = ER_TOK;
-	    }
-	}
+        if (ISPRT(ch)) {
+            fprintf(fecho, "%c", ch);
+        } else {
+            switch (ch) {
+            case BS_TOK:
+                fprintf(fecho, "{bs}");
+                break;
+            case CE_TOK:
+                fprintf(fecho, "{ce}");
+                break;
+            case CL_TOK:
+                fprintf(fecho, "{ff}");
+                break;
+            case CM_TOK:
+                fprintf(fecho, "{cm(%d,%d)}", number1, number2);
+                break;
+            case CR_TOK:
+                fprintf(fecho, "{cr}");
+                break;
+            case ER_TOK:
+                fprintf(fecho, "{ERRESC}");
+                break;
+            case LF_TOK:
+                fprintf(fecho, "{lf}");
+                break;
+            case ND_TOK:
+                fprintf(fecho, "{nd(%d)}", number1);
+                break;
+            case SE_TOK:
+                fprintf(fecho, "{se}");
+                break;
+            case SO_TOK:
+                fprintf(fecho, "{so}");
+                break;
+            case TA_TOK:
+                fprintf(fecho, "{ta}");
+                break;
+            case UP_TOK:
+                fprintf(fecho, "{up}");
+                break;
+            case HM_TOK:
+                fprintf(fecho, "{hm}");
+                break;
+            case CH_TOK:
+                fprintf(fecho, "{ch(%d,%d)}", number1, number2);
+                break;
+            case NU_TOK:
+                fprintf(fecho, "{nu(%d)}", number1);
+                break;
+            case NR_TOK:
+                fprintf(fecho, "{nr(%d)}", number1);
+                break;
+            case NL_TOK:
+                fprintf(fecho, "{nl(%d)}", number1);
+                break;
+            case SC_TOK:
+                fprintf(fecho, "{sc}");
+                break;
+            case RC_TOK:
+                fprintf(fecho, "{rc}");
+                break;
+            case SR_TOK:
+                fprintf(fecho, "{sr}");
+                break;
+            case CB_TOK:
+                fprintf(fecho, "{cb}");
+                break;
+            default:
+                fprintf(fecho, "{ERR%o}", ch);
+                ch = ER_TOK;
+            }
+        }
 
-	fflush(fecho);
+        fflush(fecho);
     }
 }
 
@@ -265,31 +265,31 @@ open_frogue_debuglog(const char *dir, const char *file)
     /* open the log file */
     froguelog = fopen(path, "w");
     if (froguelog == NULL) {
-	fprintf(stderr, "ERROR: %s file: %s line: %d dungeon: %u failed to open for writing: %s: %s\n", ERROR_ARGS, path,
-		strerror(errno));
-	exit(1);
+        fprintf(stderr, "ERROR: %s file: %s line: %d dungeon: %u failed to open for writing: %s: %s\n", ERROR_ARGS, path,
+                strerror(errno));
+        exit(1);
     }
 
     /* free memory */
     if (path != NULL) {
-	free(path);
-	path = NULL;
+        free(path);
+        path = NULL;
     }
 }
 
 #define PUTDEBUGCHAR(c)          \
     {                            \
-	if (froguelog != NULL) { \
-	    fputc(c, froguelog); \
-	    fflush(froguelog);   \
-	}                        \
+        if (froguelog != NULL) { \
+            fputc(c, froguelog); \
+            fflush(froguelog);   \
+        }                        \
     }
 
 void
 close_frogue_debuglog(void)
 {
     if (froguelog != NULL) {
-	fclose(froguelog);
+        fclose(froguelog);
     }
 }
 
@@ -319,8 +319,8 @@ matchnum(char ch)
     case '7':
     case '8':
     case '9':
-	return 1;
-	break;
+        return 1;
+        break;
     }
 
     return 0;
@@ -338,21 +338,21 @@ fetchnum(char ch)
     num[0] = ch;
 
     while (!done) {
-	int ch2 = GETROGUECHAR;
+        int ch2 = GETROGUECHAR;
 
-	if (matchnum(ch2)) {
-	    /* firewall */
-	    if (ind >= MU_BUF) {
-		quit(1, ERROR_FMT "ind: %d > MU_BUF: %d\n", ERROR_ARGS, ind, MU_BUF);
-		not_reached();
-	    }
-	    num[ind] = ch2;
-	    ++ind;
-	    PUTDEBUGCHAR(ch2);
-	} else {
-	    UNGETROGUECHAR(ch2);
-	    done = true;
-	}
+        if (matchnum(ch2)) {
+            /* firewall */
+            if (ind >= MU_BUF) {
+                quit(1, ERROR_FMT "ind: %d > MU_BUF: %d\n", ERROR_ARGS, ind, MU_BUF);
+                not_reached();
+            }
+            num[ind] = ch2;
+            ++ind;
+            PUTDEBUGCHAR(ch2);
+        } else {
+            UNGETROGUECHAR(ch2);
+            done = true;
+        }
     }
 
     num[ind] = '\0';
@@ -367,13 +367,13 @@ match2(char ch1, char ch2)
     char mch2 = GETROGUECHAR;
 
     if (ch1 == mch1 && ch2 == mch2) {
-	PUTDEBUGCHAR(mch1);
-	PUTDEBUGCHAR(mch2);
-	return 1;
+        PUTDEBUGCHAR(mch1);
+        PUTDEBUGCHAR(mch2);
+        return 1;
     } else {
-	UNGETROGUECHAR(mch2);
-	UNGETROGUECHAR(mch1);
-	return 0;
+        UNGETROGUECHAR(mch2);
+        UNGETROGUECHAR(mch1);
+        return 0;
     }
 }
 
@@ -385,15 +385,15 @@ match3(char ch1, char ch2, char ch3)
     char mch3 = GETROGUECHAR;
 
     if (ch1 == mch1 && ch2 == mch2 && ch3 == mch3) {
-	PUTDEBUGCHAR(mch1);
-	PUTDEBUGCHAR(mch2);
-	PUTDEBUGCHAR(mch3);
-	return 1;
+        PUTDEBUGCHAR(mch1);
+        PUTDEBUGCHAR(mch2);
+        PUTDEBUGCHAR(mch3);
+        return 1;
     } else {
-	UNGETROGUECHAR(mch3);
-	UNGETROGUECHAR(mch2);
-	UNGETROGUECHAR(mch1);
-	return 0;
+        UNGETROGUECHAR(mch3);
+        UNGETROGUECHAR(mch2);
+        UNGETROGUECHAR(mch1);
+        return 0;
     }
 }
 
@@ -406,17 +406,17 @@ match4(char ch1, char ch2, char ch3, char ch4)
     char mch4 = GETROGUECHAR;
 
     if (ch1 == mch1 && ch2 == mch2 && ch3 == mch3 && ch4 == mch4) {
-	PUTDEBUGCHAR(mch1);
-	PUTDEBUGCHAR(mch2);
-	PUTDEBUGCHAR(mch3);
-	PUTDEBUGCHAR(mch4);
-	return 1;
+        PUTDEBUGCHAR(mch1);
+        PUTDEBUGCHAR(mch2);
+        PUTDEBUGCHAR(mch3);
+        PUTDEBUGCHAR(mch4);
+        return 1;
     } else {
-	UNGETROGUECHAR(mch4);
-	UNGETROGUECHAR(mch3);
-	UNGETROGUECHAR(mch2);
-	UNGETROGUECHAR(mch1);
-	return 0;
+        UNGETROGUECHAR(mch4);
+        UNGETROGUECHAR(mch3);
+        UNGETROGUECHAR(mch2);
+        UNGETROGUECHAR(mch1);
+        return 0;
     }
 }
 
@@ -481,204 +481,204 @@ getroguetoken(void)
     char ch, ch2;
 
     if (replaying) {
-	return (getlogtoken());
+        return (getlogtoken());
     }
 
     ch = GETROGUECHAR;
     PUTDEBUGCHAR(ch);
 
     if (ch == ESC) {
-	/* ^[ */
-	ch = GETROGUECHAR;
-	PUTDEBUGCHAR(ch);
+        /* ^[ */
+        ch = GETROGUECHAR;
+        PUTDEBUGCHAR(ch);
 
-	switch (ch) {
-	    /* ^[ */
-	case '[':
-	    ch2 = GETROGUECHAR;
-	    PUTDEBUGCHAR(ch2);
+        switch (ch) {
+            /* ^[ */
+        case '[':
+            ch2 = GETROGUECHAR;
+            PUTDEBUGCHAR(ch2);
 
-	    switch (ch2) {
-		/* ^[[A    UP_TOK */
-	    case 'A':
-		ch = UP_TOK;
-		break;
-		/* ^[[H        HM_TOK */
-		/* ^[[H^[[J    CL_TOK */
-	    case 'H': {
-		if (match3(ESC, '[', 'J')) {
-		    ch = CL_TOK;
-		} else {
-		    ch = HM_TOK;
-		}
-	    } break;
-	    /* ^[[K        CE_TOK */
-	    case 'K':
-		ch = CE_TOK;
-		break;
-		/* ^[[m        SE_TOK */
-	    case 'm':
-		ch = SE_TOK;
-		break;
-		/* ^[[?7h            turn on automatic margins       */
-		/* ^[[?1h^[=         enter 'keyboard_transmit' mode  */
-		/* ^[[?1l^[>         leave 'keyboard_transmit' mode  */
-	    case '?': {
-		if (match2('7', 'h')) {
-		    ch = ER_TOK;
-		} else if (match4('1', 'h', ESC, '=')) {
-		    ch = ER_TOK;
-		} else if (match4('1', 'l', ESC, '>')) {
-		    ch = ER_TOK;
-		} else {
-		    ch = GETROGUECHAR;
-		    PUTDEBUGCHAR(ch);
-		    debuglog("UNRECOGNIZED 1 : ^[[?%c\n", ch);
-		}
-	    } break;
-	    /* ^[[#A             up #1 lines                         */
-	    /* ^[[#B             down #1 lines                       */
-	    /* ^[[#C      RT_TOK move #1 characters to the right     */
-	    /* ^[[#D      LT_TOK move #1 characters to the left      */
-	    /* ^[[1K      CB_TOK Clear to beginning of line          */
-	    /* ^[[7m      SO_TOK begin standout mode */
-	    /* ^[[#;#H    CM_TOK move to row #1 columns #2           */
-	    /* ^[[#;#r    CH_TOK change region to line #1 to line #2 */
-	    default:
+            switch (ch2) {
+                /* ^[[A    UP_TOK */
+            case 'A':
+                ch = UP_TOK;
+                break;
+                /* ^[[H        HM_TOK */
+                /* ^[[H^[[J    CL_TOK */
+            case 'H': {
+                if (match3(ESC, '[', 'J')) {
+                    ch = CL_TOK;
+                } else {
+                    ch = HM_TOK;
+                }
+            } break;
+            /* ^[[K        CE_TOK */
+            case 'K':
+                ch = CE_TOK;
+                break;
+                /* ^[[m        SE_TOK */
+            case 'm':
+                ch = SE_TOK;
+                break;
+                /* ^[[?7h            turn on automatic margins       */
+                /* ^[[?1h^[=         enter 'keyboard_transmit' mode  */
+                /* ^[[?1l^[>         leave 'keyboard_transmit' mode  */
+            case '?': {
+                if (match2('7', 'h')) {
+                    ch = ER_TOK;
+                } else if (match4('1', 'h', ESC, '=')) {
+                    ch = ER_TOK;
+                } else if (match4('1', 'l', ESC, '>')) {
+                    ch = ER_TOK;
+                } else {
+                    ch = GETROGUECHAR;
+                    PUTDEBUGCHAR(ch);
+                    debuglog("UNRECOGNIZED 1 : ^[[?%c\n", ch);
+                }
+            } break;
+            /* ^[[#A             up #1 lines                         */
+            /* ^[[#B             down #1 lines                       */
+            /* ^[[#C      RT_TOK move #1 characters to the right     */
+            /* ^[[#D      LT_TOK move #1 characters to the left      */
+            /* ^[[1K      CB_TOK Clear to beginning of line          */
+            /* ^[[7m      SO_TOK begin standout mode */
+            /* ^[[#;#H    CM_TOK move to row #1 columns #2           */
+            /* ^[[#;#r    CH_TOK change region to line #1 to line #2 */
+            default:
 
-		if (matchnum(ch2)) {
-		    number1 = fetchnum(ch2);
-		    char nch = GETROGUECHAR;
-		    PUTDEBUGCHAR(nch);
+                if (matchnum(ch2)) {
+                    number1 = fetchnum(ch2);
+                    char nch = GETROGUECHAR;
+                    PUTDEBUGCHAR(nch);
 
-		    switch (nch) {
-		    case 'm':
+                    switch (nch) {
+                    case 'm':
 
-			if (number1 == 7) {
-			    /* Start standout mode */
-			    ch = SO_TOK;
-			} else {
-			    ch = ER_TOK;
-			}
+                        if (number1 == 7) {
+                            /* Start standout mode */
+                            ch = SO_TOK;
+                        } else {
+                            ch = ER_TOK;
+                        }
 
-			break;
+                        break;
 
-		    case 'A':
-			/* move up by number1 */
-			ch = NU_TOK;
-			break;
-		    case 'B':
-			/* move down by number1 */
-			ch = ND_TOK;
-			break;
-		    case 'C':
-			/* move right by number1 */
-			ch = NR_TOK;
-			break;
-		    case 'D':
-			/* move left by number1 */
-			ch = NL_TOK;
-			break;
-		    case 'K':
+                    case 'A':
+                        /* move up by number1 */
+                        ch = NU_TOK;
+                        break;
+                    case 'B':
+                        /* move down by number1 */
+                        ch = ND_TOK;
+                        break;
+                    case 'C':
+                        /* move right by number1 */
+                        ch = NR_TOK;
+                        break;
+                    case 'D':
+                        /* move left by number1 */
+                        ch = NL_TOK;
+                        break;
+                    case 'K':
 
-			if (number1 == 1) {
-			    /* Clear to beginning of line */
-			    ch = CB_TOK;
-			} else {
-			    ch = ER_TOK;
-			}
+                        if (number1 == 1) {
+                            /* Clear to beginning of line */
+                            ch = CB_TOK;
+                        } else {
+                            ch = ER_TOK;
+                        }
 
-			break;
-		    case ';': {
-			char ch3 = GETROGUECHAR;
-			PUTDEBUGCHAR(ch3);
+                        break;
+                    case ';': {
+                        char ch3 = GETROGUECHAR;
+                        PUTDEBUGCHAR(ch3);
 
-			if (matchnum(ch3)) {
-			    number2 = fetchnum(ch3);
-			    char nch2 = GETROGUECHAR;
-			    PUTDEBUGCHAR(nch2);
+                        if (matchnum(ch3)) {
+                            number2 = fetchnum(ch3);
+                            char nch2 = GETROGUECHAR;
+                            PUTDEBUGCHAR(nch2);
 
-			    switch (nch2) {
-			    case 'H':
-				/* move to position number1, number2 */
-				ch = CM_TOK;
-				break;
-			    case 'r':
-				/* change scroll region */
-				ch = CH_TOK;
-				break;
-			    case ';': {
-				char ch4 = GETROGUECHAR;
-				PUTDEBUGCHAR(ch4);
+                            switch (nch2) {
+                            case 'H':
+                                /* move to position number1, number2 */
+                                ch = CM_TOK;
+                                break;
+                            case 'r':
+                                /* change scroll region */
+                                ch = CH_TOK;
+                                break;
+                            case ';': {
+                                char ch4 = GETROGUECHAR;
+                                PUTDEBUGCHAR(ch4);
 
-				if (matchnum(ch4)) {
-				    number3 = fetchnum(ch4);
-				    char ch5 = GETROGUECHAR;
-				    PUTDEBUGCHAR(ch5);
+                                if (matchnum(ch4)) {
+                                    number3 = fetchnum(ch4);
+                                    char ch5 = GETROGUECHAR;
+                                    PUTDEBUGCHAR(ch5);
 
-				    switch (ch5) {
-				    case 'm': {
-					char ch6 = GETROGUECHAR;
-					PUTDEBUGCHAR(ch6);
-					ch = ER_TOK;
-				    } break;
-				    default:
-					debuglog("UNRECOGNIZED 7\n");
-					break;
-				    }
-				}
-			    } break;
-			    default:
-				debuglog("UNRECOGNIZED 2\n");
-				break;
-			    }
-			}
-		    } break;
-		    default:
-			debuglog("UNRECOGNIZED 3\n");
-			break;
-		    }
-		} else {
-		    debuglog("UNRECOGNIZED 4\n");
-		}
-	    }
+                                    switch (ch5) {
+                                    case 'm': {
+                                        char ch6 = GETROGUECHAR;
+                                        PUTDEBUGCHAR(ch6);
+                                        ch = ER_TOK;
+                                    } break;
+                                    default:
+                                        debuglog("UNRECOGNIZED 7\n");
+                                        break;
+                                    }
+                                }
+                            } break;
+                            default:
+                                debuglog("UNRECOGNIZED 2\n");
+                                break;
+                            }
+                        }
+                    } break;
+                    default:
+                        debuglog("UNRECOGNIZED 3\n");
+                        break;
+                    }
+                } else {
+                    debuglog("UNRECOGNIZED 4\n");
+                }
+            }
 
-	    break;
-	case '(':
+            break;
+        case '(':
 
-	    if (match4('B', ESC, ')', '0')) {
-		ch = ER_TOK;
-	    } else {
-		debuglog("UNRECOGNIZED 5\n");
-	    }
+            if (match4('B', ESC, ')', '0')) {
+                ch = ER_TOK;
+            } else {
+                debuglog("UNRECOGNIZED 5\n");
+            }
 
-	    break;
-	    /* ^[7 save cursor */
-	case '7':
-	    ch = SC_TOK;
-	    break;
-	    /* ^[8 restore cursor */
-	case '8':
-	    ch = RC_TOK;
-	    break;
-	    /* ^[M scroll_reverse */
-	case 'M':
-	    ch = SR_TOK;
-	    break;
+            break;
+            /* ^[7 save cursor */
+        case '7':
+            ch = SC_TOK;
+            break;
+            /* ^[8 restore cursor */
+        case '8':
+            ch = RC_TOK;
+            break;
+            /* ^[M scroll_reverse */
+        case 'M':
+            ch = SR_TOK;
+            break;
 
-	default:
-	    debuglog("UNRECOGNIZED 6 ^[%c\n", ch);
-	}
+        default:
+            debuglog("UNRECOGNIZED 6 ^[%c\n", ch);
+        }
     } else if (ch == ctrl('O')) {
-	ch = ER_TOK;
+        ch = ER_TOK;
     } else if (ch == ctrl('H')) {
-	ch = BS_TOK;
+        ch = BS_TOK;
     } else if (ch == ctrl('J')) {
-	ch = LF_TOK;
+        ch = LF_TOK;
     } else if (ch == ctrl('M')) {
-	ch = CR_TOK;
+        ch = CR_TOK;
     } else if (ch == ctrl('I')) {
-	ch = TA_TOK;
+        ch = TA_TOK;
     }
 
     rogue_log_write_token(ch);
@@ -697,17 +697,17 @@ getoldcommand(char *s)
     char ch = ' ', term = '"', *startpat = "\nC: ";
 
     while (*startpat && (int)ch != EOF) {
-	if ((ch = GETLOGCHAR) != *(startpat++)) {
-	    startpat = "\nC: ";
-	}
+        if ((ch = GETLOGCHAR) != *(startpat++)) {
+            startpat = "\nC: ";
+        }
     }
 
     if ((int)ch != EOF) {
-	term = ch = GETLOGCHAR;
+        term = ch = GETLOGCHAR;
 
-	while ((ch = GETLOGCHAR) != term && (int)ch != EOF && charcount++ < 128) {
-	    *(s++) = ch;
-	}
+        while ((ch = GETLOGCHAR) != term && (int)ch != EOF && charcount++ < 128) {
+            *(s++) = ch;
+        }
     }
 
     *s = '\0';
@@ -716,7 +716,7 @@ getoldcommand(char *s)
 /*
  * getlogtoken: routine to retrieve a rogue token from the log file.
  * This allows us to replay a game with all the diagnostic commands of
- * Rog-O-Matic at our disposal.					LGCH.
+ * Rog-O-Matic at our disposal.                                 LGCH.
  */
 
 static int
@@ -727,167 +727,167 @@ getlogtoken(void)
     int ch1, ch2, dig;
 
     while (ch == NEWLINE) {
-	acceptline = false;
+        acceptline = false;
 
-	if ((ch = GETLOGCHAR) == 'R') {
-	    if ((ch = GETLOGCHAR) == ':') {
-		if ((ch = GETLOGCHAR) == ' ') {
-		    ch = GETLOGCHAR;
-		    acceptline = true;
-		}
-	    }
-	}
+        if ((ch = GETLOGCHAR) == 'R') {
+            if ((ch = GETLOGCHAR) == ':') {
+                if ((ch = GETLOGCHAR) == ' ') {
+                    ch = GETLOGCHAR;
+                    acceptline = true;
+                }
+            }
+        }
 
-	if (!acceptline) {
-	    while ((int)ch != NEWLINE && (int)ch != EOF) {
-		ch = GETLOGCHAR;
-	    }
-	}
+        if (!acceptline) {
+            while ((int)ch != NEWLINE && (int)ch != EOF) {
+                ch = GETLOGCHAR;
+            }
+        }
     }
 
     if (ch == '{') {
-	ch1 = GETLOGCHAR;
-	ch2 = GETLOGCHAR;
-	ch = GETLOGCHAR; /* Ignore the closing '}' */
+        ch1 = GETLOGCHAR;
+        ch2 = GETLOGCHAR;
+        ch = GETLOGCHAR; /* Ignore the closing '}' */
 
-	switch (ch1) {
-	case 'b':
-	    ch = BS_TOK;
-	    break;
-	case 'c':
+        switch (ch1) {
+        case 'b':
+            ch = BS_TOK;
+            break;
+        case 'c':
 
-	    switch (ch2) {
-	    case 'e':
-		ch = CE_TOK;
-		break;
-	    case 'm':
-		ch = CM_TOK;
-		number1 = 0;
+            switch (ch2) {
+            case 'e':
+                ch = CE_TOK;
+                break;
+            case 'm':
+                ch = CM_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ',') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ',') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		number2 = 0;
+                number2 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number2 = number2 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number2 = number2 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    case 'r':
-		ch = CR_TOK;
-		break;
-	    case 'h':
-		ch = CH_TOK;
-		number1 = 0;
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            case 'r':
+                ch = CR_TOK;
+                break;
+            case 'h':
+                ch = CH_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ',') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ',') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		number2 = 0;
+                number2 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number2 = number2 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number2 = number2 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    case 'b':
-		ch = CB_TOK;
-		break;
-	    }
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            case 'b':
+                ch = CB_TOK;
+                break;
+            }
 
-	    break;
-	case 'f':
-	    ch = CL_TOK;
-	    break;
-	case 'h':
-	    ch = HM_TOK;
-	    break;
-	case 'l':
-	    ch = LF_TOK;
-	    break;
-	case 'n':
+            break;
+        case 'f':
+            ch = CL_TOK;
+            break;
+        case 'h':
+            ch = HM_TOK;
+            break;
+        case 'l':
+            ch = LF_TOK;
+            break;
+        case 'n':
 
-	    switch (ch2) {
-	    case 'd':
-		ch = ND_TOK;
-		number1 = 0;
+            switch (ch2) {
+            case 'd':
+                ch = ND_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    case 'u':
-		ch = NU_TOK;
-		number1 = 0;
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            case 'u':
+                ch = NU_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    case 'r':
-		ch = NR_TOK;
-		number1 = 0;
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            case 'r':
+                ch = NR_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    case 'l':
-		ch = NL_TOK;
-		number1 = 0;
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            case 'l':
+                ch = NL_TOK;
+                number1 = 0;
 
-		while ((dig = GETLOGCHAR) != ')') {
-		    number1 = number1 * 10 + dig - '0';
-		}
+                while ((dig = GETLOGCHAR) != ')') {
+                    number1 = number1 * 10 + dig - '0';
+                }
 
-		GETLOGCHAR; /* Ignore '}' */
-		break;
-	    }
+                GETLOGCHAR; /* Ignore '}' */
+                break;
+            }
 
-	    break;
-	case 's':
+            break;
+        case 's':
 
-	    switch (ch2) {
-	    case 'e':
-		ch = SE_TOK;
-		break;
-	    case 'o':
-		ch = SO_TOK;
-		break;
-	    case 'c':
-		ch = SC_TOK;
-		break;
-	    case 'r':
-		ch = SR_TOK;
-		break;
-	    }
+            switch (ch2) {
+            case 'e':
+                ch = SE_TOK;
+                break;
+            case 'o':
+                ch = SO_TOK;
+                break;
+            case 'c':
+                ch = SC_TOK;
+                break;
+            case 'r':
+                ch = SR_TOK;
+                break;
+            }
 
-	    break;
-	case 't':
-	    ch = TA_TOK;
-	    break;
-	case 'u':
-	    ch = UP_TOK;
-	    break;
-	case 'E':
+            break;
+        case 't':
+            ch = TA_TOK;
+            break;
+        case 'u':
+            ch = UP_TOK;
+            break;
+        case 'E':
 
-	    while (GETLOGCHAR != '}')
-		;
+            while (GETLOGCHAR != '}')
+                ;
 
-	    ch = ER_TOK;
-	    break;
-	}
+            ch = ER_TOK;
+            break;
+        }
     }
 
     return (ch);
@@ -909,8 +909,8 @@ redirect_stderr(const char *dir, const char *file)
      */
     errlog = open(path, O_WRONLY | O_CREAT | O_APPEND, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
     if (errlog < 0) {
-	fprintf(stderr, ERROR_FMT "Couldn't open error log %s: %s\n", ERROR_ARGS, path, strerror(errno));
-	exit(1);
+        fprintf(stderr, ERROR_FMT "Couldn't open error log %s: %s\n", ERROR_ARGS, path, strerror(errno));
+        exit(1);
     }
 
     /*
@@ -921,8 +921,8 @@ redirect_stderr(const char *dir, const char *file)
      * control we have over t above open(2) call, AND the race is do no real consequence to future stderr output.
      */
     if (freopen(path, "a", stderr) == NULL) {
-	fprintf(stderr, ERROR_FMT "Couldn't freopen error log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
-	exit(1);
+        fprintf(stderr, ERROR_FMT "Couldn't freopen error log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
+        exit(1);
     }
 
     /*
@@ -932,8 +932,8 @@ redirect_stderr(const char *dir, const char *file)
 
     /* free memory */
     if (path != NULL) {
-	free(path);
-	path = NULL;
+        free(path);
+        path = NULL;
     }
 }
 
@@ -941,11 +941,11 @@ void
 close_errlog(void)
 {
     if (errlog >= 0) {
-	if (fclose(stderr) != 0) {
-	    fprintf(stderr, ERROR_FMT "Failed to fclose error log via stderr: %s\n", ERROR_ARGS, strerror(errno));
-	    exit(1);
-	}
-	(void)close(errlog); /* paranoia */
-	errlog = -1;
+        if (fclose(stderr) != 0) {
+            fprintf(stderr, ERROR_FMT "Failed to fclose error log via stderr: %s\n", ERROR_ARGS, strerror(errno));
+            exit(1);
+        }
+        (void)close(errlog); /* paranoia */
+        errlog = -1;
     }
 }

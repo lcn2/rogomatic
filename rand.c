@@ -47,7 +47,7 @@ rogo_randint(int beyond)
 
     /* firewall */
     if (beyond == 0) {
-	return 0;
+        return 0;
     }
 
     result = rogo_rand() % beyond;

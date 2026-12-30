@@ -43,7 +43,7 @@
 
 #define SKIPARG        \
     while (*++(*argv)) \
-	;              \
+        ;              \
     --(*argv)
 
 #define BWIDTH 200
@@ -83,23 +83,23 @@ main(int argc, char *argv[])
 
     /* Get the options */
     while (--argc > 0 && (*++argv)[0] == '-') {
-	while (*++(*argv)) {
-	    switch (**argv) {
-	    case 'c':
-		creative = true;
-		break; /* List creative games */
-	    case 'l':
-		dolev++;
-		break; /* Plot level instead of score */
-	    case 'a':
-		minscore = atoi(*argv + 1);
-		SKIPARG;
-		break;
-	    default:
-		printf("Usage: histplot [-cl] [-aNNNN]\n");
-		exit(1);
-	    }
-	}
+        while (*++(*argv)) {
+            switch (**argv) {
+            case 'c':
+                creative = true;
+                break; /* List creative games */
+            case 'l':
+                dolev++;
+                break; /* Plot level instead of score */
+            case 'a':
+                minscore = atoi(*argv + 1);
+                SKIPARG;
+                break;
+            default:
+                printf("Usage: histplot [-cl] [-aNNNN]\n");
+                exit(1);
+            }
+        }
     }
 
     /*  Print out the header */
@@ -107,134 +107,134 @@ main(int argc, char *argv[])
     printf("\n");
 
     if (dolev) {
-	printf("Games     1   5   10   15   20   25   30\n");
+        printf("Games     1   5   10   15   20   25   30\n");
     } else {
-	printf("Games    0      2000      4000      6000      8000     10000\n");
+        printf("Games    0      2000      4000      6000      8000     10000\n");
     }
 
     /* While more scores do action for each score */
     while (getscore(&score, killer, &level) != EOF) {
-	if (score < minscore) {
-	    lowscore++;
-	    continue;
-	}
+        if (score < minscore) {
+            lowscore++;
+            continue;
+        }
 
-	if (dolev) {
-	    h = level;
-	} else {
-	    if ((h = BUCKET(score)) >= NUMBUK) {
-		h = NUMBUK - 1;
-	    }
-	}
+        if (dolev) {
+            h = level;
+        } else {
+            if ((h = BUCKET(score)) >= NUMBUK) {
+                h = NUMBUK - 1;
+            }
+        }
 
-	bucket[h]++;
+        bucket[h]++;
 
-	if (stlmatch("arrow", killer)) {
-	    killnum = 1;
-	} else if (stlmatch("black unicorn", killer)) {
-	    killnum = 'u' - 'a' + 2;
-	} else if (stlmatch("bolt", killer)) {
-	    killnum = 1;
-	} else if (stlmatch("dart", killer)) {
-	    killnum = 1;
-	} else if (stlmatch("fatal error trap", killer)) {
-	    killnum = 0;
-	} else if (stlmatch("floating eye", killer)) {
-	    killnum = 'e' - 'a' + 2;
-	} else if (stlmatch("gave", killer)) {
-	    killnum = 0;
-	} else if (stlmatch("giant ant", killer)) {
-	    killnum = 'a' - 'a' + 2;
-	} else if (stlmatch("hypothermia", killer)) {
-	    killnum = 'i' - 'a' + 2;
-	} else if (stlmatch("quit", killer)) {
-	    killnum = 28;
-	} else if (stlmatch("starvation", killer)) {
-	    killnum = 'e' - 'a' + 2;
-	} else if (stlmatch("user", killer)) {
-	    killnum = 0;
-	} else if (stlmatch("venus flytrap", killer)) {
-	    killnum = 'f' - 'a' + 2;
-	} else if (stlmatch("violet fungi", killer)) {
-	    killnum = 'f' - 'a' + 2;
-	} else {
-	    killnum = *killer - 'a' + 2;
-	}
+        if (stlmatch("arrow", killer)) {
+            killnum = 1;
+        } else if (stlmatch("black unicorn", killer)) {
+            killnum = 'u' - 'a' + 2;
+        } else if (stlmatch("bolt", killer)) {
+            killnum = 1;
+        } else if (stlmatch("dart", killer)) {
+            killnum = 1;
+        } else if (stlmatch("fatal error trap", killer)) {
+            killnum = 0;
+        } else if (stlmatch("floating eye", killer)) {
+            killnum = 'e' - 'a' + 2;
+        } else if (stlmatch("gave", killer)) {
+            killnum = 0;
+        } else if (stlmatch("giant ant", killer)) {
+            killnum = 'a' - 'a' + 2;
+        } else if (stlmatch("hypothermia", killer)) {
+            killnum = 'i' - 'a' + 2;
+        } else if (stlmatch("quit", killer)) {
+            killnum = 28;
+        } else if (stlmatch("starvation", killer)) {
+            killnum = 'e' - 'a' + 2;
+        } else if (stlmatch("user", killer)) {
+            killnum = 0;
+        } else if (stlmatch("venus flytrap", killer)) {
+            killnum = 'f' - 'a' + 2;
+        } else if (stlmatch("violet fungi", killer)) {
+            killnum = 'f' - 'a' + 2;
+        } else {
+            killnum = *killer - 'a' + 2;
+        }
 
-	killed[h][killnum]++;
+        killed[h][killnum]++;
 
-	if (bucket[h] > maxfreq) {
-	    maxfreq = bucket[h];
-	}
+        if (bucket[h] > maxfreq) {
+            maxfreq = bucket[h];
+        }
     }
 
     for (f = ((maxfreq + 9) / 10) * 10; f; f--) {
-	if (dolev) {
-	    if (f % 10 == 0) {
-		strlcpy(plot, "|----+----|----+----|----+----|", sizeof(plot));
-	    } else if (f % 5 == 0) {
-		strlcpy(plot, "|    +    |    +    |    +    |", sizeof(plot));
-	    } else {
-		strlcpy(plot, "|         |         |         |", sizeof(plot));
-	    }
-	} else {
-	    if (f % 10 == 0) {
-		strlcpy(plot, "|----+----|----+----|----+----|----+----|----+----|", sizeof(plot));
-	    } else if (f % 5 == 0) {
-		strlcpy(plot, "|    +    |    +    |    +    |    +    |    +    |", sizeof(plot));
-	    } else {
-		strlcpy(plot, "|         |         |         |         |         |", sizeof(plot));
-	    }
-	}
+        if (dolev) {
+            if (f % 10 == 0) {
+                strlcpy(plot, "|----+----|----+----|----+----|", sizeof(plot));
+            } else if (f % 5 == 0) {
+                strlcpy(plot, "|    +    |    +    |    +    |", sizeof(plot));
+            } else {
+                strlcpy(plot, "|         |         |         |", sizeof(plot));
+            }
+        } else {
+            if (f % 10 == 0) {
+                strlcpy(plot, "|----+----|----+----|----+----|----+----|----+----|", sizeof(plot));
+            } else if (f % 5 == 0) {
+                strlcpy(plot, "|    +    |    +    |    +    |    +    |    +    |", sizeof(plot));
+            } else {
+                strlcpy(plot, "|         |         |         |         |         |", sizeof(plot));
+            }
+        }
 
-	for (i = 0; i < NUMBUK; i++) {
-	    if (bucket[i] >= f) {
-		plot[i] = '#';
+        for (i = 0; i < NUMBUK; i++) {
+            if (bucket[i] >= f) {
+                plot[i] = '#';
 
-		for (j = NOMON; j--;) {
-		    if (killed[i][j] > 0) {
-			killed[i][j]--;
-			plot[i] = "$@ABCDEFGHIJKLMNOPQRSTUVWXYZ#"[j];
-			total[j]++;
-			break;
-		    }
-		}
-	    }
-	}
+                for (j = NOMON; j--;) {
+                    if (killed[i][j] > 0) {
+                        killed[i][j]--;
+                        plot[i] = "$@ABCDEFGHIJKLMNOPQRSTUVWXYZ#"[j];
+                        total[j]++;
+                        break;
+                    }
+                }
+            }
+        }
 
-	if (f % 5 == 0) {
-	    printf("     %3d %s\n", f, plot);
-	} else {
-	    printf("         %s\n", plot);
-	}
+        if (f % 5 == 0) {
+            printf("     %3d %s\n", f, plot);
+        } else {
+            printf("         %s\n", plot);
+        }
     }
 
     if (dolev) {
-	printf("         |----+----|----+----|----+----|\n");
-	printf("          1   5   10   15   20   25   30\n");
+        printf("         |----+----|----+----|----+----|\n");
+        printf("          1   5   10   15   20   25   30\n");
     } else {
-	printf("         |----+----|----+----|----+----|----+----|----+----|\n");
-	printf("         0      2000      4000      6000      8000     10000\n");
+        printf("         |----+----|----+----|----+----|----+----|----+----|\n");
+        printf("         0      2000      4000      6000      8000     10000\n");
     }
 
     printf("\n\n");
 
     if (total[28]) {
-	printf("             # Quit\n");
+        printf("             # Quit\n");
     }
 
     printf("           A-Z Monster which killed Rog-O-Matic\n");
 
     if (total[1]) {
-	printf("             @ Killed by an arrow, bolt, or dart\n");
+        printf("             @ Killed by an arrow, bolt, or dart\n");
     }
 
     if (total[0]) {
-	printf("             $ Killed by user or error\n");
+        printf("             $ Killed by user or error\n");
     }
 
     if (lowscore) {
-	printf("      %8d scores below %d not printed.\n", lowscore, minscore);
+        printf("      %8d scores below %d not printed.\n", lowscore, minscore);
     }
 }
 
@@ -247,19 +247,19 @@ getscore(int *score, char *killer, int *level)
     char line[128], mmstr[8], player[16], creativity = ' ';
 
     while (fgets(line, 128, stdin)) {
-	dd = yy = *score = 0;
-	sscanf(line, "%s %d, %d %10s%d%c%17s", mmstr, &dd, &yy, player, score, &creativity, killer);
+        dd = yy = *score = 0;
+        sscanf(line, "%s %d, %d %10s%d%c%17s", mmstr, &dd, &yy, player, score, &creativity, killer);
 
-	if (strlen(line) > LEVELPOS) {
-	    *level = atoi(line + LEVELPOS);
-	}
+        if (strlen(line) > LEVELPOS) {
+            *level = atoi(line + LEVELPOS);
+        }
 
-	if (yy > 0 &&
+        if (yy > 0 &&
 #if defined(NOTE_CREATIVE_MODE)
-	    (creativity != '*' || creative) &&
+            (creativity != '*' || creative) &&
 #endif
-	    !stlmatch("saved", killer) && (*score > 2000 || !stlmatch("user", killer)))
-	    return (1);
+            !stlmatch("saved", killer) && (*score > 2000 || !stlmatch("user", killer)))
+            return (1);
     }
 
     return (EOF);
