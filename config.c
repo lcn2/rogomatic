@@ -92,7 +92,7 @@ set_rgmdir(bool time_subpath)
 	/* no rgmdir, attempt to mkdir(rgmdir) */
 	ret = mkdir(rgmdir, S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH); /* mkdir -m 0755 rgmdir */
 	if (ret < 0) {
-	    fprintf(stderr, ERROR_FMT "%u mkdir %s failed: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "mkdir %s failed: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
 	    exit(1);
 	}
     }
@@ -102,12 +102,12 @@ set_rgmdir(bool time_subpath)
      */
     ret = stat(rgmdir, &rgmdir_stat);
     if (ret < 0 || ((rgmdir_stat.st_mode & S_IFDIR) == 0)) {
-	fprintf(stderr, ERROR_FMT "%u not a directory: %s: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
+	fprintf(stderr, ERROR_FMT "not a directory: %s: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
 	exit(1);
     }
     ret = access(rgmdir, R_OK | W_OK | X_OK);
     if (ret < 0) {
-	fprintf(stderr, ERROR_FMT "%u directory is not read-write and searchable: %s\n", ERROR_ARGS, rgmdir);
+	fprintf(stderr, ERROR_FMT "directory is not read-write and searchable: %s\n", ERROR_ARGS, rgmdir);
 	exit(1);
     }
 
@@ -161,7 +161,7 @@ set_rgmdir(bool time_subpath)
 	    /* no rgmdir, attempt to mkdir(rgmdir) */
 	    ret = mkdir(rgmdir, S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH); /* mkdir -m 0755 rgmdir */
 	    if (ret < 0) {
-		fprintf(stderr, ERROR_FMT "%u sub-dir mkdir %s failed: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
+		fprintf(stderr, ERROR_FMT "sub-dir mkdir %s failed: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
 		exit(1);
 	    }
 	}
@@ -171,12 +171,12 @@ set_rgmdir(bool time_subpath)
 	 */
 	ret = stat(rgmdir, &rgmdir_stat);
 	if (ret < 0 || ((rgmdir_stat.st_mode & S_IFDIR) == 0)) {
-	    fprintf(stderr, ERROR_FMT "%u not a sub-directory: %s: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "not a sub-directory: %s: %s\n", ERROR_ARGS, rgmdir, strerror(errno));
 	    exit(1);
 	}
 	ret = access(rgmdir, R_OK | W_OK | X_OK);
 	if (ret < 0) {
-	    fprintf(stderr, ERROR_FMT "%u sub-directory is not read-write and searchable: %s\n", ERROR_ARGS, rgmdir);
+	    fprintf(stderr, ERROR_FMT "sub-directory is not read-write and searchable: %s\n", ERROR_ARGS, rgmdir);
 	    exit(1);
 	}
 
@@ -200,7 +200,7 @@ set_rgmdir(bool time_subpath)
 	memset(lock_path, 0, sizeof(lock_path));
 	lockpathlen = strlen(path);
 	if (lockpathlen >= sizeof(lock_path) - 1) {
-	    fprintf(stderr, ERROR_FMT "%u RGMDIR %s: too long to form lock path\n", ERROR_ARGS, rgmdir);
+	    fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form lock path\n", ERROR_ARGS, rgmdir);
 	    exit(1);
 	}
 
@@ -225,7 +225,7 @@ set_rgmdir(bool time_subpath)
 	memset(level_path, 0, sizeof(level_path));
 	levelpathlen = strlen(path);
 	if (levelpathlen >= sizeof(level_path) - 1) {
-	    fprintf(stderr, ERROR_FMT "%u RGMDIR %s: too long to form level path\n", ERROR_ARGS, rgmdir);
+	    fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form level path\n", ERROR_ARGS, rgmdir);
 	    exit(1);
 	}
 
@@ -250,7 +250,7 @@ set_rgmdir(bool time_subpath)
 	memset(total_level_path, 0, sizeof(total_level_path));
 	levelpathlen = strlen(path);
 	if (levelpathlen >= sizeof(total_level_path) - 1) {
-	    fprintf(stderr, ERROR_FMT "%u RGMDIR %s: too long to form total level path\n", ERROR_ARGS, rgmdir);
+	    fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form total level path\n", ERROR_ARGS, rgmdir);
 	    exit(1);
 	}
 
@@ -275,7 +275,7 @@ set_rgmdir(bool time_subpath)
 	memset(gamelog_path, 0, sizeof(gamelog_path));
 	gamelogpathlen = strlen(path);
 	if (gamelogpathlen >= sizeof(gamelog_path) - 1) {
-	    fprintf(stderr, ERROR_FMT "%u RGMDIR %s: too long to gamelog path\n", ERROR_ARGS, rgmdir);
+	    fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to gamelog path\n", ERROR_ARGS, rgmdir);
 	    exit(1);
 	}
 

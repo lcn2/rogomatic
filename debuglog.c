@@ -139,7 +139,7 @@ debuglog_open(const char *dir, const char *log)
     /* open the log file */
     debug = fopen(path, "w");
     if (debug == NULL) {
-	quit(1, ERROR_FMT "%u failed to open for writing: %s: %s\n", ERROR_ARGS, path, strerror(errno));
+	quit(1, ERROR_FMT "failed to open for writing: %s: %s\n", ERROR_ARGS, path, strerror(errno));
 	not_reached();
     }
 
@@ -180,17 +180,17 @@ append_pidlog(const char *dir, const char *file)
      * form our time string
      */
     if (gettimeofday(&tp, NULL) < 0) {
-	fprintf(stderr, ERROR_FMT "%u gettimeofday failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "gettimeofday failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
     now = gmtime(&tp.tv_sec);
     if (now == NULL) {
-	fprintf(stderr, ERROR_FMT "%u gmtime failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "gmtime failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
     memset(timebuf, 0, sizeof(timebuf));
     if (strftime(timebuf, MU_BUF, "%F %T", now) <= 0) {
-	fprintf(stderr, ERROR_FMT "%u strftime failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "strftime failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
 
@@ -205,7 +205,7 @@ append_pidlog(const char *dir, const char *file)
      */
     pidlog = open(path, O_WRONLY | O_CREAT | O_APPEND, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
     if (pidlog < 0) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't open pid log %s: %s\n", ERROR_ARGS, path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't open pid log %s: %s\n", ERROR_ARGS, path, strerror(errno));
 	exit(1);
     }
 
@@ -214,7 +214,7 @@ append_pidlog(const char *dir, const char *file)
      */
     stream = fdopen(pidlog, "a");
     if (stream == NULL) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't fdopen pid log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't fdopen pid log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
 	exit(1);
     }
 
@@ -253,7 +253,7 @@ levellog_create(void)
      */
     levellog_fd = open(level_path, O_WRONLY | O_APPEND | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
     if (levellog_fd < 0) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't open level log %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't open level log %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
 	exit(1);
     }
 
@@ -262,7 +262,7 @@ levellog_create(void)
      */
     level_log_stream = fdopen(levellog_fd, "a");
     if (level_log_stream == NULL) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't fdopen level log: %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't fdopen level log: %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
 	exit(1);
     }
 
@@ -274,7 +274,7 @@ levellog_create(void)
      */
     total_levellog_fd = open(total_level_path, O_WRONLY | O_APPEND | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
     if (total_levellog_fd < 0) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't open total level log %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't open total level log %s: %s\n", ERROR_ARGS, level_path, strerror(errno));
 	exit(1);
     }
 
@@ -283,7 +283,7 @@ levellog_create(void)
      */
     total_level_log_stream = fdopen(total_levellog_fd, "a");
     if (total_level_log_stream == NULL) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't fdopen total level log: %s: %s\n", ERROR_ARGS, total_level_path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't fdopen total level log: %s: %s\n", ERROR_ARGS, total_level_path, strerror(errno));
 	exit(1);
     }
     return;
@@ -305,11 +305,11 @@ levellog_append(char *reason)
      * firewall - level_log_stream and the total_level_log_stream must be open
      */
     if (level_log_stream == NULL) {
-	fprintf(stderr, ERROR_FMT "%u level log %s: level_log_stream is NULL\n", ERROR_ARGS, level_path);
+	fprintf(stderr, ERROR_FMT "level log %s: level_log_stream is NULL\n", ERROR_ARGS, level_path);
 	exit(1);
     }
     if (total_level_log_stream == NULL) {
-	fprintf(stderr, ERROR_FMT "%u level log %s: total_level_log_stream is NULL\n", ERROR_ARGS, total_level_path);
+	fprintf(stderr, ERROR_FMT "level log %s: total_level_log_stream is NULL\n", ERROR_ARGS, total_level_path);
 	exit(1);
     }
 
@@ -317,17 +317,17 @@ levellog_append(char *reason)
      * form our time string
      */
     if (gettimeofday(&tp, NULL) < 0) {
-	fprintf(stderr, ERROR_FMT "%u gettimeofday failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "gettimeofday failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
     now = gmtime(&tp.tv_sec);
     if (now == NULL) {
-	fprintf(stderr, ERROR_FMT "%u gmtime failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "gmtime failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
     memset(timebuf, 0, sizeof(timebuf));
     if (strftime(timebuf, MU_BUF, "%F %T", now) <= 0) {
-	fprintf(stderr, ERROR_FMT "%u strftime failed: %s\n", ERROR_ARGS, strerror(errno));
+	fprintf(stderr, ERROR_FMT "strftime failed: %s\n", ERROR_ARGS, strerror(errno));
 	exit(1);
     }
 

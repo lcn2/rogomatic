@@ -321,7 +321,7 @@ readgenes(char *genepool)
 
     if ((gfil = fopen(genepool, "r")) == NULL) {
 	if (fexists(genepool)) {
-	    quit(1, ERROR_FMT "%u Cannot open file: %s: %s\n", ERROR_ARGS, genepool, strerror(errno));
+	    quit(1, ERROR_FMT "Cannot open file: %s: %s\n", ERROR_ARGS, genepool, strerror(errno));
 	    not_reached();
 	} else {
 	    return (0);
@@ -332,7 +332,7 @@ readgenes(char *genepool)
     b = buf;
     ret = fgets(b, BUFSIZ, gfil);
     if (ret == NULL) {
-	quit(1, ERROR_FMT "%u read header line failed:: %s\n", ERROR_ARGS, strerror(errno));
+	quit(1, ERROR_FMT "read header line failed:: %s\n", ERROR_ARGS, strerror(errno));
 	not_reached();
     }
     sscanf(b, "%ld %d %d %d %d %d", &inittime, &trialno, &lastid, &crosses, &shifts, &mutations);
@@ -401,7 +401,7 @@ writegenes(char *genepool)
 
     /* Open the gene file */
     if ((gfil = wopen(genepool, "w")) == NULL) {
-	quit(1, ERROR_FMT "%u Cannot open file: %s\n", ERROR_ARGS, genepool);
+	quit(1, ERROR_FMT "Cannot open file: %s\n", ERROR_ARGS, genepool);
 	not_reached();
     }
 

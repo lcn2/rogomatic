@@ -1499,7 +1499,7 @@ quitrogue(char *reason, int gld, int terminationtype)
      * look for a rogue process, either running, or stopped, or a killed zombie process
      */
     if (rogpid < 0) {
-	quit(1, ERROR_FMT "%u no rogue pid to wait for: %d\n", ERROR_ARGS, rogpid);
+	quit(1, ERROR_FMT "no rogue pid to wait for: %d\n", ERROR_ARGS, rogpid);
 	not_reached();
     }
     options = (WNOHANG | WUNTRACED);
@@ -1527,19 +1527,19 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
 	switch (errno) {
 	case EINVAL:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options,
+	    quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options,
 		 strerror(errno));
 	    not_reached();
 	    break;
 
 	case ECHILD:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, options,
+	    quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, options,
 		 strerror(errno));
 	    not_reached();
 	    break;
 
 	default:
-	    quit(1, ERROR_FMT "%u waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, options, ret,
+	    quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, options, ret,
 		 strerror(errno));
 	    not_reached();
 	    break;

@@ -343,7 +343,7 @@ fetchnum(char ch)
 	if (matchnum(ch2)) {
 	    /* firewall */
 	    if (ind >= MU_BUF) {
-		quit(1, ERROR_FMT "%u ind: %d > MU_BUF: %d\n", ERROR_ARGS, ind, MU_BUF);
+		quit(1, ERROR_FMT "ind: %d > MU_BUF: %d\n", ERROR_ARGS, ind, MU_BUF);
 		not_reached();
 	    }
 	    num[ind] = ch2;
@@ -909,7 +909,7 @@ redirect_stderr(const char *dir, const char *file)
      */
     errlog = open(path, O_WRONLY | O_CREAT | O_APPEND, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
     if (errlog < 0) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't open error log %s: %s\n", ERROR_ARGS, path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't open error log %s: %s\n", ERROR_ARGS, path, strerror(errno));
 	exit(1);
     }
 
@@ -921,7 +921,7 @@ redirect_stderr(const char *dir, const char *file)
      * control we have over t above open(2) call, AND the race is do no real consequence to future stderr output.
      */
     if (freopen(path, "a", stderr) == NULL) {
-	fprintf(stderr, ERROR_FMT "%u Couldn't freopen error log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
+	fprintf(stderr, ERROR_FMT "Couldn't freopen error log: %s onto stderr: %s\n", ERROR_ARGS, path, strerror(errno));
 	exit(1);
     }
 
@@ -942,7 +942,7 @@ close_errlog(void)
 {
     if (errlog >= 0) {
 	if (fclose(stderr) != 0) {
-	    fprintf(stderr, ERROR_FMT "%u Failed to fclose error log via stderr: %s\n", ERROR_ARGS, strerror(errno));
+	    fprintf(stderr, ERROR_FMT "Failed to fclose error log via stderr: %s\n", ERROR_ARGS, strerror(errno));
 	    exit(1);
 	}
 	(void)close(errlog); /* paranoia */
