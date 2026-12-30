@@ -235,7 +235,7 @@ int rogpid = -1;                 /* Pid of rogue process */
 int room[RGRID + PAD];           /* Flags for each room, +! for paranoia */
 int row = 0;                     /* Current cursor position (row) */
 int col = 0;                     /* Current cursor position (col) */
-int scrmap[R][C + PAD];          /* Flags bits for level map, +1 for paranoia */
+ScrAttr scrmap[R][C + PAD];      /* Flags bits for level map, +1 for paranoia */
 int slowed = 0;                  /* turns since we slowed a monster */
 int stairrow = 0;                /* Position of stairs on this level (row) */
 int staircol = 0;                /* Position of stairs on this level (col) */
