@@ -47,7 +47,7 @@
 /*
  * standard truth :-) for pre-c23 environments without <stdbool.h>
  */
-#  if _STDC_VERSION__ < 202311L
+#  if __STDC_VERSION__ < 201710L
 
 /* Avoid defines that could interfere with our ability to form a bool enum */
 #    if defined(true)
@@ -63,6 +63,8 @@
 /* make up for the lack of a <stdbool.h> and pre-c23 bool type */
 typedef enum { false = 0, true = 1 } bool;
 
+#  elif __STDC_VERSION__ >= 201710L
+#    include <stdbool.h>
 #  endif
 
 /*
