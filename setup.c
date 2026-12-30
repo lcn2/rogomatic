@@ -120,23 +120,23 @@ int
 main(int argc, char *argv[])
 {
     int ptc[2], ctp[2];
-    bool creative = false;        /* true ==> Will use trap arrows */
+    bool creatif = false;         /* true ==> Will use trap arrows */
     bool time_subpath = false;    /* true ==> uses UTC date and time sub-directory */
     bool echo = true;             /* true ==> Echo file to gamelog */
-    bool nohalf = false;          /* true ==> No halftime show */
+    bool nohalftime = false;      /* true ==> No halftime show */
     bool replay = false;          /* true ==> Play back gamelog */
     bool oldgame = false;         /* true ==> Use saved game */
     bool score = false;           /* true ==> Give scores only */
-    bool terse = false;           /* true ==> Give status lines only */
+    bool brief = false;           /* true ==> Give status lines only */
     bool user = false;            /* true ==> Start up in user mode */
-    bool noterm = false;          /* true ==> Watched mode */
-    bool emacs = false;           /* true ==> Emacs mode */
+    bool watch_mode = false;      /* true ==> Watched mode */
+    bool emacs_mode = false;      /* true ==> Emacs mode */
     int child;                    /* fork return: child process id (parent), or 0 (child) */
     char *rfile = NULL;           /* rogue executable path, or NULL */
     char *rfilearg = NULL;        /* rogue executable path as specified by -f rogue, or NULL*/
     char options[MU_BUF + PAD];   /* rogomatic options, +1 for paranoia */
     char ropts[SM_BUF + PAD];     /* rogue options, +1 for paranoia */
-    char roguename[MU_BUF + PAD]; /* rogue player name, +1 for paranoia */
+    char palyername[MU_BUF + PAD];/* rogue player name, +1 for paranoia */
     char *pfile = NULL;           /* player path, or NULL */
     char *pfilearg = NULL;        /* player executable path as specified by -P player, or NULL*/
     char *program = "";           /* our name */
@@ -144,7 +144,7 @@ main(int argc, char *argv[])
     char *rogue_savefile = NULL;  /* the rogue save file to restore */
     char rogoseed[MU_BUF + 1];    /* dungeon number to set as a unsigned seed */
     char rogue_dir[MU_BUF + 1];   /* directory for the rogue files, not impacted by -d */
-    unsigned int dnum = 0;        /* rogue dungeon number to set */
+    unsigned int dungeon = 0;        /* rogue dungeon number to set */
     int player_lock_fd = -1;      /* player lock file descriptor */
     char *rogue_ver = DEFVER;     /* rogue version string */
     bool a_flag = false;          /* true ==> -a secs are given, and secs was parsed for a value > 0.0 */
@@ -169,7 +169,7 @@ main(int argc, char *argv[])
     /* zeroize arrays */
     memset(options, 0, sizeof(options));     /* paranoia */
     memset(ropts, 0, sizeof(ropts));         /* paranoia */
-    memset(roguename, 0, sizeof(roguename)); /* paranoia */
+    memset(palyername, 0, sizeof(palyername)); /* paranoia */
     memset(rgmdir, 0, sizeof(rgmdir));       /* paranoia */
     memset(lock_path, 0, sizeof(lock_path)); /* paranoia */
     memset(rogoseed, 0, sizeof(rogoseed));   /* paranoia */
@@ -214,7 +214,7 @@ main(int argc, char *argv[])
             break;
 
         case 'c': /* -c ==> Will use trap arrows! */
-            creative = true;
+            creatif = true;
             break;
 
         case 'd': /* -d ==> player uses UTC date and time sub-directory under rogomatic directory path */
@@ -248,7 +248,7 @@ main(int argc, char *argv[])
             break;
 
         case 'H': /* -H ==> No halftime show */
-            nohalf = true;
+            nohalftime = true;
             break;
 
         case 'p': /* -p ==> Play back gamelog */
@@ -274,11 +274,11 @@ main(int argc, char *argv[])
 
         case 'S': /* -S SEED ==> set the rogomatic seed */
             strlcpy(rogoseed, optarg, sizeof(rogoseed));
-            dnum = strtoul(optarg, NULL, 0);
+            dungeon = strtoul(optarg, NULL, 0);
             break;
 
         case 't': /* -t ==> Give status lines only */
-            terse = true;
+            brief = true;
             break;
 
         case 'u': /* -u ==> Start up in user mode */
@@ -297,11 +297,11 @@ main(int argc, char *argv[])
             break;
 
         case 'w': /* -w ==> Watched mode */
-            noterm = true;
+            watch_mode = true;
             break;
 
         case 'E': /* -E ==> Emacs mode */
-            emacs = true;
+            emacs_mode = true;
             break;
 
         case ':':
@@ -355,7 +355,7 @@ main(int argc, char *argv[])
      * quiet mode implies no human user is watching, nor interacting with rogomatic
      */
     if (quiet) {
-        noterm = true;
+        watch_mode = true;
         user = false;
     }
 
@@ -374,18 +374,18 @@ main(int argc, char *argv[])
          * determine dungeon number
          */
         if (gettimeofday(&tp, NULL) < 0) {
-            dnum = time(NULL);
+            dungeon = time(NULL);
         } else {
-            dnum = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
+            dungeon = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
         }
-        dnum += (unsigned int)getpid();
-        dnum += (unsigned int)getuid();
+        dungeon += (unsigned int)getpid();
+        dungeon += (unsigned int)getuid();
 
         /*
          * convert dungeon number into a string
          */
         memset(rogoseed, 0, sizeof(rogoseed)); /* paranoia */
-        snprintf(rogoseed, sizeof(rogoseed) - 1, "%u", dnum);
+        snprintf(rogoseed, sizeof(rogoseed) - 1, "%u", dungeon);
     }
     if (rogoseed[0] == '\0') { /* paranoia */
         fprintf(stderr, ERROR_FMT "rogoseed is an empty string\n", ERROR_ARGS);
@@ -503,11 +503,11 @@ main(int argc, char *argv[])
     /*
      * setup values that will be used as arguments to player
      */
-    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%ld,%d", creative, noterm, echo, nohalf, emacs, terse, user, dnum,
+    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%ld,%d", creatif, watch_mode, echo, nohalftime, emacs_mode, brief, user, dungeon,
              goodgame, usleep_usec, (quiet ? 1 : 0));
-    snprintf(roguename, MU_BUF, "Rog-O-Matic %s for %s", RGMVER, getname());
+    snprintf(palyername, MU_BUF, "Rog-O-Matic %s for %s", RGMVER, getname());
     /* NOTE: The rogue save, rogue score, and rogue lock files are NOT subject to the -d (UTC date and time sub-dir) */
-    snprintf(ropts, SM_BUF, "%s,%s,%s,%s,%s,%s,inven=%s,name=%s,fruit=%s,file=%s/%s,score=%s/%s,lock=%s/%s", "terse", "noflush",
+    snprintf(ropts, SM_BUF, "%s,%s,%s,%s,%s,%s,inven=%s,name=%s,fruit=%s,file=%s/%s,score=%s/%s,lock=%s/%s", "brief", "noflush",
              "jump", "seefloor", "nopassgo", "tombstone", "slow", getname(), "apricot", rogue_dir, "rogue.sav", rogue_dir,
              "rogue.scr", rogue_dir, "rogue.lck");
 
@@ -655,7 +655,7 @@ main(int argc, char *argv[])
         close(ctp[WRITE]);
 
         if (pfile != NULL) {
-            execl(pfile, "player", ft, rp, options, roguename, rgmdir, NULL);
+            execl(pfile, "player", ft, rp, options, palyername, rgmdir, NULL);
             fprintf(stderr, ERROR_FMT "Rogomatic not available, player binary missing: %s\n", ERROR_ARGS, pfile);
             kill(child, SIGKILL);
         } else {
