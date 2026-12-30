@@ -83,7 +83,7 @@ markcycles(int print)
         short where, door, dirs;
     } st[SM_BUF + 1 + PAD]; /* +1 for fencepost, +1 for paranoia */
     int sp, newsquare;
-    int *Scr;
+    ScrAttr *Scr;
     int whichdir;
     int D;
 
@@ -183,7 +183,7 @@ markcycles(int print)
 static void
 markchokepts(void)
 {
-    int *Scr, *ScrEnd;
+    ScrAttr *Scr, *ScrEnd;
 
     for (Scr = scrmap[0], ScrEnd = &Scr[1920]; Scr < ScrEnd; Scr++) {
         if (*Scr & DOOR) {

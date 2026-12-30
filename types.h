@@ -206,36 +206,38 @@ typedef enum { false = 0, true = 1 } bool;
  * to change the flag names at the end of debug.c.   MLM
  */
 
-#  define SCRMINIT (00000000000)
-#  define BEEN (00000000001)
-#  define CANGO (00000000002)
-#  define DOOR (00000000004)
-#  define HALL (00000000010)
-#  define PSD (00000000020)
-#  define ROOM (00000000040)
-#  define SAFE (00000000100)
-#  define SEEN (00000000200)
-#  define SEENPOS (7)
-#  define DEADEND (00000000400)
-#  define STUFF (00000001000)
-#  define TRAP (00000002000)
-#  define ARROW (00000004000)
-#  define TRAPDOR (00000010000)
-#  define TELTRAP (00000020000)
-#  define GASTRAP (00000040000)
-#  define BEARTRP (00000100000)
-#  define DARTRAP (00000200000)
-#  define WATERAP (00000400000)
-#  define MONSTER (00001000000)
-#  define WALL (00002000000)
-#  define USELESS (00004000000)
-#  define SCAREM (00010000000)
-#  define STAIRS (00020000000)
-#  define RUNOK (00040000000)
-#  define BOUNDARY (00100000000)
-#  define SLEEPER (00200000000)
-#  define EVERCLR (00400000000)
-#  define CHOKE (01000000000)
+typedef unsigned long ScrAttr;
+
+#  define SCRMINIT (00000000000UL)
+#  define BEEN (00000000001UL)
+#  define CANGO (00000000002UL)
+#  define DOOR (00000000004UL)
+#  define HALL (00000000010UL)
+#  define PSD (00000000020UL)
+#  define ROOM (00000000040UL)
+#  define SAFE (00000000100UL)
+#  define SEEN (00000000200UL)
+#  define SEENPOS (7UL)
+#  define DEADEND (00000000400UL)
+#  define STUFF (00000001000UL)
+#  define TRAP (00000002000UL)
+#  define ARROW (00000004000UL)
+#  define TRAPDOR (00000010000UL)
+#  define TELTRAP (00000020000UL)
+#  define GASTRAP (00000040000UL)
+#  define BEARTRP (00000100000UL)
+#  define DARTRAP (00000200000UL)
+#  define WATERAP (00000400000UL)
+#  define MONSTER (00001000000UL)
+#  define WALL (00002000000UL)
+#  define USELESS (00004000000UL)
+#  define SCAREM (00010000000UL)
+#  define STAIRS (00020000000UL)
+#  define RUNOK (00040000000UL)
+#  define BOUNDARY (00100000000UL)
+#  define SLEEPER (00200000000UL)
+#  define EVERCLR (00400000000UL)
+#  define CHOKE (01000000000UL)
 
 #  define TOPW (0)
 #  define BOTW (1)
@@ -457,8 +459,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define onrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                    \
-           ? ((attribute) & scrmap[(r)][(c)])                                                                             \
-           : (quit(1, ERROR_FMT "onrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? ((ScrAttr)(attribute) & scrmap[(r)][(c)])                                                                             \
+           : (quit(1, ERROR_FMT "onrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_onrc (attribute,r,c) - test if a screen map location has certain attribute bit(s) set - no ERROR
@@ -469,10 +471,10 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_onrc(attribute, r, c) (valrc((r), (c)) ? ((attribute) & scrmap[(r)][(c)]) : 0)
+#  define if_onrc(attribute, r, c) (valrc((r), (c)) ? ((ScrAttr)(attribute) & scrmap[(r)][(c)]) : 0)
 
 /*
- * on (attribute) - test if current screen map location has certain attribute bit(s) set
+ * on (ScrAttr)(attribute) - test if current screen map location has certain attribute bit(s) set
  *
  * For a valid current position:
  *      current screen map location, scrmap[atlow][atcol], masked with attribute
@@ -482,8 +484,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define on(attribute)                                                                                                          \
       (valrc((atrow), (atcol))                                                                                                   \
-           ? ((attribute) & scrmap[(atrow)][(atcol)])                                                                            \
-           : (quit(1, ERROR_FMT "on(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
+           ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)])                                                                            \
+           : (quit(1, ERROR_FMT "on(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), not_reached(), \
               0))
 
 /*
@@ -495,7 +497,7 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_on(attribute) (valrc((atrow), (atcol)) ? ((attribute) & scrmap[(atrow)][(atcol)]) : 0)
+#  define if_on(attribute) (valrc((atrow), (atcol)) ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)]) : 0)
 
 /*
  * seerc (character,r,c) - test if a given screen location is a given character
@@ -559,8 +561,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define setrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                     \
-           ? (scrmap[r][c] |= (attribute))                                                                                 \
-           : (quit(1, ERROR_FMT "seerc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? (scrmap[r][c] |= (ScrAttr)(attribute))                                                                                 \
+           : (quit(1, ERROR_FMT "seerc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_setrc (attribute,r,c) - set attribute bit(s) at a given screen map location - no ERROR
@@ -571,7 +573,7 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_setrc(attribute, r, c) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (attribute)) : 0)
+#  define if_setrc(attribute, r, c) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (ScrAttr)(attribute)) : 0)
 
 /*
  * set (attribute) - set attribute bit(s) at the current screen map location
@@ -584,8 +586,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define set(attribute)                                                                                                          \
       (valrc((atrow), (atcol))                                                                                                    \
-           ? (scrmap[atrow][atcol] |= (attribute))                                                                                \
-           : (quit(1, ERROR_FMT "set(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), not_reached(), \
+           ? (scrmap[atrow][atcol] |= (ScrAttr)(attribute))                                                                                \
+           : (quit(1, ERROR_FMT "set(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), not_reached(), \
               0))
 
 /*
@@ -597,21 +599,21 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_set(attribute) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (attribute)) : 0)
+#  define if_set(attribute) (valrc((atrow), (atcol)) ? (scrmap[atrow][atcol] |= (ScrAttr)(attribute)) : 0)
 
 /*
  * unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location
  *
  * For a valid r and c location:
- *      clear attribute bit(s) at a given screen map location, scrmap[r][c]
+ *      clear attribute bit(s) at a given screen map location, SCRMAP[r][c]
  *
  * else:
  *      quit with ERROR message
  */
 #  define unsetrc(attribute, r, c)                                                                                           \
       (valrc((r), (c))                                                                                                       \
-           ? (scrmap[(r)][(c)] &= ~(attribute))                                                                              \
-           : (quit(1, ERROR_FMT "unsetrc(0x%x,%d,%d) out of range\n", ERROR_ARGS, (attribute), (r), (c)), not_reached(), 0))
+           ? (scrmap[(r)][(c)] &= ~(ScrAttr)(attribute))                                                                              \
+           : (quit(1, ERROR_FMT "unsetrc(0x%lx,%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (r), (c)), not_reached(), 0))
 
 /*
  * if_unsetrc (attribute,r,c) - clear attribute bit(s) at a given screen map location - no ERROR
@@ -622,7 +624,7 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_unsetrc(attribute, r, c) (valrc((r), (c)) ? (scrmap[(r)][(c)] &= ~(attribute)) : 0)
+#  define if_unsetrc(attribute, r, c) (valrc((r), (c)) ? (scrmap[(r)][(c)] &= ~(ScrAttr)(attribute)) : 0)
 
 /*
  * unset (attribute) - clear attribute bit(s) at the current screen map location
@@ -635,8 +637,8 @@ typedef enum { false = 0, true = 1 } bool;
  */
 #  define unset(attribute)                                                                                             \
       (valrc((atrow), (atcol))                                                                                         \
-           ? (scrmap[(atrow)][(atcol)] &= ~(attribute))                                                                \
-           : (quit(1, ERROR_FMT "unsetrc(0x%x) at (%d,%d) out of range\n", ERROR_ARGS, (attribute), (atrow), (atcol)), \
+           ? (scrmap[(atrow)][(atcol)] &= ~(ScrAttr)(attribute))                                                                \
+           : (quit(1, ERROR_FMT "unsetrc(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
               not_reached(), 0))
 
 /*
@@ -648,7 +650,7 @@ typedef enum { false = 0, true = 1 } bool;
  * else:
  *      0
  */
-#  define if_unset(attribute) (valrc((atrow), (atcol)) ? (scrmap[(atrow)][(atcol)] &= ~(attribute)) : 0)
+#  define if_unset(attribute) (valrc((atrow), (atcol)) ? (scrmap[(atrow)][(atcol)] &= ~(ScrAttr)(attribute)) : 0)
 
 /*
  * direc (r,c) - give the vector from an xy difference - no ERROR
