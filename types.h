@@ -26,6 +26,13 @@
 
 #  include <assert.h>
 
+/* More for documentation.  C23 has a fall-through attribute. */
+#  define FALLTHROUGH
+#  define UNREACHABLE
+#  if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201710L
+#    define _Noreturn
+#  endif
+
 /*
  * types.h:
  *
@@ -1103,7 +1110,7 @@ extern int rogo_baudrate(void);
 extern char *getname(void);
 extern FILE *wopen(char *fname, char *mode);
 extern int fexists(char *fn);
-extern int filelength(char *f);
+extern off_t filelength(char *f);
 extern void ncurses_delete(void);
 extern void endwin_and_ncurses_cleanup(void);
 extern void inter_endwin_and_ncurses_cleanup(int sig __attribute__((__unused__)));

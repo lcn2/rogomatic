@@ -189,12 +189,12 @@ main(int argc, char *argv[])
         case 'h': /* -h ==> print usage message */
             fprintf(stderr, usage, program, GOODGAME, USLEEP, prog, VERSION);
             exit(2);
-            break;
+            UNREACHABLE;
 
         case 'V': /* -V ==> print version string and exit */
             printf("%s\n", VERSION);
             exit(2);
-            break;
+            UNREACHABLE;
 
         case 'a': /* -a secs ==> set timeout alarm to secs seconds */
             /* try to parse secs */
@@ -344,7 +344,7 @@ main(int argc, char *argv[])
             fprintf(stderr, "%s: invalid -flag\n", program);
             fprintf(stderr, usage, program, GOODGAME, USLEEP, prog, VERSION);
             exit(3);
-            break;
+	    UNREACHABLE;
         }
     }
     /* skip over command line options */
