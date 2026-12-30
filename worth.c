@@ -164,7 +164,7 @@ worth(int obj)
         value = 900;
     } else if (stlmatch(inven[obj].str, "healing")) {
         value = 750;
-    } else if (stlmatch(inven[obj].str, "protect") && !protected) {
+    } else if (stlmatch(inven[obj].str, "protect") && !protege) {
         value = 1000;
     }
 

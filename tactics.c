@@ -727,7 +727,7 @@ goupstairs(int running)
     /* If we are on the stairs, then check for win, else go up */
     if (atrow == stairrow && atcol == staircol) {
         /* If we are about to win, dump any magic arrows or minus things */
-        if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && throw(obj, 0)) {
+        if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && hurl(obj, 0)) {
             return (1);
 
             /* No magic arrows, time to leave */
@@ -951,7 +951,7 @@ shootindark(void)
     }
 
     /* Throw the arrow in the arching direction */
-    return (throw(obj, darkdir));
+    return (hurl(obj, darkdir));
 }
 
 /*

@@ -1040,7 +1040,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
             }
 
             /* And shoot! */
-            throw(obj, mdir);
+            hurl(obj, mdir);
             return (1);
         }
     }
@@ -1337,7 +1337,7 @@ dropjunk(void)
 {
     int obj;
 
-    if ((obj = haveuseless()) != NONE && (gotocorner() || throw(obj, 7))) {
+    if ((obj = haveuseless()) != NONE && (gotocorner() || hurl(obj, 7))) {
         return (1);
     }
 

@@ -744,8 +744,8 @@ typedef struct {
 } probability;
 
 typedef struct {
-    int count;
     double sum, sumsq, low, high;
+    int count;
 } statistic;
 
 typedef struct {
@@ -754,9 +754,8 @@ typedef struct {
 } stuffrec;
 
 typedef struct {
-    int mcol, mrow;
+    int mcol, mrow, q;
     char chr;
-    int q;
 } monrec;
 
 typedef struct {
@@ -768,9 +767,9 @@ typedef struct {
 } lrnrec;
 
 typedef struct {
-    char m_name[NAMSIZ + PAD]; /* +1 for paranoia */
     probability wehit, theyhit, arrowhit;
     statistic htokill, damage, atokill;
+    char m_name[NAMSIZ + PAD]; /* +1 for paranoia */
 } ltmrec;
 
 typedef struct {
@@ -1062,7 +1061,7 @@ extern int drop(int obj);
 extern int quaff(int obj);
 extern int reads(int obj);
 extern int point(int obj, int dir);
-extern int throw(int obj, int dir);
+extern int hurl(int obj, int dir);
 extern int puton(int obj);
 extern int removering(int obj);
 extern void initstufflist(void);
