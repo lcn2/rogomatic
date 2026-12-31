@@ -38,12 +38,12 @@
 
 /* static declarations */
 static FILE *debug = NULL;
-static void err_doit(int errnoflag, int error, const char *fmt, va_list ap);
+static void err_doit(const char *fmt, va_list ap);
 static FILE *level_log_stream = NULL;       /* open stream to append to the rogomatic level log */
 static FILE *total_level_log_stream = NULL; /* open stream to append to the rogomatic total level log */
 
 static void
-err_doit(int errnoflag, int error, const char *fmt, va_list ap)
+err_doit(const char *fmt, va_list ap)
 {
     FILE *stream = stderr;      /* stream to write and flush */
     char buf[2 * BIGBUF + PAD]; /* +1 for paranoia */
@@ -53,7 +53,7 @@ err_doit(int errnoflag, int error, const char *fmt, va_list ap)
     memset(buf, 0, sizeof(buf)); /* paranoia */
 
     /* form debug message */
-    vsnprintf(buf, 2 * BIGBUF, fmt, ap);
+    vsnprintf(buf, sizeof(buf) - PAD, fmt, ap);
 
     /* divert output to debug stream if needed */
     if (debug != NULL) {
@@ -162,7 +162,7 @@ debuglog(const char *fmt, ...)
     va_list ap;
 
     va_start(ap, fmt);
-    err_doit(0, 0, fmt, ap);
+    err_doit(fmt, ap);
     va_end(ap);
 }
 

@@ -890,7 +890,7 @@ extern bool is_token(char ch);
 extern void open_frogue_debuglog(const char *dir, const char *file);
 extern void close_frogue_debuglog(void);
 extern void open_frogue_fd(int frogue_fd);
-extern char getroguetoken(void);
+extern int getroguetoken(void);
 extern void getoldcommand(char *s);
 extern void redirect_stderr(const char *dir, const char *file);
 extern void close_errlog(void);
