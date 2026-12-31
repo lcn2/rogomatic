@@ -421,6 +421,11 @@ If your system has issues compiling this code, try editing `Makefile` as needed.
 * [Ncurses](https://invisible-island.net/ncurses/announce.html) (`<ncurses.h>` and `libncurses`), or for NetBSD, NetBSD curses is likely to work
 * [Single UNIX Specification](https://pubs.opengroup.org/onlinepubs/9799919799/) conforming (or reasonably conforming) operating system such as Linux, macOS, BSD, etc.
 
+To run the associated shell scripts, the following are needed:
+
+- [GNU bash](https://www.gnu.org/software/bash/) version 4.2 or later.
+- [flock](https://github.com/discoteq/flock) or [util-linux](https://github.com/util-linux/util-linux)
+
 ## Compatibility and Source Code Origin
 
 The [rogomatic repo](https://github.com/lcn2/rogomatic) started out as a clone of the
