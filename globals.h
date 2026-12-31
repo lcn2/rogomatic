@@ -55,7 +55,7 @@ extern char playername[MU_BUF + PAD];        /* Name we are playing under, +1 fo
 extern char *termination;                    /* Latin verb for how we died */
 
 /* global integers */
-extern int aggravated;                  /* True if we aggravated this level */
+extern bool aggravated;                 /* True if we aggravated this level */
 extern int agoalr;                      /* Goal square to arch from (row) */
 extern int agoalc;                      /* Goal square to arch from (col) */
 extern int ammo;                        /* Number of missiles in pack */
@@ -154,13 +154,16 @@ extern bool transparent;                /* True if in user command mode */
 extern int trapr;                       /* Location of arrow trap, this level (row) */
 extern int trapc;                       /* Location of arrow trap, this level (col) */
 extern int urocnt;                      /* Un-identified Rogue Object count */
-extern int usesynch;                    /* True when the inventory is correct - finished using something */
+extern bool usesynch;                   /* True when the inventory is correct - finished using something */
 extern bool usingarrow;                 /* True if wielding an arrow from a trap */
 extern int version;                     /* rogue version is an integer as set by getrougeversion() */
 extern int wplusdam;                    /* Our plus damage from weapon bonus */
 extern int wplushit;                    /* Our plus hit from weapon bonus */
 extern int zone;                        /* Current zone (0 to 8) */
 extern int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
+
+extern  char genepool[TY_BUF + PAD];
+extern jmp_buf commandtop;
 
 /* Status line variables */
 extern int Level, MaxLevel, Gold, Hp, Hpmax, Str, Strmax, Ac, Exp, Explev;
@@ -205,7 +208,7 @@ extern bool new_search;
 extern bool new_stairs;
 extern bool new_arch;
 extern char timessearched[R][C + PAD]; /* +1 for paranoia */
-extern char timestosearch;
+extern int timestosearch;
 extern int searchstartr, searchstartc;
 extern int reusepsd;
 

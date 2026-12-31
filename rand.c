@@ -21,7 +21,9 @@
  * along with Rog-O-Matic.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <stdio.h>
 #include <stdlib.h>
+#include "types.h"
 
 void
 rogo_srand(unsigned int seed)
@@ -31,26 +33,12 @@ rogo_srand(unsigned int seed)
 }
 
 int
-rogo_rand(void)
-{
-    int result;
-
-    result = (int)random();
-
-    return result;
-}
-
-int
 rogo_randint(int beyond)
 {
-    int result;
-
     /* firewall */
     if (beyond == 0) {
         return 0;
     }
 
-    result = rogo_rand() % beyond;
-
-    return result;
+    return (int)(random() % beyond);
 }

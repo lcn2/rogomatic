@@ -41,7 +41,7 @@
 #define NEWLEVSTR "\nR: {ff}"
 #define POSITAT "{ff}"
 
-struct levstruct {
+static struct levstruct {
     long pos;
     int level, gold, hp, hpmax, str, strmax, ac, explev, exp;
 } levpos[MAXNUMLEV];
@@ -64,7 +64,7 @@ positionreplay(void)
 {
     int curlev;
     long curpos;
-    char cmd;
+    int cmd;
 
     /* Prompt user for a command character, read it, and lower case it */
     saynow("Which level (f=first, p=previous, c=current, n=next, l=last): ");
@@ -156,7 +156,7 @@ positionreplay(void)
 static int
 findlevel(FILE *f, struct levstruct *lvpos, int *nmlev, int maxnum)
 {
-    char ch;
+    int ch;
     int l = 0;
     int ret; /* fillstruct() SUCCESS or FAILURE */
 
@@ -286,9 +286,10 @@ fillstruct(FILE *f, struct levstruct *lev)
 static int
 findmatch(FILE *f, char *s)
 {
-    char *m = s, ch;
+    int ch;
+    char *m = s;
 
-    while (*m && (int)(ch = fgetc(f)) != EOF) {
+    while (*m && (ch = fgetc(f)) != EOF) {
         if (ch != *(m++)) {
             m = s;
         }
@@ -296,7 +297,6 @@ findmatch(FILE *f, char *s)
 
     if (*m) {
         return (0);
-    } else {
-        return (1);
     }
+    return (1);
 }

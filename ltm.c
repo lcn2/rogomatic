@@ -149,7 +149,7 @@ saveltm(int score)
         dwait(D_WARNING, __func__, "Can't write long term memory file: %s", ltmnam);
     } else {
         /* Write the ltm file header */
-        fprintf(ltmfil, "Count %d, sum %d, start %d, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score, ltm.inittime,
+        fprintf(ltmfil, "Count %d, sum %d, start %lu, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score, (unsigned long)ltm.inittime,
                 ltm.timeswritten + 1);
 
         /* Now write a line for each monster */
@@ -235,7 +235,7 @@ readltm(void)
     } else {
         /* Read the ltm file header */
         if (fgets(buf, BUFSIZ, ltmfil)) {
-            sscanf(buf, "Count %d, sum %d, start %d, saved %d", &ltm.gamecnt, &ltm.gamesum, &ltm.inittime, &ltm.timeswritten);
+            sscanf(buf, "Count %d, sum %d, start %lu, saved %d", &ltm.gamecnt, &ltm.gamesum,(unsigned long *)&ltm.inittime, &ltm.timeswritten);
         }
 
         /* Read each monster line */
@@ -326,13 +326,13 @@ dumpmonstertable(void)
         printw("%c: %s", monc, monname(monc));
 
         if (monhist[monindex[m + 1]].damage.count > 0) {
-            printw(" (%d,%d)", monatt[m].expdam, monatt[m].maxdam);
+            printw(" (%d,%d)", (int)monatt[m].expdam, (int)monatt[m].maxdam);
         } else {
-            printw(" <%d>", monatt[m].maxdam);
+            printw(" <%d>", (int)monatt[m].maxdam);
         }
 
         if (monhist[monindex[m + 1]].atokill.count > 0) {
-            printw(" [%d]", monatt[m].mtokill);
+            printw(" [%d]", (int)monatt[m].mtokill);
         }
     }
 

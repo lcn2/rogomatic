@@ -113,6 +113,7 @@
 #include "modern_curses.h"
 #include "types.h"
 #include "config.h"
+#include "globals.h"
 #include "install.h"
 #include "termtokens.h"
 
@@ -253,9 +254,6 @@ int wplushit = 1;                /* Our plus hit from weapon bonus */
 int zone = NONE;                 /* Current screen zone, 0..8 */
 int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
-/* Functions */
-void (*istat)(int);
-
 /* Stuff list, list of objects on this level */
 stuffrec slist[MAXSTUFF + PAD]; /* +1 for paranoia */
 int slistlen = 0;               /* count of objects in slist[] */
@@ -274,9 +272,9 @@ int nextmon = 0;              /* Length of LTM */
 int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
-int geneid = 0;                                              /* Id of genotype */
-int genebest = 0;                                            /* Best score of genotype */
-int geneavg = 0;                                             /* Average score of genotype */
+static int geneid = 0;                                       /* Id of genotype */
+static int genebest = 0;                                     /* Best score of genotype */
+static int geneavg = 0;                                      /* Average score of genotype */
 int k_srch = 50;                                             /* Propensity for searching for traps */
 int k_door = 50;                                             /* Propensity for searching for doors */
 int k_rest = 50;                                             /* Propensity for resting */
@@ -290,7 +288,7 @@ char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting
                             "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 /* Door search map */
 char timessearched[R][C + PAD]; /* +1 for paranoia */
-char timestosearch = '\0';
+int timestosearch = '\0';
 int searchstartr = NONE;
 int searchstartc = NONE;
 int reusepsd = 0;
@@ -353,7 +351,7 @@ int invcount = 0;
 timerec timespent[50];
 
 /* End of the game messages */
-char *gamename = "Rog-O-Matic";
+static char *gamename = "Rog-O-Matic";
 
 /* Used by onintr() to restart Rgm at top of command loop */
 jmp_buf commandtop;
@@ -382,6 +380,7 @@ extern sigjmp_buf jmp_point;   /* non-local jump point for SIGARLM signals if jm
 int
 main(int argc, char *argv[])
 {
+    void (*istat)(int);
     char msg[SM_BUF + PAD];         /* message buffer, +1 for paranoia */
     bool singlestep = false;        /* True ==> go one turn */
     bool startecho = true;          /* True ==> start writing to the rogomatic game log on startup */
@@ -392,12 +391,12 @@ main(int argc, char *argv[])
     FILE *pidfp = NULL;             /* open pidfilename stream */
     int player_lock_fd = -1;        /* player lock file descriptor */
     char *ROGOTIMER = NULL;         /* ROGOTIMER environment variable or NULL */
-    char ch;
+    int ch;
     char *s;
     int i;
 
     /*
-     * Initialize some storage
+     * Initialize some storag
      *
      * zeroize arrays and other initializations
      */
@@ -483,7 +482,7 @@ main(int argc, char *argv[])
         int quiet_int;       /* integer form of quiet boolean */
 
         /* parse options in third argument */
-        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%ld,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
+        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%u,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
                    &emacs_int, &terse_int, &transparent_int, &dnum, &goodgame, &usleep_usec, &quiet_int);
         if (i != 11) {
             fprintf(stderr,
@@ -565,7 +564,7 @@ main(int argc, char *argv[])
 
             /* convert the floating-point seconds into seconds and microseconds */
             timer.it_value.tv_sec = (time_t)secs;
-            timer.it_value.tv_usec = (suseconds_t)((secs - timer.it_value.tv_sec) * 1000000.0);
+            timer.it_value.tv_usec = (suseconds_t)((secs - (double)timer.it_value.tv_sec) * 1000000.0);
 
             /* timer is a single-shot timer */
             timer.it_interval.tv_sec = 0;
@@ -734,7 +733,7 @@ main(int argc, char *argv[])
      */
     {
         if (!replaying) {
-            while ((int)(ch = getroguetoken()) != CL_TOK && (int)ch != EOF) {
+            while ((ch = getroguetoken()) != CL_TOK && (int)ch != EOF) {
                 /* FIXME: If you start next to a monster this will get stuck, as
                    pressing 'v' takes time in version 3.6, so rogue will be waiting
                    for input and we will be waiting for rogue to print a CL_TOK,
@@ -1120,6 +1119,10 @@ main(int argc, char *argv[])
                  */
                 levellog_append("gave up");
                 break;
+
+            default:
+                /* Unexpected. */
+                assert(false);
             }
         } else {
             singlestep = false;
@@ -1268,8 +1271,8 @@ main(int argc, char *argv[])
  * and reset some goal variables.
  */
 
-static void
-onintr(int sig)
+static _Noreturn void
+onintr(int sig __attribute__((__unused__)))
 {
     sendnow("n\033"); /* Tell Rogue we don't want to quit */
     if (!quiet) {
@@ -1291,7 +1294,7 @@ onintr(int sig)
 static void
 startlesson(void)
 {
-    unsigned int tmpseed = 0;
+    unsigned long tmpseed = 0;
     int lock_fd;
 
     snprintf(genelog, sizeof(genelog) - 1, "%s/GeneLog%d", rgmdir, version);
@@ -1304,8 +1307,8 @@ startlesson(void)
            the environment variable SEED to some positive integer
            value and use a version of rogue that also uses a SEED
            environment variable.  this makes testing so much easier... */
-        tmpseed = atoi(getenv("SEED"));
-        rogo_srand(tmpseed);
+        tmpseed = strtoul(getenv("SEED"), NULL, 0);
+        rogo_srand((unsigned int)tmpseed);
     } else {
         /* Start random number generator based upon the current time */
         rogo_srand(0);

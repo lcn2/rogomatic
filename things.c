@@ -326,7 +326,7 @@ initstufflist(void)
  */
 
 void
-addstuff(char ch, int row, int col)
+addstuff(int ch, int row, int col)
 {
     /* if (seerc ('@', row, col)) return (0); */ /* Removed MLM 10/28/83 */
     if (onrc(STUFF, row, col)) {

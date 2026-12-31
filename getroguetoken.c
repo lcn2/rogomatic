@@ -134,7 +134,7 @@ rogue_log_write_command(char c)
  */
 
 bool
-is_token(char ch)
+is_token(int ch)
 {
     switch (ch) {
     case BS_TOK:
@@ -315,6 +315,8 @@ matchnum(int ch)
     case '8':
     case '9':
         return 1;
+    default:
+        break;
     }
 
     return 0;

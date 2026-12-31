@@ -25,6 +25,7 @@
 #  define INCLUDE_TYPES_H
 
 #  include <assert.h>
+#  include <time.h>
 
 /* More for documentation.  C23 has a fall-through attribute. */
 #  define FALLTHROUGH
@@ -768,11 +769,12 @@ typedef struct {
 } monrec;
 
 typedef struct {
-    int expdam, maxdam, mtokill;
+    double expdam, maxdam, mtokill;
 } attrec;
 
 typedef struct {
-    int gamecnt, gamesum, inittime, timeswritten;
+    int gamecnt, gamesum, timeswritten;
+    time_t inittime;
 } lrnrec;
 
 typedef struct {
@@ -886,7 +888,7 @@ extern int fork_exec(char *file, char *arglist[]);
 extern int rogue_log_open(const char *filename);
 extern void rogue_log_close(void);
 extern void rogue_log_write_command(char c);
-extern bool is_token(char ch);
+extern bool is_token(int ch);
 extern void open_frogue_debuglog(const char *dir, const char *file);
 extern void close_frogue_debuglog(void);
 extern void open_frogue_fd(int frogue_fd);
@@ -947,8 +949,8 @@ extern void summary(FILE *f, char sep);
 extern void versiondep(void);
 
 /* monsters.c */
-extern char *monname(char m);
-extern void addmonster(char ch, int r, int c, int quiescence);
+extern char *monname(int m);
+extern void addmonster(int ch, int r, int c, int quiescence);
 extern void deletemonster(int r, int c);
 extern void dumpmonster(void);
 extern void sleepmonster(void);
@@ -971,7 +973,6 @@ extern int inventory(char *msgstart, char *msgend);
 
 /* rand.c */
 extern void rogo_srand(unsigned int seed);
-extern int rogo_rand(void);
 extern int rogo_randint(int beyond);
 
 /* replay.c */
@@ -988,7 +989,7 @@ extern int lightroom(void);
 extern int darkroom(void);
 extern void currentrectangle(void);
 extern void updateat(void);
-extern void updatepos(char ch, int row, int col);
+extern void updatepos(int ch, int row, int col);
 extern void mapinfer(void);
 extern void markexplored(int row, int col);
 extern int isexplored(int row, int col);
@@ -997,7 +998,7 @@ extern void printexplored(void);
 extern void inferhall(int r, int c);
 extern bool canbedoor(int deadr, int deadc);
 extern int mazedoor(int row, int col);
-extern int nextto(int type, int r, int c);
+extern ScrAttr nextto(ScrAttr type, int r, int c);
 extern int nexttowall(int r, int c);
 extern void dumpmazedoor(void);
 extern void foundnew(void);
@@ -1074,7 +1075,7 @@ extern int hurl(int obj, int dir);
 extern int puton(int obj);
 extern int removering(int obj);
 extern void initstufflist(void);
-extern void addstuff(char ch, int row, int col);
+extern void addstuff(int ch, int row, int col);
 extern void deletestuff(int row, int col);
 extern void dumpstuff(void);
 extern void display(char *s);

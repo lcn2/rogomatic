@@ -40,7 +40,7 @@
 
 #define QUEUEBREAK (111)
 #define FROM (20)
-#define UNREACHABLE (12)
+#define NOREACH (12)
 #define NOTTRIED (11)
 #define TARGET (10)
 
@@ -331,17 +331,17 @@ setnewgoal(void)
  */
 
 static int
-searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow, int *tcol)
+searchfrom(int rowy, int colx, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trowy, int *tcolx)
 {
     int r, c, sdir, tempdir;
 
-    if (!searchto(row, col, evaluate, dir, trow, tcol)) {
+    if (!searchto(rowy, colx, evaluate, dir, trowy, tcolx)) {
         return (0);
     }
 
-    for (r = *trow, c = *tcol, sdir = FROM + TARGET;;) {
+    for (r = *trowy, c = *tcolx, sdir = FROM + TARGET;;) {
         tempdir = dir[r][c];
-        dir[r][c] = sdir;
+        dir[r][c] = (char)sdir;
 
         if (debug(D_SCREEN | D_INFORM | D_SEARCH)) {
             at(r, c);
@@ -388,19 +388,20 @@ searchfrom(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *)
  */
 
 static int
-searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trow, int *tcol)
+searchto(int rowy, int colx, int (*evaluate)(int, int, int, int *, int *, int *), char dir[R][C + PAD], int *trowy, int *tcolx)
 {
-    int searchcontinue = 10000000, type, havetarget = 0, depth = 0;
+    ScrAttr type;
+    int searchcontinue = 10000000, havetarget = 0, depth = 0;
     int r, c, nr, nc;
     int k;
-    char begin[QSIZE], *end, *head, *tail;
+    char begin[QSIZE], *end, *tete, *que;
     int saveavd[R][C + PAD]; /* +1 for paranoia */
     int val, avd, cont;
     int any;
     static int sdirect[8] = {4, 6, 0, 2, 5, 7, 1, 3}, sdeltr[8] = {0, -1, 0, 1, -1, -1, 1, 1},
                sdeltc[8] = {1, 0, -1, 0, 1, -1, -1, 1};
 
-    head = tail = begin;
+    tete = que = begin;
     end = begin + QSIZE;
 
     /* initialize dir */
@@ -415,21 +416,21 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
         dir[r][C] = '\0'; /* paranoia */
     }
 
-    *(tail++) = row;
-    *(tail++) = col;
-    *(tail++) = QUEUEBREAK;
-    *(tail++) = QUEUEBREAK;
-    dir[row][col] = TARGET;
-    moveval[row][col] = NONE;
+    *(que++) = (char)rowy;
+    *(que++) = (char)colx;
+    *(que++) = QUEUEBREAK;
+    *(que++) = QUEUEBREAK;
+    dir[rowy][colx] = TARGET;
+    moveval[rowy][colx] = NONE;
     any = 1;
 
     while (1) {
         /* Process the next queued square. */
-        r = *(head++);
-        c = *(head++);
+        r = *(tete++);
+        c = *(tete++);
 
-        if (head == end) {
-            head = begin; /* wrap-around queue */
+        if (tete == end) {
+            tete = begin; /* wrap-around queue */
         }
 
         if (r == QUEUEBREAK) {
@@ -455,11 +456,11 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
 
             any = 0; /* None found in queue this time round */
 
-            *(tail++) = QUEUEBREAK;
-            *(tail++) = QUEUEBREAK;
+            *(que++) = QUEUEBREAK;
+            *(que++) = QUEUEBREAK;
 
-            if (tail == end) {
-                tail = begin;
+            if (que == end) {
+                que = begin;
             }
 
             continue;
@@ -479,7 +480,7 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
 
                 if (avd >= ROGINFINITY) {
                     /* Infinite avoidance */
-                    dir[r][c] = UNREACHABLE; /* we cant get here */
+                    dir[r][c] = NOREACH;     /* we cant get here */
                     continue;                /* discard the square from consideration. */
                 } else {
                     saveavd[r][c] = avd;
@@ -492,12 +493,12 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
 
         if (saveavd[r][c]) {
             /* If to be avoided, leave in queue for a while */
-            *(tail++) = r;
-            *(tail++) = c;
+            *(que++) = (char)r;
+            *(que++) = (char)c;
             --(saveavd[r][c]); /* Dec avoidance */
 
-            if (tail == end) {
-                tail = begin;
+            if (que == end) {
+                que = begin;
             }
 
             continue;
@@ -514,8 +515,8 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
             }
 
             searchcontinue = movecont[r][c];
-            *trow = r;
-            *tcol = c;
+            *trowy = r;
+            *tcolx = c;
             havetarget = moveval[r][c];
         }
 
@@ -523,7 +524,7 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
 
         while (1) {
             for (k = 0; k < 8; k++) {
-                int S;
+                ScrAttr S;
 
                 /* examine adjacent squares. */
                 nr = r + sdeltr[k];
@@ -536,13 +537,13 @@ searchto(int row, int col, int (*evaluate)(int, int, int, int *, int *, int *), 
                     (k < 4 || (onrc(CANGO, r, nc) && onrc(CANGO, nr, c)))) {
                     moveval[nr][nc] = NONE; /* flag unevaluated */
 
-                    *(tail++) = nr;
-                    *(tail++) = nc;
-                    if (tail == end) {
-                        tail = begin;
+                    *(que++) = (char)nr;
+                    *(que++) = (char)nc;
+                    if (que == end) {
+                        que = begin;
                     }
 
-                    dir[nr][nc] = sdirect[k]; /* direction we used to get here */
+                    dir[nr][nc] = (char)sdirect[k]; /* direction we used to get here */
 
                     if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
                         at(nr, nc);
