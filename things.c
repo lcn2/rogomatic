@@ -326,22 +326,22 @@ initstufflist(void)
  */
 
 void
-addstuff(int ch, int row, int col)
+addstuff(int ch, int rowy, int colx)
 {
-    /* if (seerc ('@', row, col)) return (0); */ /* Removed MLM 10/28/83 */
-    if (onrc(STUFF, row, col)) {
-        deletestuff(row, col);
+    /* if (seerc ('@', rowy, colx)) return (0); */ /* Removed MLM 10/28/83 */
+    if (onrc(STUFF, rowy, colx)) {
+        deletestuff(rowy, colx);
     }
 
     slist[slistlen].what = translate[(int)ch];
-    slist[slistlen].srow = row;
-    slist[slistlen].scol = col;
+    slist[slistlen].srow = rowy;
+    slist[slistlen].scol = colx;
 
     if (++slistlen >= MAXSTUFF) {
         dwait(D_FATAL, __func__, "Too much stuff");
     }
 
-    setrc(STUFF, row, col);
+    setrc(STUFF, rowy, colx);
 }
 
 /*
@@ -349,13 +349,13 @@ addstuff(int ch, int row, int col)
  */
 
 void
-deletestuff(int row, int col)
+deletestuff(int rowy, int colx)
 {
     int i;
-    unsetrc(STUFF, row, col);
+    unsetrc(STUFF, rowy, colx);
 
     for (i = 0; i < slistlen; ++i) {
-        if (slist[i].scol == col && slist[i].srow == row) {
+        if (slist[i].scol == colx && slist[i].srow == rowy) {
             slist[i] = slist[--slistlen];
             i--; /* MLM 10/23/82 */
         }
@@ -374,7 +374,7 @@ dumpstuff(void)
 
     for (i = 0; i < slistlen; ++i) {
         if (valrc(slist[i].srow, slist[i].scol)) {
-            printw("%d at %d,%d (%c)\n", slist[i].what, slist[i].srow, slist[i].scol, screen[slist[i].srow][slist[i].scol]);
+            printw("%u at %d,%d (%c)\n", slist[i].what, slist[i].srow, slist[i].scol, screen[slist[i].srow][slist[i].scol]);
         }
     }
 

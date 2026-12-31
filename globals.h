@@ -95,6 +95,9 @@ extern bool floating;                   /* True if we are levitating */
 extern int foughtmonster;               /* rounds we fought a monster */
 extern bool foundarrowtrap;             /* Found arrow trap this level */
 extern bool foundtrapdoor;              /* Found trap door this level */
+extern int geneid;
+extern int genebest;
+extern int geneavg;
 extern int goalr;                       /* Current goal square (row) */
 extern int goalc;                       /* Current goal square (col) */
 extern int goodarrow;                   /* Number of times we killed in one blow */

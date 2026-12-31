@@ -272,9 +272,9 @@ int nextmon = 0;              /* Length of LTM */
 int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
-static int geneid = 0;                                       /* Id of genotype */
-static int genebest = 0;                                     /* Best score of genotype */
-static int geneavg = 0;                                      /* Average score of genotype */
+int geneid = 0;                                       /* Id of genotype */
+int genebest = 0;                                     /* Best score of genotype */
+int geneavg = 0;                                      /* Average score of genotype */
 int k_srch = 50;                                             /* Propensity for searching for traps */
 int k_door = 50;                                             /* Propensity for searching for doors */
 int k_rest = 50;                                             /* Propensity for resting */

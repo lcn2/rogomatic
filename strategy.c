@@ -365,12 +365,12 @@ fightmonster(void)
             (alertmonster ? mlist[i].q == AWAKE : mlist[i].q != ASLEEP)) { /* DR Utexas 26 Jan 84 */
             mon = mlist[i].chr;                                            /* Record the monster type */
             monster = monname(mon);                                        /* Record the monster name */
-            danger += maxhitchar(mon);                                     /* Add to the danger */
+            danger += (int)maxhitchar(mon);                                     /* Add to the danger */
 
             /* If he is adjacent, add to the adj count */
             if (onrc(CANGO, rr, atcol) && onrc(CANGO, atrow, cc)) {
                 adjacent++;
-                howmean = isholder(monster) ? 10000 : avghit(i);
+                howmean = isholder(monster) ? 10000 : (int)avghit(i);
 
                 /* If he is adjacent and the worst monster yet, save him */
                 if (howmean > mbad) {
@@ -493,7 +493,7 @@ tomonster(void)
         if (usingarrow || mlist[i].q == AWAKE ||
             (!cosmic && wanttowake(monchar) && (avghit(i) <= 50 || (maxhit(i) + 50 - k_wake) < Hp)) ||
             (mlist[i].q == HELD && Hp >= Hpmax)) {
-            danger += maxhit(i); /* track total danger */
+            danger += (int)maxhit(i); /* track total danger */
             adj++;               /* count number of monsters */
 
             /* If he is the closest monster, save his index and distance */
@@ -501,17 +501,17 @@ tomonster(void)
                 closest = dist;
                 which = i;
                 monc = mlist[i].chr;
-                mbad = avghit(i);
+                mbad = (int)avghit(i);
 
                 /* Or if he is meaner than another equally close monster, save him */
             } else if (dist == closest && avghit(i) > avghit(which)) {
-                dwait(D_BATTLE, __func__, "Chasing %c: %d rather than %c: %d at distance: %d", mlist[i].chr, avghit(i),
-                      mlist[which].chr, avghit(which), dist);
+                dwait(D_BATTLE, __func__, "Chasing %c: %d rather than %c: %d at distance: %d", mlist[i].chr, (int)avghit(i),
+                      mlist[which].chr, (int)avghit(which), dist);
 
                 closest = dist;
                 which = i;
                 monc = mlist[i].chr;
-                mbad = avghit(i);
+                mbad = (int)avghit(i);
             }
         }
     }
@@ -638,7 +638,7 @@ aftermelee(void)
 static int
 battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, int alert, int adj)
 {
-    int obj, turns;
+    int obj, moves;
     static int stepback = 0;
 
     /* Ascertain whether we have a clear path to this monster */
@@ -646,11 +646,11 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
         mdir = NONE;
     }
 
-    /* Number of turns is one less than distance (modified if we are hasted) */
-    turns = hasted ? (mdist - 1) * 2 : (mdist - 1);
+    /* Number of moves is one less than distance (modified if we are hasted) */
+    moves = hasted ? (mdist - 1) * 2 : (mdist - 1);
 
     /* No point in wasting resources when we are invulnerable */
-    if (on(SCAREM) && (turns > 0 || confused) && !streq(monster, "dragon") && (Hp < percent(Hpmax, 95))) {
+    if (on(SCAREM) && (moves > 0 || confused) && !streq(monster, "dragon") && (Hp < percent(Hpmax, 95))) {
         command(T_RESTING, "s");
         display("Resting on scare monster");
         dwait(D_BATTLE, __func__, "resting, on scaremonster");
@@ -663,18 +663,18 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      */
 
     if (beingstalked > INVPRES) {
-        turns = 0;
+        moves = 0;
         danger += INVDAM;
     }
 
     /* Debugging breakpoint */
-    dwait(D_BATTLE, __func__, "%s: %d total danger: %d dir: %d, %d turns: %d adj", monster, mbad, danger, mdir, turns, adj);
+    dwait(D_BATTLE, __func__, "%s: %d total danger: %d dir: %d, %d moves: %d adj", monster, mbad, danger, mdir, moves, adj);
 
     /*
      * Switch back to our mace or sword?
      */
 
-    if (live_for(1) && turns < 2 && wielding(thrower) && handleweapon()) {
+    if (live_for(1) && moves < 2 && wielding(thrower) && handleweapon()) {
         dwait(D_BATTLE, __func__, "Switching to 2nd sword");
         return (1);
     }
@@ -700,7 +700,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
     if (on(STAIRS) && ((Level > PLUNGE_LVL && Level < 26) || exploredlevel) && !floating &&
         (die_in(5) ||
          ((seeawakemonster("rattlesnake") || seeawakemonster("giant ant")) && (havenamed(ring, "sustain strength") < 0)) ||
-         ((seeawakemonster("aquator") || seeawakemonster("rust monster")) && turns < 2 && willrust(currentarmor) &&
+         ((seeawakemonster("aquator") || seeawakemonster("rust monster")) && moves < 2 && willrust(currentarmor) &&
           wearing("maintain armor") == NONE) ||
          seeawakemonster("medusa") || seeawakemonster("umber hulk") || seeawakemonster("dragon") || seeawakemonster("wraith") ||
          seeawakemonster("vampire") || seeawakemonster("nymph") || seeawakemonster("ice monster") ||
@@ -714,7 +714,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Are healing potions worthwhile?
      */
 
-    if (die_in(1) && Hpmax - Hp > 10 && turns > 0 &&
+    if (die_in(1) && Hpmax - Hp > 10 && moves > 0 &&
         ((obj = havenamed(potion, "extra healing")) != NONE || (obj = havenamed(potion, "healing")) != NONE)) {
         return (quaff(obj));
     }
@@ -728,7 +728,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Don't run away from Dragons!!!  They'll just flame you.
      */
 
-    if (!confused && !beingheld && (!on(DOOR) || turns < 1) && (!streq(monster, "dragon") || cosmic) && Hp + Explev < Hpmax &&
+    if (!confused && !beingheld && (!on(DOOR) || moves < 1) && (!streq(monster, "dragon") || cosmic) && Hp + Explev < Hpmax &&
         ((die_in(1) || Hp <= danger + between(Level - 10, 0, 10)) || chicken) && runaway()) {
         display("Run away! Run away!");
         darkdir = NONE;
@@ -740,7 +740,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Be clever when facing multiple monsters?
      */
 
-    if (adj > 1 && !confused && !beingheld && !on(STAIRS | DOOR) && backtodoor(turns)) {
+    if (adj > 1 && !confused && !beingheld && !on(STAIRS | DOOR) && backtodoor(moves)) {
         return (1);
     }
 
@@ -748,7 +748,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * stepback to see if he is awake.
      */
 
-    if (!alert && !beingheld && !stepback && mdir != NONE && turns == 0 && !on(DOOR | STAIRS)) {
+    if (!alert && !beingheld && !stepback && mdir != NONE && moves == 0 && !on(DOOR | STAIRS)) {
         int rdir = (mdir + 4) % DNUM;
         int new_r = atdrow(rdir);
         int new_c = atdcol(rdir);
@@ -761,7 +761,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
     }
 
     if (stepback) {
-        stepback--; /* Decrement turns until step back again */
+        stepback--; /* Decrement moves until step back again */
     }
 
     /*
@@ -774,7 +774,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
         return (1);
     }
 
-    if (turns > 1 && live_for(2) && leftring != NONE && rightring != NONE &&
+    if (moves > 1 && live_for(2) && leftring != NONE && rightring != NONE &&
         (seemonster("aquator") || seemonster("rust monster")) && wearing("maintain armor") < 0 && findring("maintain armor")) {
         return (1);
     }
@@ -783,13 +783,13 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Should we put on our ring of sustain strength?  DR UTexas 19 Jan 84
      */
 
-    if ((live_for(1) || turns > 0) && (leftring == NONE || rightring == NONE) &&
+    if ((live_for(1) || moves > 0) && (leftring == NONE || rightring == NONE) &&
         (seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
         (obj = havenamed(ring, "sustain strength")) != NONE && puton(obj)) {
         return (1);
     }
 
-    if ((live_for(2) || turns > 1) && leftring != NONE && rightring != NONE &&
+    if ((live_for(2) || moves > 1) && leftring != NONE && rightring != NONE &&
         (seemonster("giant ant") || seemonster("rattlesnake")) && wearing("sustain strength") < 0 &&
         findring("sustain strength")) {
         return (1);
@@ -797,19 +797,19 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
 
     /*
      * Should we put on our ring of regeneration? Make sure we wont kill
-     * ourselves trying to do it, by checking how many turns it will take to
+     * ourselves trying to do it, by checking how many moves it will take to
      * get it on compared to the number of hits we can take.
      */
 
     /* Have a ring and a free hand, one turn */
-    if (die_in(4) && (live_for(1) || turns > 0) && (leftring == NONE || rightring == NONE) &&
-        !(turns == 0 && (streq(monster, "rattlesnake") || streq(monster, "giant ant"))) && wearing("regeneration") < 0 &&
+    if (die_in(4) && (live_for(1) || moves > 0) && (leftring == NONE || rightring == NONE) &&
+        !(moves == 0 && (streq(monster, "rattlesnake") || streq(monster, "giant ant"))) && wearing("regeneration") < 0 &&
         (obj = havenamed(ring, "regeneration")) != NONE && puton(obj)) {
         return (1);
     }
 
-    /* Have a ring and both hands are full, takes two turns */
-    if (die_in(4) && (live_for(2) || turns > 1) && leftring != NONE && rightring != NONE && wearing("regeneration") < 0 &&
+    /* Have a ring and both hands are full, takes two moves */
+    if (die_in(4) && (live_for(2) || moves > 1) && leftring != NONE && rightring != NONE && wearing("regeneration") < 0 &&
         findring("regeneration")) {
         return (1);
     }
@@ -818,7 +818,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Haste ourselves?
      */
 
-    if (!hasted && version > RV36B && (turns > 0 || live_for(1)) && die_in(2) && (obj = havenamed(potion, "haste self")) != NONE &&
+    if (!hasted && version > RV36B && (moves > 0 || live_for(1)) && die_in(2) && (obj = havenamed(potion, "haste self")) != NONE &&
         quaff(obj)) {
         return (1);
     }
@@ -827,7 +827,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Confuse the poor beast?
      */
 
-    if (die_in(2) && turns > 0 && !redhands && ((obj = havenamed(Scroll, "monster confusion")) != NONE)) {
+    if (die_in(2) && moves > 0 && !redhands && ((obj = havenamed(Scroll, "monster confusion")) != NONE)) {
         return (reads(obj));
     }
 
@@ -858,7 +858,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Buy buy birdy!
      */
 
-    if (die_in(1) && mdir != NONE && turns == 0 && (obj = havewand("teleport away")) != NONE && !(itemis(obj, WORTHLESS)) &&
+    if (die_in(1) && mdir != NONE && moves == 0 && (obj = havewand("teleport away")) != NONE && !(itemis(obj, WORTHLESS)) &&
         point(obj, mdir)) {
         if (streq(monster, "violet fungi")) {
             beingheld = false;
@@ -875,7 +875,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Eat dust, turkey!
      */
 
-    if (die_in(1) && turns == 0 && (obj = havenamed(Scroll, "teleportation")) != NONE) {
+    if (die_in(1) && moves == 0 && (obj = havenamed(Scroll, "teleportation")) != NONE) {
         beingheld = false;
         return (reads(obj));
     }
@@ -884,7 +884,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * If we trust our magic arrow, give it a whirl
      */
 
-    if (!confused && creative && usingarrow && goodarrow > 10 && turns == 0) {
+    if (!confused && creative && usingarrow && goodarrow > 10 && moves == 0) {
         return (0);
     }
 
@@ -902,7 +902,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Any life saving wands?
      */
 
-    if (die_in(2) && Hp > 40 && turns < 3 && !(streq(monster, "purple worm") || streq(monster, "jabberwock")) &&
+    if (die_in(2) && Hp > 40 && moves < 3 && !(streq(monster, "purple worm") || streq(monster, "jabberwock")) &&
         (obj = havewand("drain life")) != NONE && !(itemis(obj, WORTHLESS))) {
         return (point(obj, 0));
     }
@@ -919,7 +919,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Any life prolonging wands?
      */
 
-    if ((die_in(1) || (turns == 0 && streq(monster, "floating eye")) || (turns == 0 && streq(monster, "ice monster"))) &&
+    if ((die_in(1) || (moves == 0 && streq(monster, "floating eye")) || (moves == 0 && streq(monster, "ice monster"))) &&
         mdir != NONE && mdist < 6 && !on(DOOR) &&
         (((obj = havewand("fire")) != NONE && !streq(monster, "dragon")) || (obj = havewand("cold")) != NONE ||
          (obj = havewand("lightning")) != NONE) &&
@@ -927,12 +927,12 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
         return (point(obj, mdir));
     }
 
-    if (die_in(2) && mdir != NONE && !slowed && (turns > 0 || live_for(2)) && (obj = havewand("slow monster")) != NONE &&
+    if (die_in(2) && mdir != NONE && !slowed && (moves > 0 || live_for(2)) && (obj = havewand("slow monster")) != NONE &&
         (slowed = 5) && !(itemis(obj, WORTHLESS))) {
         return (point(obj, mdir));
     }
 
-    if (mdir != NONE && !cancelled && turns == 0 &&
+    if (mdir != NONE && !cancelled && moves == 0 &&
         (streq(monster, "wraith") || streq(monster, "vampire") || streq(monster, "floating eye") ||
          streq(monster, "ice monster") || streq(monster, "leprechaun") || streq(monster, "violet fungi") ||
          streq(monster, "venus flytrap")) &&
@@ -944,10 +944,10 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
         return (point(obj, mdir));
     }
 
-    if (((die_in(3) && live_for(1)) || (turns == 0 && streq(monster, "floating eye")) ||
-         (turns == 0 && streq(monster, "ice monster"))) &&
+    if (((die_in(3) && live_for(1)) || (moves == 0 && streq(monster, "floating eye")) ||
+         (moves == 0 && streq(monster, "ice monster"))) &&
         mdir != NONE &&
-        (((obj = havewand("magic missile")) != NONE && turns > 0) || ((obj = havewand("striking")) != NONE && turns == 0)) &&
+        (((obj = havewand("magic missile")) != NONE && moves > 0) || ((obj = havewand("striking")) != NONE && moves == 0)) &&
         !(itemis(obj, WORTHLESS))) {
         return (point(obj, mdir));
     }
@@ -958,7 +958,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Don't run away from dragons, they'll just flame you!!
      */
 
-    if (confused && !beingheld && (!on(DOOR) || turns < 1) && !streq(monster, "dragon") &&
+    if (confused && !beingheld && (!on(DOOR) || moves < 1) && !streq(monster, "dragon") &&
         ((die_in(1) && Hp + Explev / 2 + 3 < Hpmax) || chicken) && runaway()) {
         display("Run away! Run away!");
         return (1);
@@ -970,7 +970,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * they'll just flame you!!!
      */
 
-    if (!confused && !beingheld && !streq(monster, "dragon") && (mdir < 0 || turns < 5) &&
+    if (!confused && !beingheld && !streq(monster, "dragon") && (mdir < 0 || moves < 5) &&
         (((adj > 1 || live_for(1)) && die_in(4) && !canrun())) && unpin()) {
         display("Unpinning!!!");
         return (1);
@@ -980,7 +980,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Light up the room if we are in combat.
      */
 
-    if (turns > 0 && die_in(3) && lightroom()) {
+    if (moves > 0 && die_in(3) && lightroom()) {
         return (1);
     }
 
@@ -988,7 +988,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * We arent yet in danger and can shoot at the old monster.
      */
 
-    if ((live_for(5) || turns > 1) && shootindark()) {
+    if ((live_for(5) || moves > 1) && shootindark()) {
         return (1);
     }
 
@@ -1008,7 +1008,7 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
      * Wait to see if he is really awake.
      */
 
-    if (!alert && !lyinginwait && turns > 0) {
+    if (!alert && !lyinginwait && moves > 0) {
         command(T_FIGHTING, "s");
         dwait(D_BATTLE, __func__, "Waiting to see if he is awake");
         lyinginwait = true;
@@ -1026,16 +1026,16 @@ battlestations(int m, char *monster, int mbad, int danger, int mdir, int mdist, 
          die_in(1 + k_arch / 20) || ammo > SAVEARROWS + 5 - k_arch / 10) &&
         (obj = havemissile()) != NONE) {
         /* Move into position */
-        if ((!alert || mdir < 0) && turns > 0 && archmonster(m, 1)) {
+        if ((!alert || mdir < 0) && moves > 0 && archmonster(m, 1)) {
             return (1);
         }
 
         /* If in position */
-        if (!on(HALL) && mdir != NONE && turns > 0) {
+        if (!on(HALL) && mdir != NONE && moves > 0) {
             int bow;
 
             /* Wield the bow if we have time */
-            if (!cursedweapon && !wielding(thrower) && turns > 4 && (bow = havebow(1, NOPRINT)) != NONE && wield(bow)) {
+            if (!cursedweapon && !wielding(thrower) && moves > 4 && (bow = havebow(1, NOPRINT)) != NONE && wield(bow)) {
                 return (1);
             }
 
@@ -1169,7 +1169,7 @@ tostuff(void)
 static int
 fightinvisible(void)
 {
-    int dir, liberties = 0, lastdir, obj;
+    int dir, liberties = 0, lastdir = 0, obj;
 
     /* Count down the time since we were last hit by a stalker */
     if (--beingstalked < 0) {
@@ -1284,7 +1284,7 @@ archery(void)
             (maxhit(m) > Hp / 3 || streq(monster, "leprechaun") || streq(monster, "nymph") || streq(monster, "floating eye") ||
              streq(monster, "giant ant") || streq(monster, "rattlesnake") || streq(monster, "centaur") ||
              streq(monster, "ice monster")) &&
-            (ammo >= (mtk = monatt[mlist[m].chr - 'A'].mtokill - gplushit)) &&
+            (ammo >= (mtk = (int)monatt[mlist[m].chr - 'A'].mtokill - gplushit)) &&
             (larder > 0 || ((streq(monster, "leprechaun") && !hungry()) || streq(monster, "nymph")))) {
             dwait(D_BATTLE, __func__, "Arching at %c at (%d,%d)", mlist[m].chr, mlist[m].mrow, mlist[m].mcol);
 

@@ -738,13 +738,13 @@ typedef unsigned long ScrAttr;
 /* Item knowledge macros   DR UTexas 25 Jan 84 */
 
 /* itemis - test pack item for traits */
-#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((trait) & inven[(obj)].traits) : 0)
+#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((int)(trait) & inven[(obj)].traits) : 0)
 
 /* remember - set traits for pack item */
-#  define remember(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits |= (trait)) : 0)
+#  define remember(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits |= (int)(trait)) : 0)
 
 /* forget - clear traits for pack item */
-#  define forget(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits &= ~(trait)) : 0)
+#  define forget(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits &= ~(int)(trait)) : 0)
 
 /* The types of objects */
 typedef enum { strange, food, potion, Scroll, wand, ring, hitter, thrower, missile, armor, amulet, gold, none } stuff;
