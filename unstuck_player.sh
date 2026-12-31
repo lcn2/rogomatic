@@ -32,7 +32,7 @@
 
 # setup
 #
-export VERSION="2.0.0 2026-12-28"
+export VERSION="2.0.1 2026-12-30"
 NAME=$(basename "$0")
 export NAME
 #
@@ -141,7 +141,7 @@ done
 if [[ $V_FLAG -ge 3 ]]; then
     echo "$0: debug[3]: debug level: $V_FLAG" 1>&2
 fi
-if [[ ! $CPULOOP_SEC =~ ^[1-9][0-9]*$ || $CPULOOP_SEC -le 0 ]]; then
+if [[ ! $CPULOOP_SEC =~ ^[0-9]+$ || $CPULOOP_SEC -le 0 ]]; then
     echo "$0: ERROR: -z $CPULOOP_SEC must be a positive integer" 1>&2
     echo "$USAGE" 1>&2
     exit 3
@@ -328,7 +328,7 @@ while :; do
             continue
         fi
         if [[ $OS_TYPE == "Darwin" ]]; then
-            MODTIME=$(stat -f '%m' "$TOTAL_LVLLOG" 2>/dev/null)
+            MODTIME=$(/usr/bin/stat -f '%m' "$TOTAL_LVLLOG" 2>/dev/null)
         else
             MODTIME=$(stat -c '%Y' "$TOTAL_LVLLOG" 2>/dev/null)
         fi
