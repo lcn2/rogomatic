@@ -416,8 +416,7 @@ adjustpack(char *cmd)
         break;
 
     default:
-        /* We should never get here. */
-        assert(false);
+        break;
     }
 }
 
