@@ -58,7 +58,7 @@
  * Charonscreen returns the current character on the screen (using
  * curses(3)).  This macro is based on the winch(win) macro.
  */
-#define charonscreen(Y, X) (A_CHARTEXT & mvwinch(stdscr, Y, X))
+#define charonscreen(Y, X) (int)(A_CHARTEXT & mvwinch(stdscr, Y, X))
 
 /* static declarations */
 static char *month[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
@@ -259,7 +259,7 @@ s_state_name(enum s_state state)
 void
 getrogue(char *waitstr, int onat)
 {
-    char ch;                           /* rogue output character, or screen reading package token */
+    int ch;                           /* rogue output character, or screen reading package token */
     char *quaff_what = "Quaff what? "; /* FSM to check for "Quaff what? " */
     char *read_what = "Read what? ";   /* FSM to check for "Read what? " */
     char *call_it = "Call it: ";       /* FSM to check for "Call it: " */
@@ -767,7 +767,7 @@ getrogue(char *waitstr, int onat)
                 ++tombstone_grass;
                 if (*tombstone_grass == '\0') {
                     debuglog(ERROR_FMT " saw: \")_______\"\n", ERROR_ARGS);
-                    addch(ch);
+                    addch((chtype)ch);
                     debuglog(ERROR_FMT " calling: deadrogue()\n", ERROR_ARGS);
                     deadrogue();
                     return;
@@ -954,7 +954,7 @@ getrogue(char *waitstr, int onat)
                 at(row, col);
 
                 if (!emacs && !terse) {
-                    addch(ch);
+                    addch((chtype)ch);
                 }
 
                 if (row == R - 1) {
@@ -974,7 +974,7 @@ getrogue(char *waitstr, int onat)
                 screen[0][0] = 'I';
             }
 
-            screen[row][col++] = ch;
+            screen[row][col++] = (char)ch;
             debuglog("OTHER   [%c] [%2d, %2d] [%c]\n", ch, row, (col - 1), screen[row][col - 1]);
             break;
         }
@@ -1166,8 +1166,9 @@ terpbot(void)
 void
 dumpwalls(void)
 {
-    int r, c, S;
-    char ch;
+    ScrAttr S;
+    int r, c;
+    int ch;
 
     printexplored();
 
@@ -1200,7 +1201,7 @@ dumpwalls(void)
                                                                     : '\0';
 
                 if (ch) {
-                    mvaddch(r, c, ch);
+                    mvaddch(r, c, (chtype)ch);
                 }
             }
         }
@@ -1525,16 +1526,16 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
         switch (errno) {
         case EINVAL:
-            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options, strerror(errno));
+            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, (unsigned)options, strerror(errno));
             not_reached();
 
         case ECHILD:
-            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, options,
+            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, (unsigned)options,
                  strerror(errno));
             not_reached();
 
         default:
-            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, options, ret,
+            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, (unsigned)options, ret,
                  strerror(errno));
             not_reached();
         }
@@ -1678,7 +1679,7 @@ saynow(char *f, ...)
 static void
 waitforspace(void)
 {
-    char ch;
+    int ch;
 
     if (!quiet) {
         refresh();
@@ -1775,7 +1776,7 @@ getrogver(void)
 
         if (*m == '\0') { /* Found VERMSG, get version string */
             while ((ch = fgetc(logfile)) != ' ') {
-                *(vstr++) = ch;
+                *(vstr++) = (char)ch;
             }
 
             *--vstr = '\0';
@@ -1792,7 +1793,7 @@ getrogver(void)
 
         set_alarm(); /* in case we hang reading from rogue, set a timeout timer */
         while ((ch = getroguetoken()) != ' ') {
-            *vstr = ch;
+            *vstr = (char)ch;
             vstr++;
         }
         clear_alarm(); /* we did not hang, cancel the timeout timer */
@@ -1859,15 +1860,14 @@ charsavail(void)
 void
 redrawscreen(void)
 {
-    int i, j;
-    char ch;
+    int i, j, ch;
 
     clear();
 
     for (i = 1; i < R; i++) {
         for (j = 0; j < C; j++) {
             if ((ch = screen[i][j]) > ' ') {
-                mvaddch(i, j, ch);
+                mvaddch(i, j, (chtype)ch);
             }
         }
     }

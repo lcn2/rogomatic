@@ -151,8 +151,6 @@ main(int argc, char *argv[])
     char *timer_str = "0.0";      /* number of seconds for ROGOTIMER environment variable */
     char *endptr = NULL;          /* end of strtod processing */
     double secs = 0.0;            /* timeout timer value */
-    extern char *optarg;          /* option argument */
-    extern int optind;            /* argv index of the next arg */
     int i;
 
     /*
@@ -288,7 +286,7 @@ main(int argc, char *argv[])
         case 'U': /* -U usec ==> sleep time between actions in microseconds */
             /* try to parse usec */
             errno = 0;
-            usleep_usec = strtol(optarg, NULL, 0);
+            usleep_usec = (useconds_t)strtoul(optarg, NULL, 0);
             if (errno != 0) {
                 fprintf(stderr, "%s: ERROR: -U %s value must be an integer >= 0\n", program, optarg);
                 fprintf(stderr, usage, program, GOODGAME, USLEEP, prog, VERSION);
@@ -503,7 +501,7 @@ main(int argc, char *argv[])
     /*
      * setup values that will be used as arguments to player
      */
-    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%ld,%d", creatif, watch_mode, echo, nohalftime, emacs_mode, brief, user, dungeon,
+    snprintf(options, MU_BUF, "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%u,%d", creatif, watch_mode, echo, nohalftime, emacs_mode, brief, user, dungeon,
              goodgame, usleep_usec, (quiet ? 1 : 0));
     snprintf(palyername, MU_BUF, "Rog-O-Matic %s for %s", RGMVER, getname());
     /* NOTE: The rogue save, rogue score, and rogue lock files are NOT subject to the -d (UTC date and time sub-dir) */

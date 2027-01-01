@@ -972,7 +972,6 @@ extern int inventory(char *msgstart, char *msgend);
 
 /* rand.c */
 extern void rogo_srand(unsigned int seed);
-extern int rogo_rand(void);
 extern int rogo_randint(int beyond);
 
 /* replay.c */
@@ -989,7 +988,7 @@ extern int lightroom(void);
 extern int darkroom(void);
 extern void currentrectangle(void);
 extern void updateat(void);
-extern void updatepos(char ch, int row, int col);
+extern void updatepos(int ch, int row, int col);
 extern void mapinfer(void);
 extern void markexplored(int row, int col);
 extern int isexplored(int row, int col);

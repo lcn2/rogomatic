@@ -653,13 +653,13 @@ updateat(void)
  */
 
 void
-updatepos(char ch, int row, int col)
+updatepos(int ch, int row, int col)
 {
-    char oldch;
+    int oldch;
     char *monster;
-    int seenbefore;
-    int couldgo;
-    int unseen;
+    ScrAttr seenbefore;
+    ScrAttr couldgo;
+    ScrAttr unseen;
     int rm;
 
     /* firewall */

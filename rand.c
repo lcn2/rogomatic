@@ -31,26 +31,12 @@ rogo_srand(unsigned int seed)
 }
 
 int
-rogo_rand(void)
-{
-    int result;
-
-    result = (int)random();
-
-    return result;
-}
-
-int
 rogo_randint(int beyond)
 {
-    int result;
-
     /* firewall */
     if (beyond == 0) {
         return 0;
     }
 
-    result = rogo_rand() % beyond;
-
-    return result;
+    return random() % beyond;
 }

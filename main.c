@@ -483,7 +483,7 @@ main(int argc, char *argv[])
         int quiet_int;       /* integer form of quiet boolean */
 
         /* parse options in third argument */
-        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%ld,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
+        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%u,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
                    &emacs_int, &terse_int, &transparent_int, &dnum, &goodgame, &usleep_usec, &quiet_int);
         if (i != 11) {
             fprintf(stderr,
