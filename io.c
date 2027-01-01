@@ -367,7 +367,7 @@ getrogue(char *waitstr, int onat)
         ch = getroguetoken();
         if (debug(D_MESSAGE)) {
             at(28, col);
-            printw("%s", unctrl(ch));
+            printw("%s", unctrl((chtype)ch));
             at(row, col);
             if (!quiet) {
                 refresh();
@@ -1627,7 +1627,7 @@ say(char *f, ...)
         at(0, 0);
 
         for (b = buf; *b; b++) {
-            printw("%s", unctrl(*b));
+            printw("%s", unctrl((chtype)*b));
         }
 
         clrtoeol();
@@ -1660,7 +1660,7 @@ saynow(char *f, ...)
         at(0, 0);
 
         for (b = buf; *b; b++) {
-            printw("%s", unctrl(*b));
+            printw("%s", unctrl((chtype)*b));
         }
 
         clrtoeol();

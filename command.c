@@ -463,10 +463,10 @@ showcommand(char *cmd)
     printw(" ");
 
     for (s = cmd; *s; s++) {
-        if ((i + strlen(unctrl(*s))) < 78) {
-            printw("%s", unctrl(*s));
+        if ((i + strlen(unctrl((chtype)*s))) < 78) {
+            printw("%s", unctrl((chtype)*s));
         }
-        i += strlen(unctrl(*s));
+        i += strlen(unctrl((chtype)*s));
     }
 
     printw(" ");
