@@ -57,7 +57,7 @@ static void (*tstat)(int) = NULL;
 
 static bool final_newline = false; /* True is endwin_and_ncurses_cleanup() has been called */
 
-extern unsigned int dnum; /* rogue dungeon number */
+extern unsigned long dnum; /* rogue dungeon number */
 extern bool quiet;        /* True ==> quiet mode */
 
 /*
@@ -479,7 +479,7 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %lu lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
         not_reached();
     }
 
@@ -547,7 +547,7 @@ test_lock_file(const char *caller, const char *dir, const char *lokfil)
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %lu lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
         not_reached();
     }
 

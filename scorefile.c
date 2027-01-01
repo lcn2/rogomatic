@@ -197,8 +197,7 @@ dumpscore(char *vers)
                 unlink(scrfil);
                 ret = link(allfil, scrfil);
                 if (ret < 0) {
-                    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u link(%s, %s) failed, exit code: %d: %s\n", __func__,
-                         __FILE__, __LINE__, dnum, allfil, scrfil, ret, strerror(errno));
+                    quit(1, ERROR_FMT "link(%s, %s) failed, exit code: %d: %s\n", ERROR_ARGS, allfil, scrfil, ret, strerror(errno));
                     not_reached();
                 }
                 unlink(allfil);

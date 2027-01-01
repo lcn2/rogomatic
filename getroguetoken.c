@@ -266,7 +266,7 @@ open_frogue_debuglog(const char *dir, const char *file)
     /* open the log file */
     froguelog = fopen(path, "w");
     if (froguelog == NULL) {
-        fprintf(stderr, "ERROR: %s file: %s line: %d dungeon: %u failed to open for writing: %s: %s\n", ERROR_ARGS, path,
+        fprintf(stderr, "ERROR: %s file: %s line: %d dungeon: %lu failed to open for writing: %s: %s\n", ERROR_ARGS, path,
                 strerror(errno));
         exit(1);
     }

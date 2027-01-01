@@ -221,7 +221,7 @@ append_pidlog(const char *dir, const char *file)
     /*
      * append line to pid log
      */
-    fprintf(stream, "%ld.%06ld %s rogue-pid: %d player-pid: %d dungeon: %u\n", (long)tp.tv_sec, (long)tp.tv_usec, timebuf, rogpid,
+    fprintf(stream, "%ld.%06ld %s rogue-pid: %d player-pid: %d dungeon: %lu\n", (long)tp.tv_sec, (long)tp.tv_usec, timebuf, rogpid,
             (int)getpid(), dnum);
 
     /*

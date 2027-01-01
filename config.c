@@ -45,7 +45,7 @@ char lock_path[TY_BUF + PAD] = {'\0'};        /* rogomatic lock path, +1 for par
 char level_path[TY_BUF + PAD] = {'\0'};       /* rogomatic level path, +1 for paranoia */
 char total_level_path[TY_BUF + PAD] = {'\0'}; /* rogomatic total level path, +1 for paranoia */
 char gamelog_path[TY_BUF + PAD] = {'\0'};     /* rogomatic game log path, +1 for paranoia */
-unsigned int dnum = 0;                        /* rogue dungeon number */
+unsigned long dnum = 0;                       /* rogue dungeon number */
 long goodgame = GOODGAME;                     /* level at which we always save the rogomatic game log file */
 long usleep_usec = USLEEP;                    /* sleep time between actions in microseconds */
 

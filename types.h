@@ -125,7 +125,7 @@ typedef enum { false = 0, true = 1 } bool;
 #  endif
 
 /* Error message prefix. */
-#  define ERROR_FMT "ERROR: %s: file: %s line: %d dungeon: %u "
+#  define ERROR_FMT "ERROR: %s: file: %s line: %d dungeon: %lu "
 #  define ERROR_ARGS __func__, __FILE__, __LINE__, dnum
 
 /* Critical buffer sizes */

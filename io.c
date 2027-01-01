@@ -1448,7 +1448,7 @@ quitrogue(char *reason, int gld, int terminationtype)
     }
 
     memset(sumline, 0, sizeof(sumline)); /* paranoia */
-    snprintf(sumline, sizeof(sumline), "%.*s %2d %2d/%-6d %6d %-10u", SM_BUF, sumline2, Ac, Explev, Exp, ltm.gamecnt, dnum);
+    snprintf(sumline, sizeof(sumline), "%.*s %2d %2d/%-6d %6d %-10lu", SM_BUF, sumline2, Ac, Explev, Exp, ltm.gamecnt, dnum);
 
     /* Now write the summary line to the log file */
     at(R - 1, 0);
