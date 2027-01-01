@@ -23,10 +23,25 @@
 
 #include <stdlib.h>
 #include "types.h"
+#include <string.h>
+#include <sys/time.h>
+#include <time.h>
+#include <unistd.h>
 
 void
 rogo_srand(unsigned int seed)
 {
+    if (seed == 0) {
+        struct timeval tp;
+        memset(&tp, 0, sizeof(tp));
+        if (gettimeofday(&tp, NULL) < 0) {
+            seed = time(NULL);
+        } else {
+            seed = ((unsigned int)(tp.tv_sec) ^ (((unsigned int)tp.tv_usec) << 12));
+        }
+        seed += (unsigned int)getpid();
+        seed += (unsigned int)getuid();
+    }
     srandom(seed);
     return;
 }

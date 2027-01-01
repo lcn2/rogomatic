@@ -720,7 +720,7 @@ goupstairs(int running)
     int obj;
 
     /* Check for applicability of this rule */
-    if (stairrow == NONE || have(amulet) == NONE || !running) {
+    if (stairrow == NONE || have(amulet) == NONE) {
         return (0);
     }
 
