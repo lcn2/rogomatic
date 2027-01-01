@@ -205,7 +205,7 @@ extern bool new_search;
 extern bool new_stairs;
 extern bool new_arch;
 extern char timessearched[R][C + PAD]; /* +1 for paranoia */
-extern char timestosearch;
+extern int timestosearch;
 extern int searchstartr, searchstartc;
 extern int reusepsd;
 

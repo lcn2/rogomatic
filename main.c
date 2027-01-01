@@ -290,7 +290,7 @@ char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting
                             "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 /* Door search map */
 char timessearched[R][C + PAD]; /* +1 for paranoia */
-char timestosearch = '\0';
+int timestosearch = '\0';
 int searchstartr = NONE;
 int searchstartc = NONE;
 int reusepsd = 0;

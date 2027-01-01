@@ -743,7 +743,7 @@ typedef unsigned long ScrAttr;
 /* Item knowledge macros   DR UTexas 25 Jan 84 */
 
 /* itemis - test pack item for traits */
-#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((trait) & inven[(obj)].traits) : 0)
+#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((ScrAttr)(trait) & inven[(obj)].traits) : 0)
 
 /* remember - set traits for pack item */
 #  define remember(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits |= (trait)) : 0)
@@ -790,7 +790,8 @@ typedef struct {
 
 typedef struct {
     stuff type;
-    int count, phit, pdam, charges, traits;
+    ScrAttr traits;
+    int count, phit, pdam, charges;
     char *str;
 } invrec;
 
@@ -987,7 +988,7 @@ extern void positionreplay(void);
 extern void newlevel(void);
 extern void markmissingrooms(void);
 extern int whichroom(int r, int c);
-extern void nametrap(int traptype, int standingonit);
+extern void nametrap(ScrAttr traptype, int standingonit);
 extern void findstairs(int notr, int notc);
 extern int downright(int *drow, int *dcol);
 extern int lightroom(void);
@@ -1003,7 +1004,7 @@ extern void printexplored(void);
 extern void inferhall(int r, int c);
 extern bool canbedoor(int deadr, int deadc);
 extern int mazedoor(int row, int col);
-extern int nextto(int type, int r, int c);
+extern ScrAttr nextto(ScrAttr type, int r, int c);
 extern int nexttowall(int r, int c);
 extern void dumpmazedoor(void);
 extern void foundnew(void);
@@ -1080,7 +1081,7 @@ extern int hurl(int obj, int dir);
 extern int puton(int obj);
 extern int removering(int obj);
 extern void initstufflist(void);
-extern void addstuff(char ch, int row, int col);
+extern void addstuff(int ch, int row, int col);
 extern void deletestuff(int row, int col);
 extern void dumpstuff(void);
 extern void display(char *s);

@@ -138,7 +138,7 @@ animate(char *movie[])
         } else {
             r -= 32;                 /* Get screen row */
             c = NEXTCHAR - 32;       /* Get screen col */
-            mvaddch(r, c, NEXTCHAR); /* Write out character */
+            mvaddch(r, c, (chtype)NEXTCHAR); /* Write out character */
         }
     }
     (void)nanosleep(&rqt2, NULL);
