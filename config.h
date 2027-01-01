@@ -23,7 +23,8 @@
 #if !defined(INCLUDE_CONFIG_H)
 #  define INCLUDE_CONFIG_H
 
-#include <time.h>
+#include <time.h>	/* NetBSD - defines useconds_t */
+#include <unistd.h>	/* Linux - defines useconds_t */
 
 /*
  * global declarations
