@@ -1690,13 +1690,11 @@ waitforspace(void)
     }
 
     if (!noterm) {
-        set_alarm(); /* in case we hang reading from rogue, set a timeout timer */
         while ((ch = fgetc(stdin)) != ' ') {
             if (ch == '/') {
                 dosnapshot();
             }
         }
-        clear_alarm(); /* we did not hang, cancel the timeout timer */
     }
 
     at(row, col);
