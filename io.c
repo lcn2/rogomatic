@@ -907,7 +907,6 @@ getrogue(char *waitstr, int onat)
 
             saynow("End of rogomatic game log, type 'Q' to exit.");
             return;
-            break;
 
         case UP_TOK:
             row--;
@@ -1529,19 +1528,16 @@ quitrogue(char *reason, int gld, int terminationtype)
         case EINVAL:
             quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, options, strerror(errno));
             not_reached();
-            break;
 
         case ECHILD:
             quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, options,
                  strerror(errno));
             not_reached();
-            break;
 
         default:
             quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) returned: %d: %s\n", ERROR_ARGS, rogpid, options, ret,
                  strerror(errno));
             not_reached();
-            break;
         }
     }
 

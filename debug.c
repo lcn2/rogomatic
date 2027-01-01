@@ -58,55 +58,38 @@ msgtype_str(int msgtype)
     switch (msgtype & D_ALL) {
     case D_FATAL:
         return "FATAL";
-        break;
     case D_ERROR:
         return "ERROR";
-        break;
     case (D_WARNING | D_SAY):
         return "Warn-say";
-        break;
     case D_WARNING:
         return "Warning";
-        break;
     case D_INFORM:
         return "info";
-        break;
     case (D_CONTROL | D_SAY):
         return "ctrl-say";
-        break;
     case (D_CONTROL | D_SEARCH):
         return "ctrl-srch";
-        break;
     case D_SEARCH:
         return "search";
-        break;
     case (D_BATTLE | D_MONSTER):
         return "bat-monst";
-        break;
     case (D_BATTLE | D_SEARCH):
         return "bat-srch";
-        break;
     case D_BATTLE:
         return "battle";
-        break;
     case D_MESSAGE:
         return "msg";
-        break;
     case D_PACK:
         return "pack";
-        break;
     case D_CONTROL:
         return "ctrl";
-        break;
     case D_SCREEN:
         return "screen";
-        break;
     case D_MONSTER:
         return "monster";
-        break;
     case D_SAY:
         return "say";
-        break;
     default:
         break;
     }
