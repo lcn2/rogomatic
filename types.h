@@ -25,12 +25,16 @@
 #  define INCLUDE_TYPES_H
 
 #  include <assert.h>
+#  include <stdio.h>
+#  include <time.h>
 
 /* More for documentation.  C23 has a fall-through attribute. */
-#  define FALLTHROUGH
 #  define NOTREACHABLE
 #  if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201710L
+#    define FALLTHROUGH
 #    define _Noreturn
+#  else
+#    define FALLTHROUGH __attribute__((fallthrough))
 #  endif
 
 /*
@@ -134,6 +138,7 @@ typedef enum { false = 0, true = 1 } bool;
 #  endif
 
 /* Error message prefix. */
+extern unsigned long dnum;
 #  define ERROR_FMT "ERROR: %s: file: %s line: %d dungeon: %lu "
 #  define ERROR_ARGS __func__, __FILE__, __LINE__, dnum
 
@@ -769,11 +774,12 @@ typedef struct {
 } monrec;
 
 typedef struct {
-    int expdam, maxdam, mtokill;
+    double expdam, maxdam, mtokill;
 } attrec;
 
 typedef struct {
-    int gamecnt, gamesum, inittime, timeswritten;
+    int gamecnt, gamesum, timeswritten;
+    time_t inittime;
 } lrnrec;
 
 typedef struct {
@@ -948,8 +954,8 @@ extern void summary(FILE *f, char sep);
 extern void versiondep(void);
 
 /* monsters.c */
-extern char *monname(char m);
-extern void addmonster(char ch, int r, int c, int quiescence);
+extern char *monname(int m);
+extern void addmonster(int ch, int r, int c, int quiescence);
 extern void deletemonster(int r, int c);
 extern void dumpmonster(void);
 extern void sleepmonster(void);

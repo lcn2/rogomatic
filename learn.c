@@ -106,7 +106,7 @@ analyzepool(int full)
 {
     int g;
 
-    qsort(genes, length, sizeof(*genes), compgene);
+    qsort(genes, (size_t)length, sizeof(*genes), compgene);
 
     printf("Gene pool size %d, started %s", length, ctime(&inittime));
     printf("Trials %d, births %d (crosses %d, mutations %d, shifts %d)\n", trialno, lastid, crosses, mutations, shifts);
@@ -168,7 +168,7 @@ setknobs(int *newid, int *knb, int *best, int *avg)
         knb[i] = genes[g]->dna[i];
     }
 
-    *best = genes[g]->score.high;
+    *best = (int)genes[g]->score.high;
     *avg = (int)mean(&(genes[g]->score));
 }
 
@@ -481,18 +481,17 @@ static int
 compgene(const void *p1, const void *p2)
 {
     int result;
-    genotype **a, **b;
+    genotype * const *a, * const *b;
 
-    a = (genotype **)p1;
-    b = (genotype **)p2;
+    a = (genotype * const *)p1;
+    b = (genotype * const *)p2;
 
-    result = (int)mean(&((*b)->score)) - (int)mean(&((*a)->score));
+    result = (int)(mean(&((*b)->score)) - mean(&((*a)->score)));
 
     if (result) {
         return (result);
-    } else {
-        return ((*a)->id - (*b)->id);
     }
+    return ((*a)->id - (*b)->id);
 }
 
 /*
@@ -710,7 +709,7 @@ selectgene(int e1, int e2)
         }
 
         /* total += (int) mean (&(genes[g]->score)); */
-        total += genes[g]->score.high;
+        total += (int)genes[g]->score.high;
     }
 
     /* Pick a random number and find the corresponding gene */
@@ -721,7 +720,7 @@ selectgene(int e1, int e2)
             }
 
             /* total -= (int) mean (&(genes[g]->score)); */
-            total -= genes[g]->score.high;
+            total -= (int)genes[g]->score.high;
 
             if (total < 0) {
                 return (g);

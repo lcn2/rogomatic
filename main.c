@@ -392,7 +392,7 @@ main(int argc, char *argv[])
     FILE *pidfp = NULL;             /* open pidfilename stream */
     int player_lock_fd = -1;        /* player lock file descriptor */
     char *ROGOTIMER = NULL;         /* ROGOTIMER environment variable or NULL */
-    char ch;
+    int ch;
     char *s;
     int i;
 

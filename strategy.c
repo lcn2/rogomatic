@@ -1169,7 +1169,7 @@ tostuff(void)
 static int
 fightinvisible(void)
 {
-    int dir, liberties = 0, lastdir, obj;
+    int dir, liberties = 0, lastdir = 0, obj;
 
     /* Count down the time since we were last hit by a stalker */
     if (--beingstalked < 0) {

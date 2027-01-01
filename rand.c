@@ -22,6 +22,7 @@
  */
 
 #include <stdlib.h>
+#include "types.h"
 
 void
 rogo_srand(unsigned int seed)

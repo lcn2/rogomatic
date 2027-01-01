@@ -394,7 +394,7 @@ static int curt, curb, curl, curr;
 void
 currentrectangle(void)
 {
-    int flags = fT + fB + fL + fR, r, c, any = 1;
+    int flags = fT + fB + fL + fR, r = 0, c = 0, any = 1;
 
     /*
      * DEFINITION: curt is the current top of the room.  This is the
