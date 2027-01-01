@@ -346,7 +346,7 @@ fightmonster(void)
         }
     }
 
-    if (!melee || monc == ':') {
+    if (!melee) {
         return (0); /* No one to fight */
     }
 
@@ -391,6 +391,11 @@ fightmonster(void)
                       cc - atcol, danger, monc, mdir, mbad, adjacent);
             }
         }
+    }
+
+    /* No valid monster to fight */
+    if (monc < 'A' || monc > 'Z') {
+        return (0);
     }
 
     /*
