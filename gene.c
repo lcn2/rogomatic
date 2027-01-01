@@ -36,6 +36,7 @@
 #include <errno.h>
 
 #include "types.h"
+#include "globals.h"
 #include "config.h"
 #include "install.h"
 
@@ -49,17 +50,18 @@ extern void set_rgmdir(bool time_subpath);
  * global declarations
  */
 
-char genelock[TY_BUF + PAD] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
-char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
+static char genelock[TY_BUF + PAD] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
+static char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
 char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting:          ", "using arrows:     ",
                             "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
+
 bool quiet = false; /* true ==> quiet mode */
 
 int
 main(int argc, char *argv[])
 {
     char genelog[TY_BUF + PAD]; /* Genetic learning log file, +1 for paranoia */
-    int m = 10, init = 0, version = RV53A, full = 0;
+    int m = 10, init = 0, ver = RV53A, full = 0;
     unsigned int seed = 0;
     int lock_fd;
 
@@ -92,9 +94,9 @@ main(int argc, char *argv[])
                 printf("Random seed %d.\n", m);
                 break;
             case 'v':
-                version = atoi(*argv + 1);
+                ver = atoi(*argv + 1);
                 SKIPARG;
-                printf("Rogue version %d.\n", version);
+                printf("Rogue version %d.\n", ver);
                 break;
             default:
                 quit(1, "Usage: gene [-if] [-m<<value>>] [-s<<value>>] [-v<<value>>] [genepool]\n");
@@ -115,9 +117,9 @@ main(int argc, char *argv[])
     }
 
     /* No file argument, assign the gene log and pool file names */
-    snprintf(genelock, sizeof(genelock) - 1, "%s/GeneLock%d", rgmdir, version);
-    snprintf(genelog, sizeof(genelog) - 1, "%s/GeneLog%d", rgmdir, version);
-    snprintf(genepool, sizeof(genepool) - 1, "%s/GenePool%d", rgmdir, version);
+    snprintf(genelock, sizeof(genelock) - 1, "%s/GeneLock%d", rgmdir, ver);
+    snprintf(genelog, sizeof(genelog) - 1, "%s/GeneLog%d", rgmdir, ver);
+    snprintf(genepool, sizeof(genepool) - 1, "%s/GenePool%d", rgmdir, ver);
 
     critical(); /* Disable interrupts */
 

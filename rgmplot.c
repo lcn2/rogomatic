@@ -40,6 +40,7 @@
 #include "have_strlcpy.h"
 #include "strl.h"
 #include "types.h"
+#include "globals.h"
 
 #define WIDTH 50
 #define AVLEN 30
@@ -50,7 +51,7 @@
  * global declarations
  */
 
-int creative = false;
+bool creative = false;
 
 static char *month[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 
@@ -76,7 +77,7 @@ main(int argc, char *argv[])
     int rsum, rnum, davg, ravg;
     char player[MU_BUF + PAD]; /* rogue player, +1 for paranoia */
     char plot[MU_BUF + PAD];   /* plot string, +1 for paranoia */
-    char creative;
+    char creatif;
     char buf[MU_BUF + PAD]; /* message buffer, +1 for paranoia */
 
     /* zeroize arrays */
@@ -123,7 +124,7 @@ main(int argc, char *argv[])
     strlcpy(plot, "|                                                 |", sizeof(plot));
 
     /* While more scores do action for each score */
-    while (getscore(&mm, &dd, &yy, player, &score, &creative) != EOF) {
+    while (getscore(&mm, &dd, &yy, player, &score, &creatif) != EOF) {
         /* Change days, overprint the average for day, rolling avg */
         if ((dd != lastday || mm != lastmon || yy != lastyy) && lastday > 0) {
             if (doavg) {
@@ -211,7 +212,7 @@ getlin(char *s)
     }
 
     for (i = 0; (ch = getchar()) != EOF && ch != '\n'; i++) {
-        s[i] = ch;
+        s[i] = (char)ch;
     }
 
     s[i] = '\0';
