@@ -282,7 +282,7 @@ dumpscore(char *vers)
  * intrupscore: We have an interrupt, clean up and unlock the score file.
  */
 
-static void
+static _Noreturn void
 intrupscore(int sig __attribute__((__unused__)))
 {
     exit(1);

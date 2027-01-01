@@ -69,6 +69,8 @@
 #      undef bool
 #    endif
 
+#    define _Noreturn
+
 /* make up for the lack of a <stdbool.h> and pre-c23 bool type */
 typedef enum { false = 0, true = 1 } bool;
 

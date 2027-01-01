@@ -1268,7 +1268,7 @@ main(int argc, char *argv[])
  * and reset some goal variables.
  */
 
-static void
+static _Noreturn void
 onintr(int sig)
 {
     sendnow("n\033"); /* Tell Rogue we don't want to quit */
