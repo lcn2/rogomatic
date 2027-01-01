@@ -51,7 +51,7 @@ extern void set_rgmdir(bool time_subpath);
  */
 
 static char genelock[TY_BUF + PAD] = {'\0'}; /* Gene pool lock file, +1 for paranoia */
-static char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
+char genepool[TY_BUF + PAD] = {'\0'}; /* Gene pool, +1 for paranoia */
 char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting:          ", "using arrows:     ",
                             "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 

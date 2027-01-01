@@ -112,6 +112,7 @@
 #include "strl.h"
 #include "modern_curses.h"
 #include "types.h"
+#include "globals.h"
 #include "config.h"
 #include "install.h"
 #include "termtokens.h"
@@ -253,9 +254,6 @@ int wplushit = 1;                /* Our plus hit from weapon bonus */
 int zone = NONE;                 /* Current screen zone, 0..8 */
 int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
-/* Functions */
-void (*istat)(int);
-
 /* Stuff list, list of objects on this level */
 stuffrec slist[MAXSTUFF + PAD]; /* +1 for paranoia */
 int slistlen = 0;               /* count of objects in slist[] */
@@ -275,8 +273,8 @@ int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
 int geneid = 0;                                              /* Id of genotype */
-int genebest = 0;                                            /* Best score of genotype */
-int geneavg = 0;                                             /* Average score of genotype */
+static int genebest = 0;                                     /* Best score of genotype */
+static int geneavg = 0;                                      /* Average score of genotype */
 int k_srch = 50;                                             /* Propensity for searching for traps */
 int k_door = 50;                                             /* Propensity for searching for doors */
 int k_rest = 50;                                             /* Propensity for resting */
@@ -353,7 +351,7 @@ int invcount = 0;
 timerec timespent[50];
 
 /* End of the game messages */
-char *gamename = "Rog-O-Matic";
+static char *gamename = "Rog-O-Matic";
 
 /* Used by onintr() to restart Rgm at top of command loop */
 jmp_buf commandtop;
@@ -762,6 +760,7 @@ main(int argc, char *argv[])
      * Kernigan & Dennis Ritchie. I sure wouldn't have thought of it.
      */
 
+    void (*istat)(int);
     istat = signal(SIGINT, SIG_IGN); /* save original status */
     setjmp(commandtop);              /* save stack position */
 
@@ -1295,7 +1294,6 @@ onintr(int sig __attribute__((__unused__)))
 static void
 startlesson(void)
 {
-    unsigned int tmpseed = 0;
     int lock_fd;
 
     snprintf(genelog, sizeof(genelog) - 1, "%s/GeneLog%d", rgmdir, version);
@@ -1308,8 +1306,7 @@ startlesson(void)
            the environment variable SEED to some positive integer
            value and use a version of rogue that also uses a SEED
            environment variable.  this makes testing so much easier... */
-        tmpseed = atoi(getenv("SEED"));
-        rogo_srand(tmpseed);
+        rogo_srand((unsigned)strtoul(getenv("SEED"), NULL, 0));
     } else {
         /* Start random number generator based upon the current time */
         rogo_srand(0);
