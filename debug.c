@@ -107,7 +107,7 @@ int
 dwait(int msgtype, const char *from, char *f, ...)
 {
     char msg[MU_BUF + PAD]; /* message buffer, +1 for paranoia */
-    int from_len;           /* length of function name by colon (:) space */
+    size_t from_len;        /* length of function name by colon (:) space */
     int r, c;
     va_list ap;
 
@@ -281,7 +281,7 @@ static void
 dumpflags(int r, int c)
 {
     char **f;
-    int b;
+    ScrAttr b;
 
     printw(":");
 

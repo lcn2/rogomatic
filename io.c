@@ -105,7 +105,6 @@ static void sendcnow(char c);
 static int pending(void);
 static void deadrogue(void);
 static void waitforspace(void);
-static char **helpline;
 static void putn(char c, FILE *f, int n);
 
 static void waitforspace(void);

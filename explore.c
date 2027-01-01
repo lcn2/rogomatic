@@ -74,9 +74,6 @@ static int safevalue(int r, int c, int depth __attribute__((__unused__)), int *v
 static int avoid(void);
 static int archeryinit(void);
 static int archeryvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd, int *cont);
-static bool restinlight; /* True only in lit rooms */
-static bool restinroom;  /* True only in a room */
-static int restr, restc; /* Square to rest on */
 static int restinit(void);
 static int restvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd, int *cont);
 
@@ -419,7 +416,7 @@ setpsd(int print)
  */
 
 int
-downvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd, int *cont __attribute__((__unused__)))
+downvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd, int *cont /* __attribute__((__unused__))*/)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
@@ -672,7 +669,7 @@ rundoorinit(void)
  */
 
 int
-rundoorvalue(int r, int c, int depth, int *val, int *avd, int *cont)
+rundoorvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *avd, int *cont)
 {
     /* firewall */
     if (val == NULL || avd == NULL || cont == NULL) {
@@ -1042,7 +1039,7 @@ secretvalue(int r, int c, int depth __attribute__((__unused__)), int *val, int *
             avdmonsters[r][c] = ROGINFINITY; \
             if (debug(D_SCREEN)) {           \
                 at((r), (c));                \
-                addch(ch);                   \
+                addch((chtype)ch);           \
                 at(row, col);                \
             }                                \
         }                                    \

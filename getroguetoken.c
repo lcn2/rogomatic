@@ -34,6 +34,7 @@
 #include "config.h"
 #include "globals.h"
 #include "termtokens.h"
+#include "getroguetoken.h"
 
 #define GETLOGCHAR fgetc(logfile)
 #define ISPRT(c) ((c) >= ' ' && (c) <= '~')
@@ -51,8 +52,6 @@ static bool cecho = false;
 static FILE *fecho = NULL;
 
 static void rogue_log_write_token(char ch);
-static FILE *froguelog;
-static FILE *frogue;
 
 static int errlog = -1; /* error log open file descriptor, or <0 ==> not open */
 
@@ -778,6 +777,9 @@ getlogtoken(void)
             case 'b':
                 ch = CB_TOK;
                 break;
+            default:
+                debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch2, ch2);
+                assert(false);
             }
 
             break;
@@ -833,6 +835,9 @@ getlogtoken(void)
 
                 GETLOGCHAR; /* Ignore '}' */
                 break;
+            default:
+                debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch2, ch2);
+                assert(false);
             }
 
             break;
@@ -851,6 +856,9 @@ getlogtoken(void)
             case 'r':
                 ch = SR_TOK;
                 break;
+            default:
+                debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch2, ch2);
+                assert(false);
             }
 
             break;
@@ -867,6 +875,9 @@ getlogtoken(void)
 
             ch = ER_TOK;
             break;
+        default:
+            debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch1, ch1);
+            assert(false);
         }
     }
 

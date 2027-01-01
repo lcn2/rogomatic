@@ -1120,6 +1120,10 @@ main(int argc, char *argv[])
                  */
                 levellog_append("gave up");
                 break;
+
+            default:
+                debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch, ch);
+                assert(false);
             }
         } else {
             singlestep = false;
@@ -1269,7 +1273,7 @@ main(int argc, char *argv[])
  */
 
 static _Noreturn void
-onintr(int sig)
+onintr(int sig __attribute__((__unused__)))
 {
     sendnow("n\033"); /* Tell Rogue we don't want to quit */
     if (!quiet) {
