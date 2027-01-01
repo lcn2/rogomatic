@@ -256,9 +256,9 @@ commandarg(char *cmd, int n)
 static void
 adjustpack(char *cmd)
 {
-    int neww, obj;
+    int ch, neww, obj;
 
-    switch (functionchar(cmd)) {
+    switch (ch = functionchar(cmd)) {
     case 'd':
         if (!diddrop) {
             setrc(STUFF | USELESS, atrow, atcol);
@@ -414,6 +414,11 @@ adjustpack(char *cmd)
         remember(currentarmor, INUSE);
         newarmor = true;
         break;
+
+    default:
+        /* Unexpected. */
+        debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch, ch);
+        break;
     }
 }
 
@@ -456,7 +461,7 @@ void
 showcommand(char *cmd)
 {
     char *s;
-    int i = 72;
+    size_t i = 72;
 
     at(23, 72);
     standout();

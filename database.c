@@ -48,7 +48,7 @@
 #define TABLESIZE 101
 #define NOTFOUND (-1)
 
-struct {
+static struct {
     int used;
     int pack_index;
     stuff item_type;
@@ -56,7 +56,7 @@ struct {
     char realname[NAMSIZ];
 } dbase[TABLESIZE];
 
-int datalen = 0;
+static int datalen = 0;
 
 /* static declarations */
 static int findfake(char *string, stuff item_type);
@@ -259,7 +259,7 @@ dumpdatabase(void)
 
     for (i = 0; i < datalen; i++) {
         at(i + 1, 0);
-        printw("%02d %c|%01d|%01d %-32s %02d '%s'", i, (dbase[i].pack_index != -1) ? LETTER(dbase[i].pack_index) : ' ',
+        printw("%02d %c|%01u|%01d %-32s %02d '%s'", i, (dbase[i].pack_index != -1) ? LETTER(dbase[i].pack_index) : ' ',
                dbase[i].item_type, dbase[i].used, dbase[i].realname, i, dbase[i].fakename);
     }
 }
