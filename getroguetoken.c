@@ -20,6 +20,7 @@
  * along with Rog-O-Matic.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -306,27 +307,6 @@ open_frogue_fd(int frogue_fd)
 #define UNGETROGUECHAR(c) ungetc(c, frogue);
 
 static int
-matchnum(char ch)
-{
-    switch (ch) {
-    case '0':
-    case '1':
-    case '2':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
-        return 1;
-        break;
-    }
-
-    return 0;
-}
-
-static int
 fetchnum(char ch)
 {
     char num[MU_BUF + PAD]; /* +1 for paranoia */
@@ -340,7 +320,7 @@ fetchnum(char ch)
     while (!done) {
         int ch2 = GETROGUECHAR;
 
-        if (matchnum(ch2)) {
+        if (isdigit(ch2)) {
             /* firewall */
             if (ind >= MU_BUF) {
                 quit(1, ERROR_FMT "ind: %d > MU_BUF: %d\n", ERROR_ARGS, ind, MU_BUF);
@@ -546,7 +526,7 @@ getroguetoken(void)
             /* ^[[#;#r    CH_TOK change region to line #1 to line #2 */
             default:
 
-                if (matchnum(ch2)) {
+                if (isdigit(ch2)) {
                     number1 = fetchnum(ch2);
                     char nch = GETROGUECHAR;
                     PUTDEBUGCHAR(nch);
@@ -593,7 +573,7 @@ getroguetoken(void)
                         char ch3 = GETROGUECHAR;
                         PUTDEBUGCHAR(ch3);
 
-                        if (matchnum(ch3)) {
+                        if (isdigit(ch3)) {
                             number2 = fetchnum(ch3);
                             char nch2 = GETROGUECHAR;
                             PUTDEBUGCHAR(nch2);
@@ -611,7 +591,7 @@ getroguetoken(void)
                                 char ch4 = GETROGUECHAR;
                                 PUTDEBUGCHAR(ch4);
 
-                                if (matchnum(ch4)) {
+                                if (isdigit(ch4)) {
                                     number3 = fetchnum(ch4);
                                     char ch5 = GETROGUECHAR;
                                     PUTDEBUGCHAR(ch5);
