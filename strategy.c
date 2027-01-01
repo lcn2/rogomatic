@@ -624,7 +624,7 @@ aftermelee(void)
  *      to than simply hacking at him with our weapon?
  */
 
-#define die_in(n) (Hp / n < danger * 50 / (100 - k_run))
+#define die_in(n) (Hp / (n) < danger * 50 / (100 - k_run))
 #define live_for(n) (!die_in(n))
 
 /* m - Monster index */
