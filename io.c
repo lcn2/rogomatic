@@ -259,7 +259,7 @@ s_state_name(enum s_state state)
 void
 getrogue(char *waitstr, int onat)
 {
-    int ch;                           /* rogue output character, or screen reading package token */
+    int ch;                            /* rogue output character, or screen reading package token */
     char *quaff_what = "Quaff what? "; /* FSM to check for "Quaff what? " */
     char *read_what = "Read what? ";   /* FSM to check for "Read what? " */
     char *call_it = "Call it: ";       /* FSM to check for "Call it: " */
@@ -1526,12 +1526,13 @@ quitrogue(char *reason, int gld, int terminationtype)
     if (ret < 0) {
         switch (errno) {
         case EINVAL:
-            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, (unsigned)options, strerror(errno));
+            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) invalid options: %s\n", ERROR_ARGS, rogpid, (unsigned)options,
+                 strerror(errno));
             not_reached();
 
         case ECHILD:
-            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid, (unsigned)options,
-                 strerror(errno));
+            quit(1, ERROR_FMT "waitpid (%d, &stat_loc, 0x%x) cannot obtain process status: %s\n", ERROR_ARGS, rogpid,
+                 (unsigned)options, strerror(errno));
             not_reached();
 
         default:

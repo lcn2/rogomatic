@@ -149,8 +149,8 @@ saveltm(int score)
         dwait(D_WARNING, __func__, "Can't write long term memory file: %s", ltmnam);
     } else {
         /* Write the ltm file header */
-        fprintf(ltmfil, "Count %d, sum %d, start %lu, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score, (unsigned long)ltm.inittime,
-                ltm.timeswritten + 1);
+        fprintf(ltmfil, "Count %d, sum %d, start %lu, saved %d\n", ltm.gamecnt + 1, ltm.gamesum + score,
+                (unsigned long)ltm.inittime, ltm.timeswritten + 1);
 
         /* Now write a line for each monster */
         for (m = 0; m < nextmon; m++) {
@@ -235,7 +235,8 @@ readltm(void)
     } else {
         /* Read the ltm file header */
         if (fgets(buf, BUFSIZ, ltmfil)) {
-            sscanf(buf, "Count %d, sum %d, start %lu, saved %d", &ltm.gamecnt, &ltm.gamesum, (unsigned long *)&ltm.inittime, &ltm.timeswritten);
+            sscanf(buf, "Count %d, sum %d, start %lu, saved %d", &ltm.gamecnt, &ltm.gamesum, (unsigned long *)&ltm.inittime,
+                   &ltm.timeswritten);
         }
 
         /* Read each monster line */

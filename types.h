@@ -735,8 +735,10 @@ typedef unsigned long ScrAttr;
 #  define streq(s1, s2) (strcmp((s1), (s2)) == 0)
 
 /* Monster value macros */
-#  define maxhitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 3 / 2 + 6 : (int)monatt[(m) - 'A'].maxdam) : 0)
-#  define avghitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 2 / 3 + 4 : (int)monatt[(m) - 'A'].expdam) : 0)
+#  define maxhitchar(m)                                                                                              \
+      (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 3 / 2 + 6 : (int)monatt[(m) - 'A'].maxdam) : 0)
+#  define avghitchar(m)                                                                                              \
+      (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 2 / 3 + 4 : (int)monatt[(m) - 'A'].expdam) : 0)
 #  define maxhit(m) ((((m) >= 0) && ((m) < MAXMONST)) ? (maxhitchar(mlist[(m)].chr)) : 0)
 #  define avghit(m) ((((m) >= 0) && ((m) < MAXMONST)) ? (avghitchar(mlist[(m)].chr)) : 0) /* times 10 */
 

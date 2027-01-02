@@ -136,8 +136,8 @@ animate(char *movie[])
 
             /* Write out a single character */
         } else {
-            r -= 32;                 /* Get screen row */
-            c = NEXTCHAR - 32;       /* Get screen col */
+            r -= 32;                         /* Get screen row */
+            c = NEXTCHAR - 32;               /* Get screen col */
             mvaddch(r, c, (chtype)NEXTCHAR); /* Write out character */
         }
     }

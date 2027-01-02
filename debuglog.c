@@ -107,7 +107,7 @@ err_doit(int errnoflag __attribute__((__unused__)), int error __attribute__((__u
     if (debug != NULL) {
         stream = debug;
     }
-/*
+    /*
      * process message a character at a time (putc_unlocked is POSIX)
      */
     for (p = buf; *p != '\0'; ++p) {
@@ -126,7 +126,7 @@ err_doit(int errnoflag __attribute__((__unused__)), int error __attribute__((__u
                 putc_unlocked('b', stream);
                 break;
 
-            case 0x1b:               /* \e */
+            case 0x1b: /* \e */
                 putc_unlocked('^', stream);
                 putc_unlocked('[', stream); /* escape characters as ^[ */
                 break;

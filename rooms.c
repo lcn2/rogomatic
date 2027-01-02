@@ -815,8 +815,7 @@ updatepos(int ch, int r, int c)
         }
 
         setrc(SEEN | CANGO | SAFE | ROOM | STAIRS | EVERCLR, r, c);
-        unsetrc(DOOR | HALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, r,
-                c);
+        unsetrc(DOOR | HALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, r, c);
         stairrow = r;
         staircol = c;
         setnewgoal();
@@ -875,8 +874,7 @@ updatepos(int ch, int r, int c)
     }
 
     /* If the stairs moved, look for the real stairs */
-    if ((!onrc(STAIRS, r, c) && (r == stairrow && c == staircol)) ||
-        (stairrow != NONE && !onrc(STAIRS, stairrow, staircol))) {
+    if ((!onrc(STAIRS, r, c) && (r == stairrow && c == staircol)) || (stairrow != NONE && !onrc(STAIRS, stairrow, staircol))) {
         findstairs(r, c);
     }
 

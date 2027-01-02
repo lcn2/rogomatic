@@ -58,7 +58,7 @@ static void (*tstat)(int) = NULL;
 static bool final_newline = false; /* True is endwin_and_ncurses_cleanup() has been called */
 
 extern unsigned long dnum; /* rogue dungeon number */
-extern bool quiet;        /* True ==> quiet mode */
+extern bool quiet;         /* True ==> quiet mode */
 
 /*
  * rogo_baudrate: Determine the baud rate of the terminal
@@ -374,7 +374,7 @@ form_path(const char *dir, const char *file)
 
         /* form full path */
         len = strlen(dir) + 1 + strlen(file);
-        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *)calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
             not_reached();
@@ -386,7 +386,7 @@ form_path(const char *dir, const char *file)
 
         /* form path */
         len = strlen(file);
-        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *)calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
             not_reached();
@@ -412,7 +412,7 @@ char *
 form_prefix_path(const char *dir, const char *prefix, const char *file)
 {
     char *path; /* path to open */
-    size_t len;    /* length of path */
+    size_t len; /* length of path */
 
     /* firewall */
     /* dir can be NULL */
@@ -430,7 +430,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
         /* form full path */
         len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
-        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *)calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
             not_reached();
@@ -442,7 +442,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
         /* form path */
         len = strlen(prefix) + strlen(file);
-        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *)calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
             not_reached();

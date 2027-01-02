@@ -47,7 +47,7 @@ char total_level_path[TY_BUF + PAD] = {'\0'}; /* rogomatic total level path, +1 
 char gamelog_path[TY_BUF + PAD] = {'\0'};     /* rogomatic game log path, +1 for paranoia */
 unsigned long dnum = 0;                       /* rogue dungeon number */
 long goodgame = GOODGAME;                     /* level at which we always save the rogomatic game log file */
-useconds_t usleep_usec = USLEEP;                    /* sleep time between actions in microseconds */
+useconds_t usleep_usec = USLEEP;              /* sleep time between actions in microseconds */
 
 /*
  * static declarations
@@ -146,7 +146,7 @@ set_rgmdir(bool time_subpath)
                     rgmdir);
             return;
         }
-        if (strftime(rgmdir + rgmdirlen, sizeof(rgmdir)-rgmdirlen, "%Y%m%d_%H%M%S", utc_now) == 0) {
+        if (strftime(rgmdir + rgmdirlen, sizeof(rgmdir) - rgmdirlen, "%Y%m%d_%H%M%S", utc_now) == 0) {
             fprintf(stderr, "Warning: %s: using default RGMDIR: %s: failed to convert time to string\n", __func__, rgmdir);
             return;
         }
@@ -190,8 +190,8 @@ set_rgmdir(bool time_subpath)
      * NOTE: The state of time_subpath does NOT impact the rogomatic lock path.
      */
     if (lock_path[0] == '\0') {
-        size_t lockpathlen;	/* length of the rogomatic lock path */
-        char *path = NULL;	/* allocated path */
+        size_t lockpathlen; /* length of the rogomatic lock path */
+        char *path = NULL;  /* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "Rgm.Lock");
@@ -215,8 +215,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic level path
      */
     if (level_path[0] == '\0') {
-        size_t levelpathlen;	/* length of the rogomatic level path */
-        char *path = NULL; 	/* allocated path */
+        size_t levelpathlen; /* length of the rogomatic level path */
+        char *path = NULL;   /* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "lvllog");
@@ -240,8 +240,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic total level path
      */
     if (total_level_path[0] == '\0') {
-        size_t levelpathlen;	/* length of the rogomatic level path */
-        char *path = NULL;	/* allocated path */
+        size_t levelpathlen; /* length of the rogomatic level path */
+        char *path = NULL;   /* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "total.lvllog");
@@ -265,8 +265,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic game log path
      */
     if (gamelog_path[0] == '\0') {
-        size_t gamelogpathlen;	/* length of the rogomatic game log path */
-        char *path = NULL;  	/* allocated path */
+        size_t gamelogpathlen; /* length of the rogomatic game log path */
+        char *path = NULL;     /* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "gamelog");

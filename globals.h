@@ -37,9 +37,9 @@ extern FILE *snapshot;   /* File for snapshot command */
 extern FILE *trogue;     /* Pipe to Rogue process */
 
 /* global characters and strings */
-extern char afterid;                         /* Letter of obj after identify */
-extern char *genocide;                       /* List of monsters to genocide */
-extern char genocided[MU_BUF + PAD];         /* List of monsters genocided, +1 for paranoia */
+extern char afterid;                 /* Letter of obj after identify */
+extern char *genocide;               /* List of monsters to genocide */
+extern char genocided[MU_BUF + PAD]; /* List of monsters genocided, +1 for paranoia */
 extern char genepool[TY_BUF + PAD];
 extern char lastcmd[MU_BUF + PAD];           /* Copy of last command sent to Rogue, +1 for paranoia */
 extern char lastname[NAMSIZ + PAD];          /* Name of last potion/scroll/wand, +1 for paranoia */
@@ -56,46 +56,46 @@ extern char playername[MU_BUF + PAD];        /* Name we are playing under, +1 fo
 extern char *termination;                    /* Latin verb for how we died */
 
 /* global integers */
-extern bool aggravated;                  /* True if we aggravated this level */
-extern int agoalr;                      /* Goal square to arch from (row) */
-extern int agoalc;                      /* Goal square to arch from (col) */
-extern int ammo;                        /* Number of missiles in pack */
-extern bool arrowshot;                  /* True if trap fired at us this round */
-extern int atrow;                       /* Current position of the rogue (@) (row) */
-extern int atcol;                       /* Current position of the rogue (@) (col) */
-extern int atrow0;                      /* Position at start of turn (row) */
-extern int atcol0;                      /* Position at start of turn (col) */
-extern int attempt;                     /* Number times we searched whole level */
-extern bool badarrow;                   /* True if we missed with this arrow */
-extern int beingheld;                   /* Turns a fungus has held of us */
-extern int beingstalked;                /* Invisible stalker strategies */
-extern bool blinded;                    /* True if blinded */
-extern int blindir;                     /* Last direction we moved when blind */
-extern int cancelled;                   /* Turns till use cancellation again */
-extern bool creative;                   /* True ==> use creative strategies */
-extern bool checkrange;                 /* True ==> check range */
-extern bool chicken;                    /* True ==> test run away code */
-extern bool compression;                /* True ==> move multiple squares */
-extern bool confused;                   /* True if confused */
-extern bool cosmic;                     /* True if hallucinating */
-extern int currentarmor;                /* Index of our armor */
-extern int currentweapon;               /* Index of our weapon */
-extern bool cursedarmor;                /* True if our armor is cursed */
-extern bool cursedweapon;               /* True if we are wielding cursed weapon */
-extern int darkdir;                     /* Direction of arrow in dark room */
-extern int darkturns;                   /* Number of arrows left to fire in dark room */
-extern int debugging;                   /* Debugging options in effect */
-extern int didreadmap;                  /* Last magically mapped level */
-extern int doorlist[40];                /* Holds row or column of new doors found on this level */
-extern bool doublehasted;               /* True if double hasted (3.6 only) */
-extern int droppedscare;                /* Number of scare mon. on this level */
-extern bool diddrop;                    /* True if we dropped anything on this spot */
-extern bool emacs;                      /* True ==> format output for Emacs */
-extern bool exploredlevel;              /* True if we completely explored this level */
-extern bool floating;                   /* True if we are levitating */
-extern int foughtmonster;               /* rounds we fought a monster */
-extern bool foundarrowtrap;             /* Found arrow trap this level */
-extern bool foundtrapdoor;              /* Found trap door this level */
+extern bool aggravated;     /* True if we aggravated this level */
+extern int agoalr;          /* Goal square to arch from (row) */
+extern int agoalc;          /* Goal square to arch from (col) */
+extern int ammo;            /* Number of missiles in pack */
+extern bool arrowshot;      /* True if trap fired at us this round */
+extern int atrow;           /* Current position of the rogue (@) (row) */
+extern int atcol;           /* Current position of the rogue (@) (col) */
+extern int atrow0;          /* Position at start of turn (row) */
+extern int atcol0;          /* Position at start of turn (col) */
+extern int attempt;         /* Number times we searched whole level */
+extern bool badarrow;       /* True if we missed with this arrow */
+extern int beingheld;       /* Turns a fungus has held of us */
+extern int beingstalked;    /* Invisible stalker strategies */
+extern bool blinded;        /* True if blinded */
+extern int blindir;         /* Last direction we moved when blind */
+extern int cancelled;       /* Turns till use cancellation again */
+extern bool creative;       /* True ==> use creative strategies */
+extern bool checkrange;     /* True ==> check range */
+extern bool chicken;        /* True ==> test run away code */
+extern bool compression;    /* True ==> move multiple squares */
+extern bool confused;       /* True if confused */
+extern bool cosmic;         /* True if hallucinating */
+extern int currentarmor;    /* Index of our armor */
+extern int currentweapon;   /* Index of our weapon */
+extern bool cursedarmor;    /* True if our armor is cursed */
+extern bool cursedweapon;   /* True if we are wielding cursed weapon */
+extern int darkdir;         /* Direction of arrow in dark room */
+extern int darkturns;       /* Number of arrows left to fire in dark room */
+extern int debugging;       /* Debugging options in effect */
+extern int didreadmap;      /* Last magically mapped level */
+extern int doorlist[40];    /* Holds row or column of new doors found on this level */
+extern bool doublehasted;   /* True if double hasted (3.6 only) */
+extern int droppedscare;    /* Number of scare mon. on this level */
+extern bool diddrop;        /* True if we dropped anything on this spot */
+extern bool emacs;          /* True ==> format output for Emacs */
+extern bool exploredlevel;  /* True if we completely explored this level */
+extern bool floating;       /* True if we are levitating */
+extern int foughtmonster;   /* rounds we fought a monster */
+extern bool foundarrowtrap; /* Found arrow trap this level */
+extern bool foundtrapdoor;  /* Found trap door this level */
 extern int geneid;
 extern int goalr;                       /* Current goal square (row) */
 extern int goalc;                       /* Current goal square (col) */
@@ -135,7 +135,7 @@ extern int objcount;                    /* Number of objects */
 extern int ourscore;                    /* Our score when we died/quit */
 extern bool playing;                    /* True if still playing the game */
 extern bool poorarrow;                  /* True if arrow has missed */
-extern bool protege;                  	/* True if we protected our armor */
+extern bool protege;                    /* True if we protected our armor */
 extern int putonseeinv;                 /* Turn when last put on see inv ring */
 extern bool quiet;                      /* True ==> quiet mode */
 extern bool redhands;                   /* True if our hands are red */
@@ -156,7 +156,7 @@ extern bool transparent;                /* True if in user command mode */
 extern int trapr;                       /* Location of arrow trap, this level (row) */
 extern int trapc;                       /* Location of arrow trap, this level (col) */
 extern int urocnt;                      /* Un-identified Rogue Object count */
-extern bool usesynch;                    /* True when the inventory is correct - finished using something */
+extern bool usesynch;                   /* True when the inventory is correct - finished using something */
 extern bool usingarrow;                 /* True if wielding an arrow from a trap */
 extern int version;                     /* rogue version is an integer as set by getrougeversion() */
 extern int wplusdam;                    /* Our plus damage from weapon bonus */

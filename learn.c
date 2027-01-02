@@ -481,10 +481,10 @@ static int
 compgene(const void *p1, const void *p2)
 {
     int result;
-    genotype * const *a, * const *b;
+    genotype *const *a, *const *b;
 
-    a = (genotype * const *)p1;
-    b = (genotype * const *)p2;
+    a = (genotype *const *)p1;
+    b = (genotype *const *)p2;
 
     result = (int)(mean(&((*b)->score)) - mean(&((*a)->score)));
 
