@@ -30,8 +30,8 @@ additional information or guidance.
 
 ## Supported Versions
 
-The only supported version of rogomatic is version **14.3.2 2026-12-29** or later,
-and then only when used with rogue version **5.4.5 2026-12-29** or later
+The only supported version of rogomatic is version **14.3.3 2027-01-01** or later,
+and then only when used with rogue version **5.4.5 2027-01-01** or later
 from the [Rogue 5.4 repo](https://github.com/lcn2/rogue5.4).
 
 Running either rogue, or rogomatic as setuid or setgid is **NOT** supported.
