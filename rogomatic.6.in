@@ -1,7 +1,7 @@
-.TH ROGOMATIC 6 "2026 Aug 10"
+.TH ROGOMATIC 6 "2027 Jan 01"
 .UC 4
 .SH NAME
-rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_player \- Automatically Exploring The Dungeons of Doom
+rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, info_rogo, minfo_rogo, end_player, unstuck_player \- Automatically Exploring The Dungeons of Doom
 .SH SYNOPSIS
 .I rogomatic
 .in +0.5i
@@ -125,6 +125,9 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 .BI \-P\  player
 ]
 [
+.B \-q
+]
+[
 .BI \-r\  rogomatic
 ]
 [
@@ -195,6 +198,9 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 .BI \-P\  player
 ]
 [
+.B \-q
+]
+[
 .BI \-r\  rogomatic
 ]
 [
@@ -207,28 +213,6 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 .B \-Z
 ]
 .in -0.5i
-.PP
-.I end_player
-.in +0.5i
-[
-.B \-h
-]
-[
-.B \-V
-]
-[
-.BI \-v\  level
-]
-[
-.B \-n
-]
-[
-.B \-N
-]
-.br
-[
-.BI \-u\  user
-]
 .PP
 .I mrerun_rogo
 .in +0.5i
@@ -248,9 +232,6 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 .B \-N
 ]
 .br
-[
-.BI \-i\  idlesec
-]
 [
 .BI \-o\  unstuck_player
 ]
@@ -293,6 +274,9 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 .BI \-P\  player
 ]
 [
+.B \-q
+]
+[
 .BI \-r\  rogomatic
 ]
 [
@@ -304,7 +288,15 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 [
 .B \-Z
 ]
-.I ID
+[
+.BI \-W\  term_type
+]
+.br
+.I ID_or_RANGE
+[
+.I ID_or_RANGE ...
+]
+.in -0.5i
 .PP
 .I mstop_rogo
 .in +0.5i
@@ -330,6 +322,69 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 [ \fIID ..\fP ]
 .in -0.5i
 .PP
+.I info_rogo
+.in +0.5i
+[
+.B \-h
+]
+[
+.B \-V
+]
+[
+.BI \-v\  level
+]
+[
+.B \-n
+]
+[
+.B \-N
+]
+.br
+[
+.BI \-f\  rogue
+]
+[
+.BI \-D\  rgmdir
+]
+.in -0.5i
+.PP
+.I minfo_rogo
+.in +0.5i
+[
+.B \-h
+]
+[
+.B \-V
+]
+[
+.BI \-v\  level
+]
+[
+.B \-n
+]
+[
+.B \-N
+]
+.br
+[
+.BI \-D\  base_rgmdir
+]
+[
+.BI \-f\  rogue
+]
+[
+.BI \-I\  info_rogo
+]
+[
+.B \-Z
+]
+.br
+.I ID_or_RANGE
+[
+.I ID_or_RANGE ...
+]
+.in -0.5i
+.PP
 .I end_player
 .in +0.5i
 [
@@ -351,6 +406,7 @@ rogomatic, run_rogo, rerun_rogo, mrerun_rogo, mstop_rogo, end_player, unstuck_pl
 [
 .BI \-u\  user
 ]
+.in -0.5i
 .PP
 .I unstuck_player
 .in +0.5i
@@ -780,6 +836,9 @@ The use of
 overrides and disables any use of user mode (disables \fB\-u\fP),
 and use of watched mode (disables \fB\-w\fP).
 .sp
+When used with \fBrerun_rogo\fP, stdout and stderr of \fBrun_rogo\fP are appended to \fIRGMDIR\fP\fB/run_rogo.log\fP.
+When used with \fBmrerun_rogo\fP, stdout and stderr of \fBrerun_rogo\fP are appended to \fIbase_rgmdir\fP\fB/rogo.\fP\fIID\fP\fB/rerun_rogo.log\fP.
+.sp
 See the
 .B FILES
 section for more details on log files.
@@ -855,6 +914,35 @@ microseconds.
 Start up in watched mode.
 .sp
 The use of \fB\-q\fP disables watch mode, and overrides this flag.
+.TP
+.BI \-W\  term_type
+Used with
+.BR mrerun_rogo
+to launch each requested \fIID\fP in a separate terminal window or in the background.
+.sp
+Supported values of
+.I term_type
+are:
+.RS
+.TP
+.B xterm
+Launch each ID in a separate
+.BR xterm (1)
+window (81x25, Monaco 7pt).
+.TP
+.B iterm2
+Launch each ID in a separate iTerm2 window using the \fBRogomatic-7pt\fP Dynamic Profile
+(macOS / Darwin only).
+Aliases: \fBiTerm2\fP, \fBiTerm\fP, \fBiterm\fP.
+.TP
+.B terminal
+Launch each ID in a separate Terminal.app window (81x25, Monaco 7pt; macOS / Darwin only).
+Alias: \fBTerminal\fP.
+.TP
+.B bg
+Launch each ID in the background without opening a terminal window.
+Implies \fB\-q\fP.
+.RE
 .TP
 .B \-s\  [\ \fIrogue_ver\fP\ ]
 Print the \fBrogomatic scoreboard\fP, reverse sorted by the ending gold amount,
@@ -943,6 +1031,18 @@ line option
 and cannot be used in conjunction with a final
 .IR r_file .
 .RE
+.TP
+.I ID_or_RANGE
+For
+.B mrerun_rogo
+and
+.BR minfo_rogo ,
+each argument may be a non-negative integer \fIID\fP (e.g., \fB0\fP) or a non-negative integer range of the form \fIID1\-ID2\fP (e.g., \fB0\-7\fP).
+.sp
+For
+.BR mrerun_rogo ,
+multiple \fIID_or_RANGE\fP arguments, or a range spanning more than one ID, require the use of
+.BI \-W\  term_type .
 .TP
 [ \fIr_file\fP ]
 When used with
@@ -1075,37 +1175,65 @@ See \fBrerun_rogo -h\fP for usage details.
 .B mrerun_rogo
 The
 .B mrerun_rogo
-command is a very useful to run multiple instances of the
+command is a very useful way to run one or more parallel instances of the
 .B rerun_rogo
 command.
 .sp
 The
 .B mrerun_rogo
-command will establish a rogomatic directory of the form:
+command accepts one or more \fIID_or_RANGE\fP arguments, where each argument is either a non-negative integer \fIID\fP or a range \fIID1\-ID2\fP (for example, \fB0\-7\fP).
+For each \fIID\fP, it establishes a rogomatic directory of the form:
 .sp
 .in +0.5i
 .B /var/tmp/mrogo/rogo.ID
 .in -0.5i
 .sp
-where \fIID\fP is the argument supplied to the
-.B rerun_rogo
-command.
-.sp
 An instance of the
 .B unstuck_player
-utility with
+utility is launched in the background with
 .BI \-D\  /var/tmp/mrogo/rogo.ID
-being set.
+and
+.B rerun_rogo
+is run with the same
+.BI \-D\  /var/tmp/mrogo/rogo.ID
+setting.
 .sp
-Then the
-.B mrerun_rogo
-command will be run with the same
-.BI \-D\  /var/tmp/mrogo/rogo.ID
-being set.
+When
+.BI \-W\  term_type
+is specified, each \fIID\fP is launched in its own terminal window (\fBxterm\fP, \fBiterm2\fP, \fBterminal\fP) or in the background (\fBbg\fP, which implies \fB\-q\fP).
+Multiple \fIID_or_RANGE\fP arguments, or a range containing more than one ID, require
+.BI \-W\  term_type .
+.sp
+When \fB\-W iterm2\fP is used on macOS, \fBmrerun_rogo\fP ensures a \fBRogomatic-7pt\fP Dynamic Profile is present under \fI~/Library/Application Support/iTerm2/DynamicProfiles/\fP (writing to \fIrogomatic-7pt.json\fP only if no existing JSON file defines it).
 .sp
 Any other options, except
-.BI \-O\  rerun_rogo
-will be passed down to the subsequent utilities as needed.
+.BI \-W\  term_type ,
+are passed down to the subsequent utilities as needed.
+.sp
+See \fBmrerun_rogo -h\fP for usage details.
+.TP
+.B mstop_rogo
+The
+.B mstop_rogo
+command gracefully stops one or more running \fBmrerun_rogo\fP instances by creating \fB.stopfile\fP in each corresponding \fIbase_rgmdir\fP\fB/rogo.ID\fP directory.
+.sp
+See \fBmstop_rogo -h\fP for usage details.
+.TP
+.B info_rogo
+The
+.B info_rogo
+command prints a summary of a \fBrogomatic\fP rerun history for a single rogomatic directory (default: \fB/var/tmp/rogo\fP), including the level-by-level death counts and percent drop, the \fBrogue\fP scoreboard, and summary counts for amulet wins, good games, hung/looping player kills, core dumps, and total games.
+.sp
+With \fB\-n\fP (no-write mode), an absent optional \fIcoredump\fP subdirectory is treated as having 0 core dumps rather than causing an error.
+.sp
+See \fBinfo_rogo -h\fP for usage details.
+.TP
+.B minfo_rogo
+The
+.B minfo_rogo
+command runs \fBinfo_rogo\fP across one or more \fIID_or_RANGE\fP arguments under \fIbase_rgmdir\fP\fB/rogo.ID\fP (default \fIbase_rgmdir\fP: \fB/var/tmp/mrogo\fP), printing a header for each ID.
+.sp
+See \fBminfo_rogo -h\fP for usage details.
 .TP
 .B end_player
 The
@@ -1143,7 +1271,7 @@ command attempt to detect if a
 program is stalled by observing that the process isn't accumulating CPU time
 by checking the output of a
 .BR ps (1)
-command.
+command, or if \fBtotal.lvllog\fP has not been modified for \fIloop_sec\fP seconds (set via \fB\-z\fP).
 The common reason for a stalled
 .BR rogue (6)
 program is that
