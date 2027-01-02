@@ -151,6 +151,7 @@ main(int argc, char *argv[])
     char *timer_str = "0.0";      /* number of seconds for ROGOTIMER environment variable */
     char *endptr = NULL;          /* end of strtod processing */
     double secs = 0.0;            /* timeout timer value */
+    bool cap_s_flag = false;      /* true ==> -S ROGOSEED used */
     int i;
 
     /*
@@ -270,9 +271,10 @@ main(int argc, char *argv[])
             rogue_ver = optarg;
             break;
 
-        case 'S': /* -S SEED ==> set the rogomatic seed */
+        case 'S': /* -S ROGOSEED ==> set the rogomatic seed */
             strlcpy(rogoseed, optarg, sizeof(rogoseed));
             dungeon = strtoul(optarg, NULL, 0);
+            cap_s_flag = true;
             break;
 
         case 't': /* -t ==> Give status lines only */
@@ -636,6 +638,21 @@ main(int argc, char *argv[])
         /*
          * parent process that will become player
          */
+
+        /*
+         * set SEED environment variable to the same as the ROGOSEED variable if -S ROGOSEED was used
+         *
+         * NOTE: By setting the SEED environment variable to the ROGOSEED value, the player
+         *       application will force rogo_srand() in rand.c to be seeded with the ROGOSEED value.
+         *       This will cause rogomatic to start in a consistent way.  And if -d (set time_subpath),
+         *       is also used, allowing one to have a chance to debug rogomatic behavior.
+         */
+        if (cap_s_flag) {
+            if (setenv("SEED", rogoseed, 1) != 0) {
+                fprintf(stderr, ERROR_FMT "can't setenv (\"SEED\", \"%s\", 1)\n", ERROR_ARGS, rogoseed);
+                exit(1);
+            }
+        }
 
         /* zeroize arrays */
         memset(rp, 0, sizeof(rp)); /* paranoia */
