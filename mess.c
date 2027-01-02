@@ -131,7 +131,7 @@ terpmes(void)
         for (m = mess; /* Copy text */
              s < t && (version < RV53A || *s != '.' || s[1] != ' '); s++) {
             if (isprint(*s)) {
-                *m = isupper(*s) ? tolower(*s) : *s; /* Lower case the char */
+                *m = isupper(*s) ? (char)tolower(*s) : *s; /* Lower case the char */
             }
 
             m++;
@@ -849,7 +849,7 @@ parsemsg(char *mess, char *mend)
                 forget(currentarmor, CURSED);
                 remember(currentarmor, UNCURSED);
                 cursedarmor = false;
-                protected = true;
+                protege = true;
                 remember(currentarmor, PROTECTED);
 
             } else if (MATCH("your arms tingle")) {
@@ -1024,7 +1024,7 @@ parsemsg(char *mess, char *mend)
 static int
 smatch(char *dat, char *pat, char **res)
 {
-    char *star = 0, *starend, *resp;
+    char *star = NULL, *starend = NULL, *resp = NULL;
     int nres = 0;
 
     while (1) {
@@ -1064,7 +1064,7 @@ smatch(char *dat, char *pat, char **res)
 static void
 readident(char *name)
 {
-    int obj;
+    int obj = 0;
     char id = '*'; /* Default is "* for list" */
     stuff item_type = none;
     char lookup_name[NAMSIZ + PAD]; /* +1 for paranoia */

@@ -23,6 +23,9 @@
 #if !defined(INCLUDE_CONFIG_H)
 #  define INCLUDE_CONFIG_H
 
+#include <time.h>	/* NetBSD - defines useconds_t */
+#include <unistd.h>	/* Linux - defines useconds_t */
+
 /*
  * global declarations
  */
@@ -31,8 +34,8 @@ extern char lock_path[TY_BUF + PAD];        /* rogomatic lock file path, +1 for 
 extern char level_path[TY_BUF + PAD];       /* rogomatic level file path, +1 for paranoia */
 extern char total_level_path[TY_BUF + PAD]; /* rogomatic total level path, +1 for paranoia */
 extern char gamelog_path[TY_BUF + PAD];     /* rogomatic game log path, +1 for paranoia */
-extern unsigned int dnum;                   /* rogue dungeon number */
+extern unsigned long dnum;                  /* rogue dungeon number */
 extern long goodgame;                       /* level at which we always save the rogomatic game log file */
-extern long usleep_usec;                    /* sleep time between actions in microseconds */
+extern useconds_t usleep_usec;                    /* sleep time between actions in microseconds */
 
 #endif

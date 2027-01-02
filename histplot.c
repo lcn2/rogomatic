@@ -40,6 +40,7 @@
 #include "have_strlcpy.h"
 #include "strl.h"
 #include "types.h"
+#include "globals.h"
 
 #define SKIPARG        \
     while (*++(*argv)) \
@@ -56,7 +57,7 @@
  * global declarations
  */
 
-int creative = false;
+bool creative = false;
 bool quiet = false; /* true ==> quiet mode */
 
 /*

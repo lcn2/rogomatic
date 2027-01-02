@@ -44,7 +44,7 @@
  */
 
 char *
-monname(char m)
+monname(int m)
 {
     int indx;
     char *ret;
@@ -66,7 +66,7 @@ monname(char m)
  */
 
 void
-addmonster(char ch, int r, int c, int quiescence)
+addmonster(int ch, int r, int c, int quiescence)
 {
     char *monster = monname(ch);
 
@@ -76,7 +76,7 @@ addmonster(char ch, int r, int c, int quiescence)
         }
 
         deletemonster(r, c);
-        mlist[mlistlen].chr = ch;
+        mlist[mlistlen].chr = (char)ch;
         mlist[mlistlen].mrow = r;
         mlist[mlistlen].mcol = c;
         mlist[mlistlen].q = quiescence;

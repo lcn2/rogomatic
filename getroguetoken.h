@@ -27,6 +27,6 @@ extern int number1;
 extern int number2;
 
 extern void open_frogue_fd(int frogue_fd);
-extern char getroguetoken(void);
+extern int getroguetoken(void);
 
 #endif

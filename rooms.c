@@ -204,7 +204,7 @@ whichroom(int r, int c)
  */
 
 void
-nametrap(int traptype, int standingonit)
+nametrap(ScrAttr traptype, int standingonit)
 {
     int i, r, c, tdir = NONE, monsteradj = 0;
 
@@ -394,7 +394,7 @@ static int curt, curb, curl, curr;
 void
 currentrectangle(void)
 {
-    int flags = fT + fB + fL + fR, r, c, any = 1;
+    int flags = fT + fB + fL + fR, r = 0, c = 0, any = 1;
 
     /*
      * DEFINITION: curt is the current top of the room.  This is the
@@ -653,30 +653,30 @@ updateat(void)
  */
 
 void
-updatepos(char ch, int row, int col)
+updatepos(int ch, int r, int c)
 {
-    char oldch;
+    int oldch;
     char *monster;
-    int seenbefore;
-    int couldgo;
-    int unseen;
+    ScrAttr seenbefore;
+    ScrAttr couldgo;
+    ScrAttr unseen;
     int rm;
 
     /* firewall */
-    if (!valrc(row, col)) {
+    if (!valrc(r, c)) {
         return;
     }
 
-    oldch = screen[row][col];
-    seenbefore = onrc(EVERCLR, row, col);
-    couldgo = onrc(CANGO, row, col);
-    unseen = !onrc(SEEN, row, col);
-    rm = whichroom(row, col);
+    oldch = screen[r][c];
+    seenbefore = onrc(EVERCLR, r, c);
+    couldgo = onrc(CANGO, r, c);
+    unseen = !onrc(SEEN, r, c);
+    rm = whichroom(r, c);
 
-    debuglog("rooms : updatepos (%c, %d, %d)\n", ch, row, col);
+    debuglog("rooms : updatepos (%c, %d, %d)\n", ch, r, c);
 
     if (mlistlen && ch != oldch) {
-        deletemonster(row, col);
+        deletemonster(r, c);
     }
 
     if (unseen) {
@@ -685,45 +685,45 @@ updatepos(char ch, int row, int col)
 
     switch (ch) {
     case '@':
-        setrc(SEEN | CANGO | BEEN | EVERCLR, row, col);
-        unsetrc(MONSTER | SLEEPER, row, col);
-        atrow = row;
-        atcol = col;
+        setrc(SEEN | CANGO | BEEN | EVERCLR, r, c);
+        unsetrc(MONSTER | SLEEPER, r, c);
+        atrow = r;
+        atcol = c;
         break;
 
     case '#':
 
-        if (!onrc(HALL, row, col)) {
+        if (!onrc(HALL, r, c)) {
             foundnew();
             timestosearch = k_door / 5;
         }
 
-        if (onrc(STUFF, row, col)) {
-            deletestuff(row, col);
+        if (onrc(STUFF, r, c)) {
+            deletestuff(r, c);
         }
 
-        setrc(SEEN | CANGO | SAFE | HALL | EVERCLR, row, col);
+        setrc(SEEN | CANGO | SAFE | HALL | EVERCLR, r, c);
         unsetrc(DOOR | ROOM | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | WALL | SLEEPER |
                     STAIRS,
-                row, col);
+                r, c);
         break;
 
     case '+':
 
-        if (!onrc(DOOR, row, col)) {
+        if (!onrc(DOOR, r, c)) {
             foundnew();
             timestosearch = k_door / 5;
             teleported = 0; /* Dont give up on this level yet */
-            *newdoors++ = row;
-            *newdoors++ = col;
+            *newdoors++ = r;
+            *newdoors++ = c;
         }
 
-        if (onrc(STUFF, row, col)) {
-            deletestuff(row, col);
+        if (onrc(STUFF, r, c)) {
+            deletestuff(r, c);
         }
 
-        setrc(SEEN | CANGO | SAFE | DOOR | WALL | EVERCLR, row, col);
-        unsetrc(ROOM | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, row, col);
+        setrc(SEEN | CANGO | SAFE | DOOR | WALL | EVERCLR, r, c);
+        unsetrc(ROOM | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, r, c);
         clearcurrect(); /* LGCH: redo currentrectangle */
         break;
 
@@ -736,10 +736,10 @@ updatepos(char ch, int row, int col)
 
     case '.':
         /* The square cant be any of these */
-        unsetrc(HALL | DOOR | MONSTER | SCAREM | WALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP, row, col);
+        unsetrc(HALL | DOOR | MONSTER | SCAREM | WALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP, r, c);
 
-        if (!onrc(ROOM, row, col)) { /* New room? */
-            unmarkexplored(row, col);
+        if (!onrc(ROOM, r, c)) { /* New room? */
+            unmarkexplored(r, c);
         }
 
         if (rm != NONE) {
@@ -749,35 +749,35 @@ updatepos(char ch, int row, int col)
         /* If older Rogue, or our last position or a moving missile or */
         /* in the same room, then a floor '.' means no stuff there     */
         if ((version < RV52A || oldch == '@' || (oldch == ')' && functionchar(lastcmd) == 't') ||
-             (on(ROOM) && whichroom(row, col) == whichroom(atrow, atcol))) &&
-            onrc(STUFF, row, col)) {
-            deletestuff(row, col);
+             (on(ROOM) && whichroom(r, c) == whichroom(atrow, atcol))) &&
+            onrc(STUFF, r, c)) {
+            deletestuff(r, c);
         }
 
         /* If the stairs moved, look for them */
-        if (oldch == '@' && onrc(STAIRS, row, col)) {
-            findstairs(row, col);
+        if (oldch == '@' && onrc(STAIRS, r, c)) {
+            findstairs(r, c);
         }
 
         /* Record whether this square has been clear of monsters */
         if (!isupper(oldch)) {
-            setrc(EVERCLR, row, col);
+            setrc(EVERCLR, r, c);
         }
 
         /* Safe if we have been there, but not if the stuff was an arrow */
-        if (onrc(BEEN, row, col)) {
-            setrc(SAFE, row, col);
+        if (onrc(BEEN, r, c)) {
+            setrc(SAFE, r, c);
         } else if (oldch == ')' && functionchar(lastcmd) == 't') {
-            unsetrc(SAFE, row, col);
+            unsetrc(SAFE, r, c);
         }
 
-        setrc(SEEN | CANGO | ROOM, row, col); /* Square must be these */
+        setrc(SEEN | CANGO | ROOM, r, c); /* Square must be these */
         break;
 
     case '-':
     case '|':
-        setrc(SEEN | WALL | EVERCLR, row, col);
-        unsetrc(CANGO | HALL | DOOR | ROOM | SLEEPER, row, col);
+        setrc(SEEN | WALL | EVERCLR, r, c);
+        unsetrc(CANGO | HALL | DOOR | ROOM | SLEEPER, r, c);
         break;
 
     case ':':
@@ -789,16 +789,16 @@ updatepos(char ch, int row, int col)
     case '=':
     case ',': /* HAH! */ /* HAH HAH! */ /* HAH HAH HAH! */
     case '*':
-        setrc(SEEN | CANGO | SAFE | EVERCLR, row, col);
-        unsetrc(DOOR | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | WALL | SLEEPER, row, col);
+        setrc(SEEN | CANGO | SAFE | EVERCLR, r, c);
+        unsetrc(DOOR | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | WALL | SLEEPER, r, c);
 
         if (ch != '?') {
-            unsetrc(SCAREM, row, col);
+            unsetrc(SCAREM, r, c);
         }
 
-        if (!onrc(BEEN, row, col) || !onrc(STAIRS, row, col) || !cosmic) {
-            addstuff(ch, row, col);
-            unsetrc(STAIRS, row, col);
+        if (!onrc(BEEN, r, c) || !onrc(STAIRS, r, c) || !cosmic) {
+            addstuff(ch, r, c);
+            unsetrc(STAIRS, r, c);
         }
 
         setnewgoal();
@@ -806,49 +806,49 @@ updatepos(char ch, int row, int col)
 
     case '%':
 
-        if (!onrc(STAIRS, row, col)) {
+        if (!onrc(STAIRS, r, c)) {
             foundnew();
         }
 
-        if ((!cosmic || onrc(BEEN, row, col)) && onrc(STUFF, row, col)) {
-            deletestuff(row, col);
+        if ((!cosmic || onrc(BEEN, r, c)) && onrc(STUFF, r, c)) {
+            deletestuff(r, c);
         }
 
-        setrc(SEEN | CANGO | SAFE | ROOM | STAIRS | EVERCLR, row, col);
-        unsetrc(DOOR | HALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, row,
-                col);
-        stairrow = row;
-        staircol = col;
+        setrc(SEEN | CANGO | SAFE | ROOM | STAIRS | EVERCLR, r, c);
+        unsetrc(DOOR | HALL | TRAP | ARROW | TRAPDOR | TELTRAP | GASTRAP | BEARTRP | DARTRAP | MONSTER | SCAREM | SLEEPER, r,
+                c);
+        stairrow = r;
+        staircol = c;
         setnewgoal();
         break;
 
     case '^':
-        setrc(SEEN | CANGO | ROOM | TRAP | EVERCLR, row, col);
+        setrc(SEEN | CANGO | ROOM | TRAP | EVERCLR, r, c);
 
-        if (onrc(STUFF, row, col)) {
-            deletestuff(row, col);
+        if (onrc(STUFF, r, c)) {
+            deletestuff(r, c);
         }
 
-        unsetrc(SAFE | HALL | DOOR | MONSTER | SCAREM | WALL | SLEEPER, row, col);
+        unsetrc(SAFE | HALL | DOOR | MONSTER | SCAREM | WALL | SLEEPER, r, c);
         break;
 
     case ' ':
-        unsetrc(MONSTER | WALL, row, col);
+        unsetrc(MONSTER | WALL, r, c);
         break;
 
     default:
 
         if (isupper(ch)) {
             monster = monname(ch);
-            setrc(SEEN | CANGO | MONSTER, row, col);
-            unsetrc(SCAREM, row, col);
+            setrc(SEEN | CANGO | MONSTER, r, c);
+            unsetrc(SCAREM, r, c);
 
-            if (onrc(WALL, row, col)) { /* Infer DOOR here */
-                if (!onrc(DOOR, row, col)) {
+            if (onrc(WALL, r, c)) { /* Infer DOOR here */
+                if (!onrc(DOOR, r, c)) {
                     foundnew();
                     timestosearch = k_door / 5;
-                    setrc(DOOR, row, col);   /* MLM */
-                    unsetrc(WALL, row, col); /* MLM */
+                    setrc(DOOR, r, c);   /* MLM */
+                    unsetrc(WALL, r, c); /* MLM */
                 }
             }
 
@@ -856,17 +856,17 @@ updatepos(char ch, int row, int col)
                 blinded = false;
 
                 if (seenbefore) {
-                    addmonster(ch, row, col, AWAKE);
-                } else if (!onrc(HALL | DOOR, row, col) && !aggravated &&
+                    addmonster(ch, r, c, AWAKE);
+                } else if (!onrc(HALL | DOOR, r, c) && !aggravated &&
                            (streq(monster, "floating eye") || streq(monster, "ice monster") || streq(monster, "leprechaun") ||
                             streq(monster, "nymph") || (version < RV52A && (ch == 'T' || ch == 'P')))) {
-                    addmonster(ch, row, col, ASLEEP);
-                    setrc(SLEEPER, row, col);
-                } else if (onrc(HALL | DOOR, row, col) || aggravated) {
-                    addmonster(ch, row, col, AWAKE);
-                    setrc(EVERCLR, row, col);
+                    addmonster(ch, r, c, ASLEEP);
+                    setrc(SLEEPER, r, c);
+                } else if (onrc(HALL | DOOR, r, c) || aggravated) {
+                    addmonster(ch, r, c, AWAKE);
+                    setrc(EVERCLR, r, c);
                 } else {
-                    addmonster(ch, row, col, 0);
+                    addmonster(ch, r, c, 0);
                 }
             }
         }
@@ -875,12 +875,12 @@ updatepos(char ch, int row, int col)
     }
 
     /* If the stairs moved, look for the real stairs */
-    if ((!onrc(STAIRS, row, col) && (row == stairrow && col == staircol)) ||
+    if ((!onrc(STAIRS, r, c) && (r == stairrow && c == staircol)) ||
         (stairrow != NONE && !onrc(STAIRS, stairrow, staircol))) {
-        findstairs(row, col);
+        findstairs(r, c);
     }
 
-    if (!couldgo && onrc(CANGO, row, col)) {
+    if (!couldgo && onrc(CANGO, r, c)) {
         setnewgoal();
     }
 }
@@ -960,9 +960,9 @@ mapinfer(void)
  */
 
 void
-markexplored(int row, int col)
+markexplored(int r, int c)
 {
-    int rm = whichroom(row, col);
+    int rm = whichroom(r, c);
 
     if (rm != NONE && !(levelmap[rm] & EXPLORED)) {
         levelmap[rm] |= EXPLORED;
@@ -978,9 +978,9 @@ markexplored(int row, int col)
  */
 
 static void
-unmarkexplored(int row, int col)
+unmarkexplored(int r, int c)
 {
-    int rm = whichroom(row, col);
+    int rm = whichroom(r, c);
 
     if (rm != NONE) {
         levelmap[rm] &= ~EXPLORED;
@@ -992,9 +992,9 @@ unmarkexplored(int row, int col)
  */
 
 int
-isexplored(int row, int col)
+isexplored(int r, int c)
 {
-    int rm = whichroom(row, col);
+    int rm = whichroom(r, c);
 
     return (rm != NONE ? levelmap[rm] & EXPLORED : 0);
 }
@@ -1062,7 +1062,7 @@ inferhall(int r, int c)
 
     int inc, rm, end1, end2, end, dropout = 0, dir = NONE;
 
-    char dirch = ' ';
+    int dirch = ' ';
 
     /* firewall */
     if (!valrc(r, c)) {
@@ -1107,7 +1107,7 @@ inferhall(int r, int c)
         for (j = c + inc; j * inc < end; j += inc) {
             for (i = end1; i <= end2; i++) {
                 if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
-                    mvaddch(i, j, dirch);
+                    mvaddch(i, j, (chtype)dirch);
                 }
 
                 if (valrc(i, j)) {
@@ -1152,7 +1152,7 @@ inferhall(int r, int c)
         for (i = r + inc; i * inc < end; i += inc) {
             for (j = end1; j <= end2; j++) {
                 if (debug(D_SCREEN | D_SEARCH | D_INFORM)) {
-                    mvaddch(i, j, dirch);
+                    mvaddch(i, j, (chtype)dirch);
                 }
 
                 if (valrc(i, j)) {
@@ -1257,9 +1257,9 @@ canbedoor(int deadr, int deadc)
  */
 
 int
-mazedoor(int row, int col)
+mazedoor(int rowy, int colx)
 {
-    int r = row, c = col, dr, dc, k = 0, dir = NONE;
+    int r = rowy, c = colx, dr = 0, dc = 0, k = 0, dir = NONE;
 
     if (valrc(r, c + 1) && onrc(HALL, r, c + 1)) {
         dir = 0;
@@ -1285,7 +1285,8 @@ mazedoor(int row, int col)
     if (valrc(r, c - 1) && onrc(HALL, r, c - 1)) {
         dir = 4;
         k++;
-        dr = 0, dc = -1;
+        dr = 0;
+        dc = -1;
     }
 
     if (k != 1) {
@@ -1310,7 +1311,7 @@ mazedoor(int row, int col)
     }
 
     /* If there are four blank squares, then it could be a door */
-    for (r = row - dr, c = col - dc, k = 0; k < 4 && valrc(r, c) && seerc(' ', r, c); k++) {
+    for (r = rowy - dr, c = colx - dc, k = 0; k < 4 && valrc(r, c) && seerc(' ', r, c); k++) {
         r -= dr;
         c -= dc;
     }
@@ -1327,10 +1328,10 @@ mazedoor(int row, int col)
  * nextto:  Is there a square type orthogonally adjacent?
  */
 
-int
-nextto(int type, int r, int c)
+ScrAttr
+nextto(ScrAttr type, int r, int c)
 {
-    int result;
+    ScrAttr result;
 
     if (valrc(r - 1, c)) {
         result = onrc(type, r - 1, c);
@@ -1390,7 +1391,7 @@ dumpmazedoor(void)
     for (r = 2; r < R - 2; r++) {
         for (c = 1; c < C - 1; c++) {
             if (((scrmap[r][c] & (BEEN | DOOR | HALL | ROOM | WALL | STAIRS)) == 0) && mazedoor(r, c)) {
-                mvaddch(r, c, 'M');
+                mvaddch(r, c, (chtype)'M');
             }
         }
     }

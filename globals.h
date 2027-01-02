@@ -40,6 +40,7 @@ extern FILE *trogue;     /* Pipe to Rogue process */
 extern char afterid;                         /* Letter of obj after identify */
 extern char *genocide;                       /* List of monsters to genocide */
 extern char genocided[MU_BUF + PAD];         /* List of monsters genocided, +1 for paranoia */
+extern char genepool[TY_BUF + PAD];
 extern char lastcmd[MU_BUF + PAD];           /* Copy of last command sent to Rogue, +1 for paranoia */
 extern char lastname[NAMSIZ + PAD];          /* Name of last potion/scroll/wand, +1 for paranoia */
 extern char nextid;                          /* Next object to identify */
@@ -55,7 +56,7 @@ extern char playername[MU_BUF + PAD];        /* Name we are playing under, +1 fo
 extern char *termination;                    /* Latin verb for how we died */
 
 /* global integers */
-extern int aggravated;                  /* True if we aggravated this level */
+extern bool aggravated;                  /* True if we aggravated this level */
 extern int agoalr;                      /* Goal square to arch from (row) */
 extern int agoalc;                      /* Goal square to arch from (col) */
 extern int ammo;                        /* Number of missiles in pack */
@@ -95,6 +96,7 @@ extern bool floating;                   /* True if we are levitating */
 extern int foughtmonster;               /* rounds we fought a monster */
 extern bool foundarrowtrap;             /* Found arrow trap this level */
 extern bool foundtrapdoor;              /* Found trap door this level */
+extern int geneid;
 extern int goalr;                       /* Current goal square (row) */
 extern int goalc;                       /* Current goal square (col) */
 extern int goodarrow;                   /* Number of times we killed in one blow */
@@ -133,7 +135,7 @@ extern int objcount;                    /* Number of objects */
 extern int ourscore;                    /* Our score when we died/quit */
 extern bool playing;                    /* True if still playing the game */
 extern bool poorarrow;                  /* True if arrow has missed */
-extern bool protected;                  /* True if we protected our armor */
+extern bool protege;                  	/* True if we protected our armor */
 extern int putonseeinv;                 /* Turn when last put on see inv ring */
 extern bool quiet;                      /* True ==> quiet mode */
 extern bool redhands;                   /* True if our hands are red */
@@ -154,13 +156,15 @@ extern bool transparent;                /* True if in user command mode */
 extern int trapr;                       /* Location of arrow trap, this level (row) */
 extern int trapc;                       /* Location of arrow trap, this level (col) */
 extern int urocnt;                      /* Un-identified Rogue Object count */
-extern int usesynch;                    /* True when the inventory is correct - finished using something */
+extern bool usesynch;                    /* True when the inventory is correct - finished using something */
 extern bool usingarrow;                 /* True if wielding an arrow from a trap */
 extern int version;                     /* rogue version is an integer as set by getrougeversion() */
 extern int wplusdam;                    /* Our plus damage from weapon bonus */
 extern int wplushit;                    /* Our plus hit from weapon bonus */
 extern int zone;                        /* Current zone (0 to 8) */
 extern int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
+
+extern jmp_buf commandtop;
 
 /* Status line variables */
 extern int Level, MaxLevel, Gold, Hp, Hpmax, Str, Strmax, Ac, Exp, Explev;
@@ -205,7 +209,7 @@ extern bool new_search;
 extern bool new_stairs;
 extern bool new_arch;
 extern char timessearched[R][C + PAD]; /* +1 for paranoia */
-extern char timestosearch;
+extern int timestosearch;
 extern int searchstartr, searchstartc;
 extern int reusepsd;
 

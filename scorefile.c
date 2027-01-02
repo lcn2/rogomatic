@@ -61,7 +61,7 @@ static void intrupscore(int sig __attribute__((__unused__)));
  */
 
 void
-add_score(char *new_line, char *vers, int ntrm)
+add_score(char *new_line, char *vers)
 {
     char *delfil = NULL; /* rogomatic delta filename */
     FILE *newlog;
@@ -106,7 +106,7 @@ add_score(char *new_line, char *vers, int ntrm)
  * dumpscore: Print out the scoreboard.
  */
 
-void
+_Noreturn void
 dumpscore(char *vers)
 {
     char *scrfil = NULL;    /* rogomatic score file path */
@@ -116,11 +116,11 @@ dumpscore(char *vers)
     char cmd[BIGBUF + PAD]; /* shell command buffer, +1 for paranoia */
     FILE *scoref;           /* score file stream */
     FILE *deltaf;           /* delta file stream */
-    int oldmask;            /* original umask */
+    mode_t oldmask;         /* original umask */
     int lock_fd;            /* lock file descriptor */
     int code = 0;           /* command exit code */
     int ret;                /* link(2) return code */
-    char ch;
+    int ch;
 
     /* zeroize arrays */
     memset(cmd, 0, sizeof(cmd)); /* paranoia */
@@ -197,8 +197,7 @@ dumpscore(char *vers)
                 unlink(scrfil);
                 ret = link(allfil, scrfil);
                 if (ret < 0) {
-                    quit(1, "ERROR: %s: file: %s line: %d dungeon: %u link(%s, %s) failed, exit code: %d: %s\n", __func__,
-                         __FILE__, __LINE__, dnum, allfil, scrfil, ret, strerror(errno));
+                    quit(1, ERROR_FMT "link(%s, %s) failed, exit code: %d: %s\n", ERROR_ARGS, allfil, scrfil, ret, strerror(errno));
                     not_reached();
                 }
                 unlink(allfil);
@@ -283,7 +282,7 @@ dumpscore(char *vers)
  * intrupscore: We have an interrupt, clean up and unlock the score file.
  */
 
-static void
+static _Noreturn void
 intrupscore(int sig __attribute__((__unused__)))
 {
     exit(1);

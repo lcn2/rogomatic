@@ -154,9 +154,8 @@ mean(statistic *s)
 {
     if (s->count < 1) {
         return (0.0);
-    } else {
-        return (s->sum / s->count);
     }
+    return (s->sum / s->count);
 }
 
 /*

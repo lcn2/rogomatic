@@ -43,7 +43,7 @@ static FILE *level_log_stream = NULL;       /* open stream to append to the rogo
 static FILE *total_level_log_stream = NULL; /* open stream to append to the rogomatic total level log */
 
 static void
-err_doit(int errnoflag, int error, const char *fmt, va_list ap)
+err_doit(int errnoflag __attribute__ ((__unused__)), int error __attribute__ ((__unused__)), const char *fmt, va_list ap)
 {
     FILE *stream = stderr;      /* stream to write and flush */
     char buf[2 * BIGBUF + PAD]; /* +1 for paranoia */
@@ -221,7 +221,7 @@ append_pidlog(const char *dir, const char *file)
     /*
      * append line to pid log
      */
-    fprintf(stream, "%ld.%06ld %s rogue-pid: %d player-pid: %d dungeon: %u\n", (long)tp.tv_sec, (long)tp.tv_usec, timebuf, rogpid,
+    fprintf(stream, "%ld.%06ld %s rogue-pid: %d player-pid: %d dungeon: %lu\n", (long)tp.tv_sec, (long)tp.tv_usec, timebuf, rogpid,
             (int)getpid(), dnum);
 
     /*

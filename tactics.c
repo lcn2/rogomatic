@@ -354,9 +354,9 @@ readscroll(void)
         /* Must put on our good armor first */
         if (!cursedarmor && (!know("enchant armor") || stlmatch(inven[obj].str, "enchant armor") || !know("protect armor") ||
                              stlmatch(inven[obj].str, "protect armor"))) {
-            int obj2 = havearmor(1, NOPRINT, ANY); /* Pick our best armor */
+            int armour = havearmor(1, NOPRINT, ANY); /* Pick our best armor */
 
-            if (obj2 == currentarmor) {
+            if (armour == currentarmor) {
                 ;
 
                 /* Take off the bad stuff */
@@ -364,7 +364,7 @@ readscroll(void)
                 return (1);
 
                 /* Put on the good stuff */
-            } else if (obj2 != NONE && wear(obj2)) {
+            } else if (armour != NONE && wear(armour)) {
                 return (1);
             }
         }
@@ -463,12 +463,12 @@ findring(char *name)
  */
 
 int
-grope(int turns)
+grope(int nturns)
 {
     int k, moves;
 
     if (atrow < 2 || atcol < 1) {
-        command(T_GROPING, "%ds", (turns > 0) ? turns : 1);
+        command(T_GROPING, "%ds", (nturns > 0) ? nturns : 1);
         return (1);
     }
 
@@ -490,8 +490,8 @@ grope(int turns)
         }
     }
 
-    if (turns) {
-        command(T_GROPING, "%c%c%ds", keydir[blindir], keydir[(blindir + 4) & 7], turns);
+    if (nturns) {
+        command(T_GROPING, "%c%c%ds", keydir[blindir], keydir[(blindir + 4) & 7], nturns);
     } else {
         command(T_GROPING, "%c%c", keydir[blindir], keydir[(blindir + 4) & 7]);
     }
@@ -531,15 +531,15 @@ findarrow(void)
  */
 
 int
-checkcango(int dir, int turns)
+checkcango(int dir, int moves)
 {
     int r, c, dr, dc;
 
-    for (dr = deltr[dir], dc = deltc[dir], r = atrow + dr, c = atcol + dc; turns > 0 && onrc(CANGO | DOOR, r, c) == CANGO;
-         r += dr, c += dc, turns--)
+    for (dr = deltr[dir], dc = deltc[dir], r = atrow + dr, c = atcol + dc; moves > 0 && onrc(CANGO | DOOR, r, c) == CANGO;
+         r += dr, c += dc, moves--)
         ;
 
-    return (turns == 0);
+    return (moves == 0);
 }
 
 /*
@@ -727,7 +727,7 @@ goupstairs(int running)
     /* If we are on the stairs, then check for win, else go up */
     if (atrow == stairrow && atcol == staircol) {
         /* If we are about to win, dump any magic arrows or minus things */
-        if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && throw(obj, 0)) {
+        if (Level == 1 && ((obj = havearrow()) != NONE || (obj = haveminus()) != NONE) && hurl(obj, 0)) {
             return (1);
 
             /* No magic arrows, time to leave */
@@ -785,7 +785,7 @@ goupstairs(int running)
 int
 restup(void)
 {
-    int obj, turns;
+    int obj, moves;
 
     /* If we are confused, sit still so we don't bump into anything bad */
     if (confused) {
@@ -837,17 +837,17 @@ restup(void)
     /*
      * If we are very ill, or we are very deep, or we are in a lit room
      * and can shoot at things as they come ate us, rest only one turn so
-     * monsters don't get the first shot. Otherwise rest enough turns
+     * monsters don't get the first shot. Otherwise rest enough moves
      * to heal one step.
      */
 
-    turns = (Level < 8) ? (20 - Explev * 2) : 3;
+    moves = (Level < 8) ? (20 - Explev * 2) : 3;
 
     if ((!darkroom() && ammo) || Hp < Level * 2 + 8 || Level > 15) {
-        turns = 1;
+        moves = 1;
     }
 
-    command(T_RESTING, "%ds", turns);
+    command(T_RESTING, "%ds", moves);
     return (1);
 }
 
@@ -951,7 +951,7 @@ shootindark(void)
     }
 
     /* Throw the arrow in the arching direction */
-    return (throw(obj, darkdir));
+    return (hurl(obj, darkdir));
 }
 
 /*

@@ -78,9 +78,9 @@ static void markchokepts(void);
 int
 markcycles(int print)
 {
-    short mark[R_C + PAD]; /* +1 for paranoia */
+    int mark[R_C + PAD]; /* +1 for paranoia */
     struct {
-        short where, door, dirs;
+        int where, door, dirs;
     } st[SM_BUF + 1 + PAD]; /* +1 for fencepost, +1 for paranoia */
     int sp, newsquare;
     ScrAttr *Scr;
@@ -202,7 +202,7 @@ markchokepts(void)
                 *Scr |= CHOKE;
 
                 if (debug(D_SCREEN)) {
-                    int rowcol = Scr - scrmap[0];
+                    int rowcol = (int)(Scr - scrmap[0]);
                     standout();
                     mvprintw(rowcol / C, rowcol % C, "C");
                     standend();

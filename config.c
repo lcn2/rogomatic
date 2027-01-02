@@ -45,9 +45,9 @@ char lock_path[TY_BUF + PAD] = {'\0'};        /* rogomatic lock path, +1 for par
 char level_path[TY_BUF + PAD] = {'\0'};       /* rogomatic level path, +1 for paranoia */
 char total_level_path[TY_BUF + PAD] = {'\0'}; /* rogomatic total level path, +1 for paranoia */
 char gamelog_path[TY_BUF + PAD] = {'\0'};     /* rogomatic game log path, +1 for paranoia */
-unsigned int dnum = 0;                        /* rogue dungeon number */
+unsigned long dnum = 0;                       /* rogue dungeon number */
 long goodgame = GOODGAME;                     /* level at which we always save the rogomatic game log file */
-long usleep_usec = USLEEP;                    /* sleep time between actions in microseconds */
+useconds_t usleep_usec = USLEEP;                    /* sleep time between actions in microseconds */
 
 /*
  * static declarations
@@ -67,8 +67,8 @@ set_rgmdir(bool time_subpath)
 {
     time_t tm;               /* now */
     struct tm *utc_now;      /* tm in UTC */
-    int rgmdirlen;           /* length of the rogomatic directory path plus trailing slash "/" */
-    int datelen;             /* length of the UTC date string */
+    size_t rgmdirlen;        /* length of the rogomatic directory path plus trailing slash "/" */
+    size_t datelen;          /* length of the UTC date string */
     struct stat rgmdir_stat; /* stat of rgmdir */
     int ret;                 /* stat(2) return */
 
@@ -133,7 +133,7 @@ set_rgmdir(bool time_subpath)
         /*
          * attempt to append a UTC date and time sub-directory
          */
-        if (rgmdirlen >= sizeof(rgmdir) - 1) {
+        if (rgmdirlen >= sizeof(rgmdir) - PAD) {
             fprintf(stderr, "Warning: %s: using default RGMDIR: %s: RGMDIR already too long to append UTC date & time sub-dir\n",
                     __func__, rgmdir);
             return;
@@ -141,12 +141,12 @@ set_rgmdir(bool time_subpath)
         rgmdir[rgmdirlen] = '/';
         ++rgmdirlen;
         datelen = sizeof("YYYYMMDD_HHMMSS");
-        if (rgmdirlen + datelen >= sizeof(rgmdir) - 1) {
+        if (rgmdirlen + datelen >= sizeof(rgmdir) - PAD) {
             fprintf(stderr, "Warning: %s: using default RGMDIR: %s: RGMDIR too long to append UTC date & time sub-dir\n", __func__,
                     rgmdir);
             return;
         }
-        if (strftime(rgmdir + rgmdirlen, datelen, "%Y%m%d_%H%M%S", utc_now) == 0) {
+        if (strftime(rgmdir + rgmdirlen, sizeof(rgmdir)-rgmdirlen, "%Y%m%d_%H%M%S", utc_now) == 0) {
             fprintf(stderr, "Warning: %s: using default RGMDIR: %s: failed to convert time to string\n", __func__, rgmdir);
             return;
         }
@@ -190,8 +190,8 @@ set_rgmdir(bool time_subpath)
      * NOTE: The state of time_subpath does NOT impact the rogomatic lock path.
      */
     if (lock_path[0] == '\0') {
-        int lockpathlen;   /* length of the rogomatic lock path */
-        char *path = NULL; /* allocated path */
+        size_t lockpathlen;	/* length of the rogomatic lock path */
+        char *path = NULL;	/* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "Rgm.Lock");
@@ -199,7 +199,7 @@ set_rgmdir(bool time_subpath)
         /* form the path */
         memset(lock_path, 0, sizeof(lock_path));
         lockpathlen = strlen(path);
-        if (lockpathlen >= sizeof(lock_path) - 1) {
+        if (lockpathlen >= sizeof(lock_path) - PAD) {
             fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form lock path\n", ERROR_ARGS, rgmdir);
             exit(1);
         }
@@ -215,8 +215,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic level path
      */
     if (level_path[0] == '\0') {
-        int levelpathlen;  /* length of the rogomatic level path */
-        char *path = NULL; /* allocated path */
+        size_t levelpathlen;	/* length of the rogomatic level path */
+        char *path = NULL; 	/* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "lvllog");
@@ -224,7 +224,7 @@ set_rgmdir(bool time_subpath)
         /* form the path */
         memset(level_path, 0, sizeof(level_path));
         levelpathlen = strlen(path);
-        if (levelpathlen >= sizeof(level_path) - 1) {
+        if (levelpathlen >= sizeof(level_path) - PAD) {
             fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form level path\n", ERROR_ARGS, rgmdir);
             exit(1);
         }
@@ -240,8 +240,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic total level path
      */
     if (total_level_path[0] == '\0') {
-        int levelpathlen;  /* length of the rogomatic level path */
-        char *path = NULL; /* allocated path */
+        size_t levelpathlen;	/* length of the rogomatic level path */
+        char *path = NULL;	/* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "total.lvllog");
@@ -249,7 +249,7 @@ set_rgmdir(bool time_subpath)
         /* form the path */
         memset(total_level_path, 0, sizeof(total_level_path));
         levelpathlen = strlen(path);
-        if (levelpathlen >= sizeof(total_level_path) - 1) {
+        if (levelpathlen >= sizeof(total_level_path) - PAD) {
             fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to form total level path\n", ERROR_ARGS, rgmdir);
             exit(1);
         }
@@ -265,8 +265,8 @@ set_rgmdir(bool time_subpath)
      * if needed, form the rogomatic game log path
      */
     if (gamelog_path[0] == '\0') {
-        int gamelogpathlen; /* length of the rogomatic game log path */
-        char *path = NULL;  /* allocated path */
+        size_t gamelogpathlen;	/* length of the rogomatic game log path */
+        char *path = NULL;  	/* allocated path */
 
         /* allocate the path */
         path = form_prefix_path(rgmdir, "", "gamelog");
@@ -274,7 +274,7 @@ set_rgmdir(bool time_subpath)
         /* form the path */
         memset(gamelog_path, 0, sizeof(gamelog_path));
         gamelogpathlen = strlen(path);
-        if (gamelogpathlen >= sizeof(gamelog_path) - 1) {
+        if (gamelogpathlen >= sizeof(gamelog_path) - PAD) {
             fprintf(stderr, ERROR_FMT "RGMDIR %s: too long to gamelog path\n", ERROR_ARGS, rgmdir);
             exit(1);
         }

@@ -24,6 +24,19 @@
 #if !defined(INCLUDE_TYPES_H)
 #  define INCLUDE_TYPES_H
 
+#  include <assert.h>
+#  include <stdio.h>
+#  include <time.h>
+
+/* More for documentation.  C23 has a fall-through attribute. */
+#  define NOTREACHABLE
+#  if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201710L
+#    define FALLTHROUGH
+#    define _Noreturn
+#  else
+#    define FALLTHROUGH __attribute__((fallthrough))
+#  endif
+
 /*
  * types.h:
  *
@@ -47,7 +60,7 @@
 /*
  * standard truth :-) for pre-c23 environments without <stdbool.h>
  */
-#  if _STDC_VERSION__ < 202311L
+#  if __STDC_VERSION__ < 201710L
 
 /* Avoid defines that could interfere with our ability to form a bool enum */
 #    if defined(true)
@@ -60,9 +73,13 @@
 #      undef bool
 #    endif
 
+#    define _Noreturn
+
 /* make up for the lack of a <stdbool.h> and pre-c23 bool type */
 typedef enum { false = 0, true = 1 } bool;
 
+#  elif __STDC_VERSION__ >= 201710L
+#    include <stdbool.h>
 #  endif
 
 /*
@@ -121,7 +138,8 @@ typedef enum { false = 0, true = 1 } bool;
 #  endif
 
 /* Error message prefix. */
-#  define ERROR_FMT "ERROR: %s: file: %s line: %d dungeon: %u "
+extern unsigned long dnum;
+#  define ERROR_FMT "ERROR: %s: file: %s line: %d dungeon: %lu "
 #  define ERROR_ARGS __func__, __FILE__, __LINE__, dnum
 
 /* Critical buffer sizes */
@@ -476,7 +494,6 @@ typedef unsigned long ScrAttr;
            ? ((ScrAttr)(attribute) & scrmap[(atrow)][(atcol)])                                                              \
            : (quit(1, ERROR_FMT "on(0x%lx) at (%d,%d) out of range\n", ERROR_ARGS, (ScrAttr)(attribute), (atrow), (atcol)), \
               not_reached(), 0))
-
 /*
  * if_on (attribute) - test if current screen map location has certain attribute bit(s) set - no ERROR
  *
@@ -718,21 +735,21 @@ typedef unsigned long ScrAttr;
 #  define streq(s1, s2) (strcmp((s1), (s2)) == 0)
 
 /* Monster value macros */
-#  define maxhitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 3 / 2 + 6 : monatt[(m) - 'A'].maxdam) : 0)
-#  define avghitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 2 / 3 + 4 : monatt[(m) - 'A'].expdam) : 0)
+#  define maxhitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 3 / 2 + 6 : (int)monatt[(m) - 'A'].maxdam) : 0)
+#  define avghitchar(m) (((((m) - 'A') >= 0) && (((m) - 'A') < Z)) ? (cosmic ? Level * 2 / 3 + 4 : (int)monatt[(m) - 'A'].expdam) : 0)
 #  define maxhit(m) ((((m) >= 0) && ((m) < MAXMONST)) ? (maxhitchar(mlist[(m)].chr)) : 0)
 #  define avghit(m) ((((m) >= 0) && ((m) < MAXMONST)) ? (avghitchar(mlist[(m)].chr)) : 0) /* times 10 */
 
 /* Item knowledge macros   DR UTexas 25 Jan 84 */
 
 /* itemis - test pack item for traits */
-#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((trait) & inven[(obj)].traits) : 0)
+#  define itemis(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? ((ScrAttr)(trait) & inven[(obj)].traits) : 0)
 
 /* remember - set traits for pack item */
-#  define remember(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits |= (trait)) : 0)
+#  define remember(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits |= (ScrAttr)(trait)) : 0)
 
 /* forget - clear traits for pack item */
-#  define forget(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits &= ~(trait)) : 0)
+#  define forget(obj, trait) ((((obj) >= 0) && ((obj) < MAXINV)) ? (inven[(obj)].traits &= ~(ScrAttr)(trait)) : 0)
 
 /* The types of objects */
 typedef enum { strange, food, potion, Scroll, wand, ring, hitter, thrower, missile, armor, amulet, gold, none } stuff;
@@ -742,8 +759,8 @@ typedef struct {
 } probability;
 
 typedef struct {
-    int count;
     double sum, sumsq, low, high;
+    int count;
 } statistic;
 
 typedef struct {
@@ -752,28 +769,29 @@ typedef struct {
 } stuffrec;
 
 typedef struct {
-    int mcol, mrow;
+    int mcol, mrow, q;
     char chr;
-    int q;
 } monrec;
 
 typedef struct {
-    int expdam, maxdam, mtokill;
+    double expdam, maxdam, mtokill;
 } attrec;
 
 typedef struct {
-    int gamecnt, gamesum, inittime, timeswritten;
+    int gamecnt, gamesum, timeswritten;
+    time_t inittime;
 } lrnrec;
 
 typedef struct {
-    char m_name[NAMSIZ + PAD]; /* +1 for paranoia */
     probability wehit, theyhit, arrowhit;
     statistic htokill, damage, atokill;
+    char m_name[NAMSIZ + PAD]; /* +1 for paranoia */
 } ltmrec;
 
 typedef struct {
     stuff type;
-    int count, phit, pdam, charges, traits;
+    ScrAttr traits;
+    int count, phit, pdam, charges;
     char *str;
 } invrec;
 
@@ -875,12 +893,12 @@ extern int fork_exec(char *file, char *arglist[]);
 /* getroguetoken.c */
 extern int rogue_log_open(const char *filename);
 extern void rogue_log_close(void);
-extern void rogue_log_write_command(char c);
-extern bool is_token(char ch);
+extern void rogue_log_write_command(int c);
+extern bool is_token(int ch);
 extern void open_frogue_debuglog(const char *dir, const char *file);
 extern void close_frogue_debuglog(void);
 extern void open_frogue_fd(int frogue_fd);
-extern char getroguetoken(void);
+extern int getroguetoken(void);
 extern void getoldcommand(char *s);
 extern void redirect_stderr(const char *dir, const char *file);
 extern void close_errlog(void);
@@ -937,8 +955,8 @@ extern void summary(FILE *f, char sep);
 extern void versiondep(void);
 
 /* monsters.c */
-extern char *monname(char m);
-extern void addmonster(char ch, int r, int c, int quiescence);
+extern char *monname(int m);
+extern void addmonster(int ch, int r, int c, int quiescence);
 extern void deletemonster(int r, int c);
 extern void dumpmonster(void);
 extern void sleepmonster(void);
@@ -961,7 +979,6 @@ extern int inventory(char *msgstart, char *msgend);
 
 /* rand.c */
 extern void rogo_srand(unsigned int seed);
-extern int rogo_rand(void);
 extern int rogo_randint(int beyond);
 
 /* replay.c */
@@ -971,14 +988,14 @@ extern void positionreplay(void);
 extern void newlevel(void);
 extern void markmissingrooms(void);
 extern int whichroom(int r, int c);
-extern void nametrap(int traptype, int standingonit);
+extern void nametrap(ScrAttr traptype, int standingonit);
 extern void findstairs(int notr, int notc);
 extern int downright(int *drow, int *dcol);
 extern int lightroom(void);
 extern int darkroom(void);
 extern void currentrectangle(void);
 extern void updateat(void);
-extern void updatepos(char ch, int row, int col);
+extern void updatepos(int ch, int row, int col);
 extern void mapinfer(void);
 extern void markexplored(int row, int col);
 extern int isexplored(int row, int col);
@@ -987,7 +1004,7 @@ extern void printexplored(void);
 extern void inferhall(int r, int c);
 extern bool canbedoor(int deadr, int deadc);
 extern int mazedoor(int row, int col);
-extern int nextto(int type, int r, int c);
+extern ScrAttr nextto(ScrAttr type, int r, int c);
 extern int nexttowall(int r, int c);
 extern void dumpmazedoor(void);
 extern void foundnew(void);
@@ -1000,7 +1017,7 @@ extern void cancelmove(int movetype);
 extern void setnewgoal(void);
 
 /* scorefile.c */
-extern void add_score(char *new_line, char *vers, int ntrm);
+extern void add_score(char *new_line, char *vers);
 extern void dumpscore(char *vers);
 
 /* strategy.c */
@@ -1060,11 +1077,11 @@ extern int drop(int obj);
 extern int quaff(int obj);
 extern int reads(int obj);
 extern int point(int obj, int dir);
-extern int throw(int obj, int dir);
+extern int hurl(int obj, int dir);
 extern int puton(int obj);
 extern int removering(int obj);
 extern void initstufflist(void);
-extern void addstuff(char ch, int row, int col);
+extern void addstuff(int ch, int row, int col);
 extern void deletestuff(int row, int col);
 extern void dumpstuff(void);
 extern void display(char *s);
@@ -1102,7 +1119,7 @@ extern int rogo_baudrate(void);
 extern char *getname(void);
 extern FILE *wopen(char *fname, char *mode);
 extern int fexists(char *fn);
-extern int filelength(char *f);
+extern off_t filelength(char *f);
 extern void ncurses_delete(void);
 extern void endwin_and_ncurses_cleanup(void);
 extern void inter_endwin_and_ncurses_cleanup(int sig __attribute__((__unused__)));

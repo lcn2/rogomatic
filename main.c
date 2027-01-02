@@ -112,6 +112,7 @@
 #include "strl.h"
 #include "modern_curses.h"
 #include "types.h"
+#include "globals.h"
 #include "config.h"
 #include "install.h"
 #include "termtokens.h"
@@ -225,7 +226,7 @@ int objcount = 0;                /* Number of objects */
 int ourscore = 0;                /* Our score when we died/quit */
 bool playing = true;             /* True if still playing game */
 bool poorarrow = false;          /* True if arrow has missed */
-bool protected = false;          /* True if we protected our armor */
+bool protege = false;            /* True if we protected our armor */
 int putonseeinv = 0;             /* Turn when last put on see inv ring */
 bool redhands = false;           /* True if we have red hands */
 bool replaying = false;          /* True if replaying old game */
@@ -253,9 +254,6 @@ int wplushit = 1;                /* Our plus hit from weapon bonus */
 int zone = NONE;                 /* Current screen zone, 0..8 */
 int zonemap[RGRID][RGRID + PAD]; /* Connectivity map - Map of zones connections, +1 for paranoia */
 
-/* Functions */
-void (*istat)(int);
-
 /* Stuff list, list of objects on this level */
 stuffrec slist[MAXSTUFF + PAD]; /* +1 for paranoia */
 int slistlen = 0;               /* count of objects in slist[] */
@@ -275,8 +273,8 @@ int monindex[MAXMONST + PAD]; /* Index into monhist array, +1 for paranoia */
 
 /* Genetic learning parameters (and defaults) */
 int geneid = 0;                                              /* Id of genotype */
-int genebest = 0;                                            /* Best score of genotype */
-int geneavg = 0;                                             /* Average score of genotype */
+static int genebest = 0;                                     /* Best score of genotype */
+static int geneavg = 0;                                      /* Average score of genotype */
 int k_srch = 50;                                             /* Propensity for searching for traps */
 int k_door = 50;                                             /* Propensity for searching for doors */
 int k_rest = 50;                                             /* Propensity for resting */
@@ -290,7 +288,7 @@ char *knob_name[MAXKNOB] = {"trap searching:   ", "door searching:   ", "resting
                             "experimenting:    ", "retreating:       ", "waking monsters:  ", "hoarding food:    "};
 /* Door search map */
 char timessearched[R][C + PAD]; /* +1 for paranoia */
-char timestosearch = '\0';
+int timestosearch = '\0';
 int searchstartr = NONE;
 int searchstartc = NONE;
 int reusepsd = 0;
@@ -353,7 +351,7 @@ int invcount = 0;
 timerec timespent[50];
 
 /* End of the game messages */
-char *gamename = "Rog-O-Matic";
+static char *gamename = "Rog-O-Matic";
 
 /* Used by onintr() to restart Rgm at top of command loop */
 jmp_buf commandtop;
@@ -392,7 +390,7 @@ main(int argc, char *argv[])
     FILE *pidfp = NULL;             /* open pidfilename stream */
     int player_lock_fd = -1;        /* player lock file descriptor */
     char *ROGOTIMER = NULL;         /* ROGOTIMER environment variable or NULL */
-    char ch;
+    int ch;
     char *s;
     int i;
 
@@ -483,7 +481,7 @@ main(int argc, char *argv[])
         int quiet_int;       /* integer form of quiet boolean */
 
         /* parse options in third argument */
-        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%u,%ld,%ld,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
+        i = sscanf(argv[3], "%d,%d,%d,%d,%d,%d,%d,%lu,%ld,%u,%d", &creative_int, &noterm_int, &startecho_int, &nohalf_int,
                    &emacs_int, &terse_int, &transparent_int, &dnum, &goodgame, &usleep_usec, &quiet_int);
         if (i != 11) {
             fprintf(stderr,
@@ -762,6 +760,7 @@ main(int argc, char *argv[])
      * Kernigan & Dennis Ritchie. I sure wouldn't have thought of it.
      */
 
+    void (*istat)(int);
     istat = signal(SIGINT, SIG_IGN); /* save original status */
     setjmp(commandtop);              /* save stack position */
 
@@ -1120,6 +1119,10 @@ main(int argc, char *argv[])
                  */
                 levellog_append("gave up");
                 break;
+
+            default:
+                debuglog(ERROR_FMT "unexpected ch=%d (%c)", ERROR_ARGS, ch, ch);
+                assert(false);
             }
         } else {
             singlestep = false;
@@ -1268,8 +1271,8 @@ main(int argc, char *argv[])
  * and reset some goal variables.
  */
 
-static void
-onintr(int sig)
+static _Noreturn void
+onintr(int sig __attribute__((__unused__)))
 {
     sendnow("n\033"); /* Tell Rogue we don't want to quit */
     if (!quiet) {
@@ -1291,7 +1294,6 @@ onintr(int sig)
 static void
 startlesson(void)
 {
-    unsigned int tmpseed = 0;
     int lock_fd;
 
     snprintf(genelog, sizeof(genelog) - 1, "%s/GeneLog%d", rgmdir, version);
@@ -1304,8 +1306,7 @@ startlesson(void)
            the environment variable SEED to some positive integer
            value and use a version of rogue that also uses a SEED
            environment variable.  this makes testing so much easier... */
-        tmpseed = atoi(getenv("SEED"));
-        rogo_srand(tmpseed);
+        rogo_srand((unsigned)strtoul(getenv("SEED"), NULL, 0));
     } else {
         /* Start random number generator based upon the current time */
         rogo_srand(0);

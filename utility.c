@@ -57,7 +57,7 @@ static void (*tstat)(int) = NULL;
 
 static bool final_newline = false; /* True is endwin_and_ncurses_cleanup() has been called */
 
-extern unsigned int dnum; /* rogue dungeon number */
+extern unsigned long dnum; /* rogue dungeon number */
 extern bool quiet;        /* True ==> quiet mode */
 
 /*
@@ -120,7 +120,7 @@ getname(void)
 FILE *
 wopen(char *fname, char *mode)
 {
-    int oldmask;
+    mode_t oldmask;
     FILE *newlog;
 
     oldmask = umask(0111);
@@ -146,7 +146,7 @@ fexists(char *fn)
  * filelength: Do a stat and return the length of a file.
  */
 
-int
+off_t
 filelength(char *f)
 {
     struct stat sbuf;
@@ -227,7 +227,7 @@ endwin_and_ncurses_cleanup(void)
 }
 
 void
-inter_endwin_and_ncurses_cleanup(int sig __attribute__((__unused__)))
+inter_endwin_and_ncurses_cleanup(int sig)
 {
     endwin_and_ncurses_cleanup();
     signal(sig, SIG_DFL);
@@ -353,7 +353,7 @@ char *
 form_path(const char *dir, const char *file)
 {
     char *path; /* path to open */
-    int len;    /* length of path */
+    size_t len; /* length of path */
 
     /* firewall */
     /* dir can be NULL */
@@ -374,7 +374,7 @@ form_path(const char *dir, const char *file)
 
         /* form full path */
         len = strlen(dir) + 1 + strlen(file);
-        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
             not_reached();
@@ -386,7 +386,7 @@ form_path(const char *dir, const char *file)
 
         /* form path */
         len = strlen(file);
-        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
             not_reached();
@@ -412,7 +412,7 @@ char *
 form_prefix_path(const char *dir, const char *prefix, const char *file)
 {
     char *path; /* path to open */
-    int len;    /* length of path */
+    size_t len;    /* length of path */
 
     /* firewall */
     /* dir can be NULL */
@@ -430,7 +430,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
         /* form full path */
         len = strlen(dir) + 1 + strlen(prefix) + strlen(file);
-        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc full path for %s/%s\n", ERROR_ARGS, dir, file);
             not_reached();
@@ -442,7 +442,7 @@ form_prefix_path(const char *dir, const char *prefix, const char *file)
 
         /* form path */
         len = strlen(prefix) + strlen(file);
-        path = calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
+        path = (char *) calloc(len + 1 + PAD, 1); /* +1 for NUL, +1 for paranoia */
         if (path == NULL) {
             quit(1, ERROR_FMT "failed to calloc path for %s\n", ERROR_ARGS, file);
             not_reached();
@@ -479,7 +479,7 @@ lock_file(const char *caller, const char *dir, const char *lokfil)
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %lu lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
         not_reached();
     }
 
@@ -547,7 +547,7 @@ test_lock_file(const char *caller, const char *dir, const char *lokfil)
     }
     /* is it OK for dir == NULL */
     if (lokfil == NULL) {
-        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %u lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
+        quit(1, "ERROR: caller: %s: file: %s line: %d dungeon: %lu lokfil is NULL\n", caller, __FILE__, __LINE__, dnum);
         not_reached();
     }
 
