@@ -45,7 +45,6 @@ static FILE *total_level_log_stream = NULL; /* open stream to append to the rogo
 /*
  * On DEBUGLOG_FLUSH_EVERY tuning:
  *
- *
  * By not flushing on every call to fflush(stream), some systems such as
  * a MacBook M1 running macOS 27.3.1 speed up their run by about 6x!!!
  *
