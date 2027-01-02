@@ -851,6 +851,7 @@ extern void timehistory(FILE *f, char sep);
 extern void toggledebug(void);
 
 /* debuglog.c */
+extern void force_debuglog_flush(void);
 extern void debuglog_open(const char *dir, const char *log);
 extern void debuglog_close(void);
 extern void debuglog(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
